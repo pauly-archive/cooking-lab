@@ -33,6 +33,17 @@ jobs:
           elif [ "${{ github.event_name }}" = "push" ]; then
             node scripts/check-commits.mjs "${{ github.event.before }}" "${{ github.sha }}"
           fi
+      # 식약처 레시피 인증키가 GitHub Secrets 에 있으면 최신 공개 레시피를 받아 빌드합니다.
+      # 받지 못하면 저장소에 있는 레시피 파일로 그대로 빌드합니다.
+      - name: Fetch public recipes
+        env:
+          FOODSAFETY_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
+        run: |
+          if [ -n "$FOODSAFETY_API_KEY" ]; then
+            node scripts/fetch-recipes.mjs || echo "::warning::공개 레시피를 받지 못해 저장소의 레시피 파일로 빌드합니다."
+          else
+            echo "FOODSAFETY_API_KEY 가 없어 저장소의 레시피 파일을 씁니다."
+          fi
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

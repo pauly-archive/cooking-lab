@@ -329,3 +329,20 @@ body {
     animation: none !important;
   }
 }
+
+/* 요리 종류별 재료 태그. 연한 바탕과 1px 테두리의 둥근 태그입니다 */
+.ing {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs;
+}
+.cuisine-ko { background: #fdecec; border-color: #f3b4b4; color: #8f2424; }
+.cuisine-ja { background: #fdf0e3; border-color: #f2c08d; color: #8a4b12; }
+.cuisine-zh { background: #fbf6dc; border-color: #e6d27a; color: #6f5c0c; }
+.cuisine-west { background: #e9f1fb; border-color: #a9c4ea; color: #1f4b85; }
+.cuisine-sea { background: #e8f6ec; border-color: #a5d6b3; color: #22603a; }
+.cuisine-etc { background: #f1f1f2; border-color: #cfcfd4; color: #4a4a52; }
+.dark .cuisine-ko { background: #3a1e1e; border-color: #7a3a3a; color: #f3b4b4; }
+.dark .cuisine-ja { background: #3a2a1a; border-color: #7a5430; color: #f2c08d; }
+.dark .cuisine-zh { background: #36311a; border-color: #6f6330; color: #e6d27a; }
+.dark .cuisine-west { background: #1b2a3d; border-color: #35567f; color: #a9c4ea; }
+.dark .cuisine-sea { background: #1a3223; border-color: #33704a; color: #a5d6b3; }
+.dark .cuisine-etc { background: #26262a; border-color: #4a4a52; color: #cfcfd4; }

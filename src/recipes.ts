@@ -9,7 +9,22 @@ export interface Ingredient {
   name: string;
   amount: number | null;
   unit: string;
+  /** 원문에 함께 적힌 어림 양. 예: 3/4모 */
+  note?: string;
 }
+
+/** 요리 종류. 재료 태그 색을 정합니다 */
+export const CUISINES = ['한식', '일식', '중식', '양식', '동남아', '기타'] as const;
+export type Cuisine = (typeof CUISINES)[number];
+export const CUISINE_CLASS: Record<Cuisine, string> = {
+  한식: 'cuisine-ko',
+  일식: 'cuisine-ja',
+  중식: 'cuisine-zh',
+  양식: 'cuisine-west',
+  동남아: 'cuisine-sea',
+  기타: 'cuisine-etc',
+};
+export const isCuisine = (x: unknown): x is Cuisine => (CUISINES as readonly unknown[]).includes(x);
 
 export interface Recipe {
   id: string;
@@ -21,6 +36,11 @@ export interface Recipe {
   memo: string;
   fav: boolean;
   createdAt: string;
+  cuisine?: Cuisine;
+  /** 공개 레시피면 출처 이름. 직접 적은 레시피는 비어 있습니다 */
+  source?: string;
+  tip?: string;
+  nutrition?: { kcal: number | null; sodium: number | null };
 }
 
 export interface CookLog {
@@ -31,7 +51,8 @@ export interface CookLog {
   note: string;
 }
 
-export const isIngredient = (x: unknown): x is Ingredient => isObj(x) && isStr(x.name) && (x.amount === null || isNum(x.amount)) && isStr(x.unit);
+export const isIngredient = (x: unknown): x is Ingredient =>
+  isObj(x) && isStr(x.name) && (x.amount === null || isNum(x.amount)) && isStr(x.unit) && (x.note === undefined || isStr(x.note));
 
 export const isRecipe = (x: unknown): x is Recipe =>
   isObj(x) &&
@@ -43,7 +64,8 @@ export const isRecipe = (x: unknown): x is Recipe =>
   isArrayOf(isStr)(x.tags) &&
   isStr(x.memo) &&
   typeof x.fav === 'boolean' &&
-  isStr(x.createdAt);
+  isStr(x.createdAt) &&
+  (x.cuisine === undefined || isCuisine(x.cuisine));
 
 export const isLog = (x: unknown): x is CookLog => isObj(x) && isStr(x.id) && isStr(x.recipeId) && isStr(x.date) && isNum(x.rating) && isStr(x.note);
 

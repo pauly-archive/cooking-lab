@@ -1,11 +1,17 @@
-import { useMemo, useState } from 'react';
-import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { Layout } from './Layout';
-import { SyncPage } from './SyncPage';
-import { isArrayOf, newId, useStored } from './store';
+import { LoginPage } from './LoginPage';
+import { startAutoSync } from './sync';
+import { isArrayOf, isStr, newId, useStored } from './store';
+import { PUBLIC_RECIPES, PUBLIC_SOURCE, isPublicId } from './publicRecipes';
 import { Field, KV, Note, PageHeader, Planned, Section, Segmented, Tag, TagList, TextLink } from './ui';
 import {
   allTags,
+  CUISINE_CLASS,
+  CUISINES,
+  type Cuisine,
+  type Ingredient,
   formatAmount,
   ingredientToLine,
   isLog,
@@ -25,34 +31,42 @@ const NAV = [
   { to: '/new', label: '새 레시피' },
   { to: '/log', label: '요리 기록' },
   { to: '/units', label: '계량' },
-  { to: '/sync', label: '동기화' },
+  { to: '/login', label: '로그인' },
   { to: '/about', label: '안내' },
 ];
 
 const today = () => new Date().toISOString().slice(0, 10);
 
 export function App() {
+  useEffect(() => startAutoSync(), []);
   const [recipes, setRecipes] = useStored<Recipe[]>('recipes', [], isArrayOf(isRecipe));
   const [logs, setLogs] = useStored<CookLog[]>('logs', [], isArrayOf(isLog));
+  const [favPublic, setFavPublic] = useStored<string[]>('fav-public', [], isArrayOf(isStr));
+  // 공개 레시피는 읽기 전용입니다. 즐겨찾기만 따로 저장합니다
+  const all = useMemo(() => [...recipes, ...PUBLIC_RECIPES.map((r) => ({ ...r, fav: favPublic.includes(r.id) }))], [recipes, favPublic]);
   const upsert = (r: Recipe) => setRecipes((list) => (list.some((x) => x.id === r.id) ? list.map((x) => (x.id === r.id ? r : x)) : [r, ...list]));
   const remove = (id: string) => {
     setRecipes((list) => list.filter((x) => x.id !== id));
     setLogs((list) => list.filter((l) => l.recipeId !== id));
   };
-  const toggleFav = (id: string) => setRecipes((list) => list.map((x) => (x.id === id ? { ...x, fav: !x.fav } : x)));
+  const toggleFav = (id: string) =>
+    isPublicId(id)
+      ? setFavPublic((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]))
+      : setRecipes((list) => list.map((x) => (x.id === id ? { ...x, fav: !x.fav } : x)));
   const addLog = (l: CookLog) => setLogs((list) => [l, ...list]);
   const removeLog = (id: string) => setLogs((list) => list.filter((l) => l.id !== id));
 
   return (
     <Layout title="Cooking Lab" nav={NAV}>
       <Routes>
-        <Route path="/" element={<RecipeList recipes={recipes} logs={logs} toggleFav={toggleFav} />} />
+        <Route path="/" element={<RecipeList recipes={all} logs={logs} toggleFav={toggleFav} />} />
         <Route path="/new" element={<RecipeForm onSave={upsert} />} />
-        <Route path="/r/:id" element={<RecipeDetail recipes={recipes} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} />} />
+        <Route path="/r/:id" element={<RecipeDetail recipes={all} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} copy={upsert} />} />
         <Route path="/r/:id/edit" element={<EditRoute recipes={recipes} onSave={upsert} />} />
-        <Route path="/log" element={<LogPage recipes={recipes} logs={logs} removeLog={removeLog} />} />
+        <Route path="/log" element={<LogPage recipes={all} logs={logs} removeLog={removeLog} />} />
         <Route path="/units" element={<UnitsPage />} />
-        <Route path="/sync" element={<SyncPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/sync" element={<Navigate to="/login" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/">레시피로 돌아가기</TextLink></p>} />
       </Routes>
@@ -65,15 +79,23 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
   const [have, setHave] = useState('');
   const [tag, setTag] = useState('');
   const [favOnly, setFavOnly] = useState(false);
+  const [origin, setOrigin] = useState<'all' | 'public' | 'mine'>('all');
   const tags = useMemo(() => allTags(recipes), [recipes]);
-  const shown = recipes.filter((r) => matchesText(r, text) && matchesIngredients(r, have) && (!tag || r.tags.includes(tag)) && (!favOnly || r.fav));
+  const shown = recipes.filter(
+    (r) =>
+      matchesText(r, text) &&
+      matchesIngredients(r, have) &&
+      (!tag || r.tags.includes(tag)) &&
+      (!favOnly || r.fav) &&
+      (origin === 'all' || (origin === 'public') === !!r.source),
+  );
   const cooked = (id: string) => logs.filter((l) => l.recipeId === id).length;
 
   return (
     <>
       <PageHeader
         title="내 레시피"
-        desc="직접 적은 레시피를 이름, 태그, 가진 재료로 찾습니다. 레시피는 이 브라우저에만 저장됩니다."
+        desc="공개 레시피와 직접 적은 레시피를 이름, 태그, 가진 재료로 찾습니다. 직접 적은 레시피와 기록은 이 브라우저에 저장됩니다."
         actions={
           <Link to="/new" className="btn btn-primary">
             새 레시피
@@ -100,6 +122,17 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
             </Field>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Segmented
+              size="sm"
+              label="출처"
+              value={origin}
+              onChange={setOrigin}
+              options={[
+                { value: 'all', label: '전체' },
+                { value: 'public', label: '공개 레시피' },
+                { value: 'mine', label: '내 레시피' },
+              ]}
+            />
             <label className="flex items-center gap-1.5 text-sm">
               <input type="checkbox" checked={favOnly} onChange={(e) => setFavOnly(e.target.checked)} /> 즐겨찾기만
             </label>
@@ -118,11 +151,13 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
                     {r.title}
                   </Link>
                   <p className="faint truncate text-xs">
+                    {r.source ? '공개 레시피, ' : ''}
                     {r.servings}인분, 재료 {r.ingredients.length}가지{cooked(r.id) ? `, ${cooked(r.id)}번 요리함` : ''}
                   </p>
                 </div>
                 <TagList>
-                  {r.tags.slice(0, 3).map((t) => (
+                  {r.cuisine ? <span className={`ing ${CUISINE_CLASS[r.cuisine]}`}>{r.cuisine}</span> : null}
+                  {r.tags.slice(0, 2).map((t) => (
                     <Tag key={t}>{t}</Tag>
                   ))}
                 </TagList>
@@ -133,6 +168,9 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
             ))}
           </ul>
           {shown.length === 0 ? <p className="muted mt-3 text-sm">조건에 맞는 레시피가 없습니다.</p> : null}
+          <p className="faint mt-4 text-xs">
+            공개 레시피 출처: <TextLink to={PUBLIC_SOURCE.url}>{PUBLIC_SOURCE.name}</TextLink>, {PUBLIC_SOURCE.license}. 원문 글을 그대로 싣고 사진은 싣지 않았습니다.
+          </p>
         </>
       )}
     </>
@@ -162,6 +200,7 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
   const [steps, setSteps] = useState(initial ? initial.steps.join('\n') : '');
   const [tags, setTags] = useState(initial ? initial.tags.join(', ') : '');
   const [memo, setMemo] = useState(initial?.memo ?? '');
+  const [cuisine, setCuisine] = useState<Cuisine>(initial?.cuisine ?? '한식');
   const [err, setErr] = useState('');
 
   const submit = () => {
@@ -181,6 +220,7 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
       memo: memo.trim(),
       fav: initial?.fav ?? false,
       createdAt: initial?.createdAt ?? today(),
+      cuisine,
     };
     onSave(r);
     nav(`/r/${r.id}`);
@@ -203,6 +243,9 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
         </Field>
         <Field label="순서 (한 줄에 한 단계)">
           <textarea className="input min-h-32" value={steps} onChange={(e) => setSteps(e.target.value)} />
+        </Field>
+        <Field label="요리 종류 (재료 태그 색이 바뀝니다)">
+          <Segmented size="sm" value={cuisine} onChange={setCuisine} options={CUISINES.map((c) => ({ value: c, label: c }))} />
         </Field>
         <Field label="태그 (쉼표로 구분)">
           <input className="input" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="예: 한식, 국물" />
@@ -230,12 +273,14 @@ function RecipeDetail({
   toggleFav,
   remove,
   addLog,
+  copy,
 }: {
   recipes: Recipe[];
   logs: CookLog[];
   toggleFav: (id: string) => void;
   remove: (id: string) => void;
   addLog: (l: CookLog) => void;
+  copy: (r: Recipe) => void;
 }) {
   const { id } = useParams();
   const nav = useNavigate();
@@ -259,30 +304,49 @@ function RecipeDetail({
             <button type="button" className="btn" aria-pressed={r.fav} onClick={() => toggleFav(r.id)}>
               {r.fav ? '즐겨찾기 해제' : '즐겨찾기'}
             </button>
-            <Link to={`/r/${r.id}/edit`} className="btn">
-              고치기
-            </Link>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                if (confirm('이 레시피와 요리 기록을 지울까요?')) {
-                  remove(r.id);
-                  nav('/');
-                }
-              }}
-            >
-              지우기
-            </button>
+            {r.source ? (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  const mine: Recipe = { ...r, id: newId(), fav: false, source: undefined, createdAt: today(), memo: `${r.source}의 ${r.title}을 옮겨 왔습니다.` };
+                  copy(mine);
+                  nav(`/r/${mine.id}/edit`);
+                }}
+              >
+                내 레시피로 복사
+              </button>
+            ) : (
+              <>
+                <Link to={`/r/${r.id}/edit`} className="btn">
+                  고치기
+                </Link>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    if (confirm('이 레시피와 요리 기록을 지울까요?')) {
+                      remove(r.id);
+                      nav('/');
+                    }
+                  }}
+                >
+                  지우기
+                </button>
+              </>
+            )}
           </>
         }
       />
+      <IngredientChips list={r.ingredients} cuisine={r.cuisine} />
       {r.tags.length ? (
-        <TagList>
-          {r.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </TagList>
+        <div className="mt-2">
+          <TagList>
+            {r.tags.map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </TagList>
+        </div>
       ) : null}
       <div className="mt-4 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Section
@@ -306,7 +370,10 @@ function RecipeDetail({
             {scaled.map((i, k) => (
               <li key={k} className="flex justify-between gap-3 border-b border-[var(--border)] py-1">
                 <span>{i.name}</span>
-                <span className="muted whitespace-nowrap">{i.amount === null ? '' : `${formatAmount(i.amount)} ${i.unit}`}</span>
+                <span className="muted whitespace-nowrap">
+                  {i.amount === null ? '' : `${formatAmount(i.amount)} ${i.unit}`}
+                  {i.note && target === r.servings ? ` (${i.note})` : ''}
+                </span>
               </li>
             ))}
           </ul>
@@ -317,8 +384,16 @@ function RecipeDetail({
               <li key={k}>{s}</li>
             ))}
           </ol>
+          {r.tip ? <Note>{r.tip}</Note> : null}
         </Section>
       </div>
+      {r.source ? (
+        <p className="faint mt-4 text-xs">
+          출처: <TextLink to={PUBLIC_SOURCE.url}>{r.source}</TextLink>, {PUBLIC_SOURCE.license}. 1인분 기준
+          {r.nutrition?.kcal != null ? ` 열량 ${r.nutrition.kcal} kcal` : ''}
+          {r.nutrition?.sodium != null ? `, 나트륨 ${r.nutrition.sodium} mg` : ''}, 원자료 값입니다. 요리 종류는 이 사이트가 붙였습니다.
+        </p>
+      ) : null}
       <Section title="요리 기록 남기기">
         <div className="flex flex-wrap items-end gap-3">
           <Field label="날짜">
@@ -432,12 +507,27 @@ function About() {
           <li>요리 기록과 평점</li>
           <li>계량 단위 환산</li>
           <li>기록 파일로 내보내기와 불러오기</li>
-          <li>Google 로그인 뒤 서버로 올리기와 받기. 로그인하지 않아도 모든 기능이 동작합니다</li>
+          <li>구글 로그인과 자동 동기화, 회원 탈퇴. 로그인하지 않아도 모든 기능이 동작합니다</li>
         </ul>
       </Section>
       <Section title="앞으로">
-        <Planned title="자동 동기화" phase="공통 백엔드 pauly-api 연결 다음 단계" items={['저장할 때 자동으로 올리기', '여러 기기의 변경을 합치기']} />
+        <Planned title="이메일 계정" phase="이메일 계정 서버 연결 뒤" items={['이메일 회원가입과 로그인', '가입 확인 메일']} />
       </Section>
     </>
+  );
+}
+
+/** 재료를 요리 종류 색의 둥근 태그로 위쪽에 모아 보여 줍니다 */
+function IngredientChips({ list, cuisine = '기타' }: { list: Ingredient[]; cuisine?: Cuisine }) {
+  if (!list.length) return null;
+  return (
+    <div className="mb-1 flex flex-wrap items-center gap-1.5" aria-label="재료">
+      <span className={`ing ${CUISINE_CLASS[cuisine]} font-medium`}>{cuisine}</span>
+      {list.map((i, k) => (
+        <span key={k} className={`ing ${CUISINE_CLASS[cuisine]}`}>
+          {i.name}
+        </span>
+      ))}
+    </div>
   );
 }
