@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { Layout } from './Layout';
+import { SyncPage } from './SyncPage';
 import { isArrayOf, newId, useStored } from './store';
 import { Field, KV, Note, PageHeader, Planned, Section, Segmented, Tag, TagList, TextLink } from './ui';
 import {
@@ -24,6 +25,7 @@ const NAV = [
   { to: '/new', label: '새 레시피' },
   { to: '/log', label: '요리 기록' },
   { to: '/units', label: '계량' },
+  { to: '/sync', label: '동기화' },
   { to: '/about', label: '안내' },
 ];
 
@@ -50,6 +52,7 @@ export function App() {
         <Route path="/r/:id/edit" element={<EditRoute recipes={recipes} onSave={upsert} />} />
         <Route path="/log" element={<LogPage recipes={recipes} logs={logs} removeLog={removeLog} />} />
         <Route path="/units" element={<UnitsPage />} />
+        <Route path="/sync" element={<SyncPage />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/">레시피로 돌아가기</TextLink></p>} />
       </Routes>
@@ -429,14 +432,11 @@ function About() {
           <li>요리 기록과 평점</li>
           <li>계량 단위 환산</li>
           <li>기록 파일로 내보내기와 불러오기</li>
+          <li>Google 로그인 뒤 서버로 올리기와 받기. 로그인하지 않아도 모든 기능이 동작합니다</li>
         </ul>
       </Section>
       <Section title="앞으로">
-        <Planned
-          title="로그인과 동기화"
-          phase="공통 백엔드 pauly-api 가 준비된 뒤"
-          items={['Google 계정으로 로그인', '여러 기기에서 레시피 동기화', '레시피 공유 링크']}
-        />
+        <Planned title="자동 동기화" phase="공통 백엔드 pauly-api 연결 다음 단계" items={['저장할 때 자동으로 올리기', '여러 기기의 변경을 합치기']} />
       </Section>
     </>
   );
