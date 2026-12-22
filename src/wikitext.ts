@@ -36,6 +36,8 @@ export function cleanWikitext(input: string): string {
     .replace(/\[https?:\/\/[^\s\]]+\s+([^\]]+)\]/g, '$1')
     .replace(/\[https?:\/\/[^\s\]]+\]/g, '')
     .replace(/'{2,}/g, '')
+    // 줄바꿈 태그로 나눈 내용은 쉼표로 이어 붙입니다. 예: Prep: 10 minutes<br>Cooking: 1 hour
+    .replace(/\s*<br\s*\/?>\s*/gi, ', ')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&lt;/g, '<')
@@ -45,9 +47,11 @@ export function cleanWikitext(input: string): string {
   return s.replace(/\s+/g, ' ').trim();
 }
 
-const SECTION_INGREDIENTS = /^ingredients$/;
-const SECTION_STEPS = /^(procedure|directions|method|preparation)$/;
-const SECTION_NOTES = /^notes/;
+const SECTION_INGREDIENTS = /^ingredients?$/;
+const SECTION_STEPS = /^(procedure|directions|method|preparation|instructions|steps)$/;
+const SECTION_NOTES = /^(notes|tips|variations|warnings?)/;
+/** ; 로 시작하는 줄이나 굵은 글씨만 있는 줄은 그 아래 재료와 순서의 소제목입니다 */
+const LABEL_LINE = /^(?:;\s*(.+)|'''([^']+)'''\s*:?)$/;
 
 export function parseRecipe(text: string): WikiRecipe {
   const summary = /\{\{\s*recipe ?summary([\s\S]*?)\}\}/i.exec(text)?.[1] ?? '';
@@ -62,6 +66,9 @@ export function parseRecipe(text: string): WikiRecipe {
   };
   let section = '';
   let sub: string[] = [];
+  let label = '';
+  // #* 나 #: 로 시작하는 보충 줄은 바로 앞 단계에 이어 붙입니다
+  let lastStep = -1;
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     const heading = /^(={2,4})\s*(.*?)\s*\1$/.exec(line);
@@ -75,15 +82,30 @@ export function parseRecipe(text: string): WikiRecipe {
         sub = sub.slice(0, level - 3);
         sub[level - 3] = name;
       }
+      label = '';
+      lastStep = -1;
       continue;
     }
-    const group = sub.filter(Boolean).join(', ');
-    if (SECTION_INGREDIENTS.test(section) && line.startsWith('*')) {
+    const inIngredients = SECTION_INGREDIENTS.test(section);
+    const inSteps = SECTION_STEPS.test(section);
+    const labelLine = LABEL_LINE.exec(line);
+    if (labelLine && (inIngredients || inSteps)) {
+      label = cleanWikitext(labelLine[1] ?? labelLine[2]).replace(/:$/, '').trim();
+      continue;
+    }
+    const group = [...sub.filter(Boolean), label].filter(Boolean).join(', ');
+    if (inIngredients && line.startsWith('*')) {
       const t = cleanWikitext(line.replace(/^\*+/, ''));
       if (t) recipe.ingredients.push(group ? { text: t, group } : { text: t });
-    } else if (SECTION_STEPS.test(section) && /^#(?![:*])/.test(line)) {
+    } else if (inSteps && /^#+[*:]/.test(line)) {
+      const t = cleanWikitext(line.replace(/^#+[*:]+/, ''));
+      if (t && lastStep >= 0) recipe.steps[lastStep] += ' ' + t;
+    } else if (inSteps && line.startsWith('#')) {
       const t = cleanWikitext(line.replace(/^#+/, ''));
-      if (t) recipe.steps.push(group ? `${group}: ${t}` : t);
+      if (t) {
+        recipe.steps.push(group ? `${group}: ${t}` : t);
+        lastStep = recipe.steps.length - 1;
+      }
     } else if (SECTION_NOTES.test(section) && line.startsWith('*')) {
       const t = cleanWikitext(line.replace(/^\*+/, ''));
       if (t) recipe.notes.push(t);

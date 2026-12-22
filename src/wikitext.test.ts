@@ -80,3 +80,27 @@ describe('레시피 문서 해석', () => {
     expect(wikibooksId('Cookbook:Euneo-juk (Korean Sweetfish Porridge)')).toBe('wb-euneo-juk-korean-sweetfish-porridge');
   });
 });
+
+describe('여러 나라 레시피 형식', () => {
+  it('세미콜론 소제목과 굵은 글씨 소제목을 묶음으로 씁니다', () => {
+    const r = parseRecipe(`== Ingredients ==
+; For the sauce
+* 2 tbsp soy sauce
+'''Noodles:'''
+* 200 g noodles
+== Directions ==
+# Boil the noodles.
+#* Stir now and then.
+#: Drain well.
+# Toss with the sauce.
+== Warnings ==
+* Do not overcook.`);
+    expect(r.ingredients).toEqual([
+      { text: '2 tbsp soy sauce', group: 'For the sauce' },
+      { text: '200 g noodles', group: 'Noodles' },
+    ]);
+    // 소제목은 새 절이 시작되면 끝납니다
+    expect(r.steps).toEqual(['Boil the noodles. Stir now and then. Drain well.', 'Toss with the sauce.']);
+    expect(r.notes).toEqual(['Do not overcook.']);
+  });
+});
