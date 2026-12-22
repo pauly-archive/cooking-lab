@@ -1,0 +1,40 @@
+name: MFDS recipe preview
+
+# 식약처 COOKRCP01 전체 레시피를 받아 검토용 파일로만 남깁니다.
+# 식품안전나라 회원약관 제17조 제3항의 사전승낙을 받기 전에는 결과를 저장소에 커밋하지 않습니다.
+# 사람이 Actions 화면에서 직접 실행할 때만 돌고 저장소에는 쓰지 않습니다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch recipes
+        env:
+          FOODSAFETY_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
+        run: |
+          if [ -z "$FOODSAFETY_API_KEY" ]; then
+            echo "::error::FOODSAFETY_API_KEY 저장소 비밀값이 없습니다. 견본 5건은 그대로 둡니다."
+            exit 1
+          fi
+          node scripts/fetch-recipes.mjs
+      - name: Check data
+        run: |
+          npm test
+          node -e "const d=require('./src/data/recipes.json');console.log('전체',d.source.total,'건, 포함',d.source.included,'건');" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "결과는 검토용 파일입니다. 사전승낙 확인 전에는 커밋하지 않습니다." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mfds-recipes-preview
+          path: src/data/recipes.json
+          retention-days: 7
