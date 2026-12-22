@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { DishesPage } from './DishesPage';
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { startAutoSync } from './sync';
@@ -36,6 +37,7 @@ const NAV = [
   { to: '/', label: '레시피' },
   { to: '/new', label: '새 레시피' },
   { to: '/log', label: '요리 기록' },
+  { to: '/dishes', label: '요리 사전' },
   { to: '/units', label: '계량' },
   { to: '/login', label: '로그인' },
   { to: '/about', label: '안내' },
@@ -79,6 +81,7 @@ export function App() {
         <Route path="/r/:id" element={waiting ?? <RecipeDetail recipes={all} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} copy={upsert} />} />
         <Route path="/r/:id/edit" element={<EditRoute recipes={recipes} onSave={upsert} />} />
         <Route path="/log" element={waiting ?? <LogPage recipes={all} logs={logs} removeLog={removeLog} />} />
+        <Route path="/dishes" element={<DishesPage recipes={all} />} />
         <Route path="/units" element={<UnitsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
@@ -90,7 +93,9 @@ export function App() {
 }
 
 function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: CookLog[]; toggleFav: (id: string) => void }) {
-  const [text, setText] = useState('');
+  // 요리 사전의 레시피 링크는 ?q= 로 검색어를 넘깁니다
+  const [params] = useSearchParams();
+  const [text, setText] = useState(() => params.get('q') ?? '');
   const [have, setHave] = useState('');
   const [tag, setTag] = useState('');
   const [favOnly, setFavOnly] = useState(false);
@@ -561,6 +566,8 @@ function About() {
           <li>요리 기록과 평점</li>
           <li>계량 단위 환산</li>
           <li>기록 파일로 내보내기와 불러오기</li>
+          <li>공개 레시피 둘러보기. 식품의약품안전처, 미국 NHLBI, 위키북스 요리책 자료입니다</li>
+          <li>위키데이터 한식 항목을 이름, 분류, 재료로 찾는 요리 사전</li>
           <li>구글 로그인과 자동 동기화, 회원 탈퇴. 로그인하지 않아도 모든 기능이 동작합니다</li>
         </ul>
       </Section>
