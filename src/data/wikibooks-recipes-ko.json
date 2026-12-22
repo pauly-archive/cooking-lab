@@ -159,6 +159,7 @@
     "wb-croque-monsieur": {
       "revid": 4628600,
       "title": "크로크 무슈",
+      "dish": "Q738",
       "tags": [
         "빵"
       ],
@@ -248,6 +249,7 @@
     "wb-french-onion-soup": {
       "revid": 4518404,
       "title": "프랑스식 양파 수프",
+      "dish": "Q244617",
       "time": "준비 10분, 조리 35분",
       "tags": [
         "수프"
@@ -312,6 +314,7 @@
     "wb-gazpacho": {
       "revid": 4518408,
       "title": "가스파초",
+      "dish": "Q202677",
       "tags": [
         "수프",
         "채소"
@@ -355,6 +358,7 @@
     "wb-german-potato-salad": {
       "revid": 4613709,
       "title": "독일식 감자 샐러드",
+      "dish": "Q152964",
       "tags": [
         "샐러드"
       ],
@@ -428,6 +432,7 @@
     "wb-gyudon-japanese-beef-and-rice-bowl": {
       "revid": 4536308,
       "title": "규동",
+      "dish": "Q203176",
       "tags": [
         "밥",
         "고기"
@@ -463,6 +468,7 @@
     "wb-hongshao-rou-red-braised-pork-belly": {
       "revid": 4512050,
       "title": "훙사오러우",
+      "dish": "Q3371467",
       "time": "준비 15분, 조리 1시간",
       "tags": [
         "고기",
@@ -497,6 +503,7 @@
     "wb-hot-and-sour-soup": {
       "revid": 4518420,
       "title": "쏸라탕",
+      "dish": "Q711494",
       "time": "15~20분",
       "tags": [
         "수프",
@@ -568,6 +575,7 @@
     "wb-indian-butter-chicken-i": {
       "revid": 4510142,
       "title": "버터 치킨",
+      "dish": "Q1322549",
       "tags": [
         "닭고기",
         "커리"
@@ -627,6 +635,7 @@
     "wb-kung-pao-chicken": {
       "revid": 4518961,
       "title": "궁바오지딩",
+      "dish": "Q549713",
       "time": "준비 10분, 재우기 30분, 조리 10분",
       "tags": [
         "닭고기",
@@ -714,6 +723,7 @@
     "wb-mapo-tofu": {
       "revid": 4610542,
       "title": "마파두부",
+      "dish": "Q1298577",
       "time": "30분",
       "tags": [
         "두부",
@@ -751,6 +761,7 @@
     "wb-meat-and-potatoes-in-broth-niku-jaga": {
       "revid": 4536307,
       "title": "니쿠자가",
+      "dish": "Q714027",
       "tags": [
         "고기",
         "조림"
@@ -783,6 +794,7 @@
     "wb-naan": {
       "revid": 4512549,
       "title": "난",
+      "dish": "Q689950",
       "time": "2시간",
       "tags": [
         "빵"
@@ -811,6 +823,7 @@
     "wb-nasi-goreng-indonesian-fried-rice": {
       "revid": 4675785,
       "title": "나시고렝",
+      "dish": "Q510666",
       "time": "20분",
       "tags": [
         "밥",
@@ -867,6 +880,7 @@
     "wb-okonomiyaki-japanese-savory-pancake": {
       "revid": 4605252,
       "title": "오코노미야키",
+      "dish": "Q701075",
       "tags": [
         "부침"
       ],
@@ -900,6 +914,7 @@
     "wb-pad-kra-pao-gai-thai-basil-chicken-stir-fry": {
       "revid": 4535146,
       "title": "태국식 바질 닭고기 볶음",
+      "dish": "Q55629806",
       "tags": [
         "닭고기",
         "볶음"
@@ -929,6 +944,7 @@
     "wb-pad-thai": {
       "revid": 4581549,
       "title": "팟타이",
+      "dish": "Q730298",
       "time": "20분",
       "tags": [
         "면",
@@ -975,6 +991,7 @@
     "wb-paella-valenciana": {
       "revid": 4540448,
       "title": "발렌시아식 파에야",
+      "dish": "Q212121",
       "time": "90분",
       "tags": [
         "밥",
@@ -1017,6 +1034,7 @@
     "wb-pho-bo-vietnamese-beef-noodle-soup": {
       "revid": 4518483,
       "title": "소고기 쌀국수",
+      "dish": "Q420646",
       "tags": [
         "면",
         "수프"
@@ -1064,6 +1082,7 @@
     "wb-pico-de-gallo": {
       "revid": 4518154,
       "title": "피코 데 가요",
+      "dish": "Q177564",
       "tags": [
         "소스",
         "채소"
@@ -1091,6 +1110,7 @@
     "wb-pork-spare-rib-soup-bah-kut-teh": {
       "revid": 4610521,
       "title": "바쿠테",
+      "dish": "Q983160",
       "tags": [
         "수프",
         "고기"
@@ -1155,6 +1175,7 @@
     "wb-ratatouille-i": {
       "revid": 4514115,
       "title": "라타투이",
+      "dish": "Q183095",
       "tags": [
         "채소"
       ],
@@ -1192,6 +1213,7 @@
     "wb-rendang-indonesian-beef-and-coconut-stew": {
       "revid": 4541096,
       "title": "른당",
+      "dish": "Q1520293",
       "time": "180분",
       "tags": [
         "고기",
@@ -1238,6 +1260,7 @@
     "wb-risotto-ai-funghi": {
       "revid": 4610401,
       "title": "버섯 리소토",
+      "dish": "Q208105",
       "tags": [
         "밥",
         "버섯"
@@ -1277,6 +1300,7 @@
     "wb-spaghetti-alla-carbonara": {
       "revid": 4684601,
       "title": "카르보나라 스파게티",
+      "dish": "Q876624",
       "time": "1시간",
       "tags": [
         "파스타",
@@ -1310,6 +1334,7 @@
     "wb-spaghetti-alla-puttanesca": {
       "revid": 4622379,
       "title": "푸타네스카 스파게티",
+      "dish": "Q1262980",
       "time": "20분",
       "tags": [
         "파스타"
@@ -1342,6 +1367,7 @@
     "wb-spanish-potato-omelette": {
       "revid": 4500599,
       "title": "스페인식 감자 오믈렛",
+      "dish": "Q281751",
       "time": "20분",
       "tags": [
         "달걀"
@@ -1408,6 +1434,7 @@
     "wb-tiramisu": {
       "revid": 4608624,
       "title": "티라미수",
+      "dish": "Q131582",
       "time": "15분, 냉장 1시간",
       "tags": [
         "간식"
@@ -1447,6 +1474,7 @@
     "wb-tom-yum-gai": {
       "revid": 4610516,
       "title": "똠얌까이",
+      "dish": "Q1052469",
       "time": "30분",
       "tags": [
         "수프",
@@ -1475,6 +1503,7 @@
     "wb-tonkatsu": {
       "revid": 4633386,
       "title": "돈가스",
+      "dish": "Q1142841",
       "tags": [
         "고기",
         "튀김"
@@ -1516,6 +1545,7 @@
     "wb-tzatziki": {
       "revid": 4519035,
       "title": "차지키",
+      "dish": "Q836538",
       "tags": [
         "소스"
       ],

@@ -149,11 +149,17 @@ describe('위키북스 레시피', () => {
   });
 });
 
-it('위키북스 레시피의 요리 사전 연결은 사전에 있는 항목만 가리킵니다', async () => {
+it('위키북스 레시피의 요리 사전 연결은 사전에 있는 같은 나라 항목만 가리킵니다', async () => {
   const { PUBLIC_RECIPES } = await import('./publicRecipes');
   const { default: dishes } = await import('../public/data/dishes.json');
-  const ids = new Set(dishes.dishes.map((d) => d.id));
+  const { default: wb } = await import('./data/wikibooks-recipes.json');
+  const byId = new Map(dishes.dishes.map((d) => [d.id, d]));
+  const country = new Map(wb.recipes.map((r) => [r.id, r.country]));
   const linked = PUBLIC_RECIPES.filter((r) => r.dishId);
-  expect(linked.length).toBeGreaterThanOrEqual(7);
-  for (const r of linked) expect(ids.has(r.dishId!)).toBe(true);
+  expect(linked.length).toBe(37);
+  for (const r of linked) {
+    const dish = byId.get(r.dishId!);
+    expect(dish, r.id).toBeDefined();
+    expect(dish!.countries, r.id).toContain(country.get(r.id));
+  }
 });

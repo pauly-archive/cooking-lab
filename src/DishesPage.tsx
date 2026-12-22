@@ -127,7 +127,11 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
   );
   const pages = Math.max(1, Math.ceil(shown.length / PAGE));
   const current = Math.min(page, pages - 1);
-  const recipeCount = (name: string) => recipes.filter((r) => matchesText(r, name)).length;
+  // 이름 검색으로 찾는 레시피 수와, 표기가 달라 검색에 안 걸리지만 이 항목에 연결된 레시피입니다
+  const recipeLinks = (d: Dish) => {
+    const found = recipes.filter((r) => matchesText(r, d.name));
+    return { n: found.length, direct: recipes.filter((r) => r.dishId === d.id && !found.includes(r)) };
+  };
 
   return (
     <>
@@ -197,7 +201,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
           </p>
           <ul className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {shown.slice(current * PAGE, (current + 1) * PAGE).map((d) => {
-              const n = recipeCount(d.name);
+              const { n, direct } = recipeLinks(d);
               const image = d.image && !broken.has(d.id) ? d.image : null;
               return (
                 <li key={d.id} className="flex gap-3 py-3">
@@ -244,6 +248,11 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                     {d.materials.length ? <p className="muted mt-1 text-xs">재료: {d.materials.join(', ')}</p> : null}
                     <p className="mt-1 flex flex-wrap gap-x-3 text-xs">
                       {n ? <Link className="link" to={`/?q=${encodeURIComponent(d.name)}`}>레시피 {n}개</Link> : null}
+                      {direct.map((r) => (
+                        <Link key={r.id} className="link" to={`/r/${r.id}`}>
+                          {r.title} 레시피
+                        </Link>
+                      ))}
                       {d.wiki ? <TextLink to={d.wiki}>위키백과</TextLink> : null}
                       <TextLink to={`https://www.wikidata.org/wiki/${d.id}`}>위키데이터</TextLink>
                     </p>
