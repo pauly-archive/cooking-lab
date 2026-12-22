@@ -108,6 +108,7 @@ describe('위키북스 한식 레시피', () => {
     expect(bibimbap.servings).toBe(3);
     expect(bibimbap.ingredients[1]).toMatchObject({ name: '참기름', amount: 2, unit: '큰술', group: '당근나물' });
     expect(bibimbap.ingredients[4]).toMatchObject({ name: '소금', amount: null, note: '1~2꼬집' });
+    expect(bibimbap.dishId).toBe('Q648352');
     const kimchi = PUBLIC_RECIPES.find((r) => r.id === 'wb-cabbage-kimchi')!;
     expect(kimchi.servings).toBe(0);
     expect(kimchi.totalTime).toBe('3~6일');
@@ -125,4 +126,13 @@ describe('위키북스 한식 레시피', () => {
     expect(same.translated).toBe(true);
     expect(same.ingredients[0]).toMatchObject({ name: '쌀', amount: 1, unit: '컵', original: '1 cup rice' });
   });
+});
+
+it('위키북스 레시피의 요리 사전 연결은 사전에 있는 항목만 가리킵니다', async () => {
+  const { PUBLIC_RECIPES } = await import('./publicRecipes');
+  const { default: dishes } = await import('../public/data/dishes.json');
+  const ids = new Set(dishes.dishes.map((d) => d.id));
+  const linked = PUBLIC_RECIPES.filter((r) => r.dishId);
+  expect(linked.length).toBeGreaterThanOrEqual(7);
+  for (const r of linked) expect(ids.has(r.dishId!)).toBe(true);
 });

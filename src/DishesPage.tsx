@@ -5,7 +5,7 @@
  * public/data/dishes.json 을 이 화면을 열 때 받습니다. 자료를 못 받아도 다른 화면은 그대로 동작합니다.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { matchesText, type Recipe } from './recipes';
 import { isArrayOf, isObj, isStr } from './store';
 import { Field, Note, PageHeader, TextLink } from './ui';
@@ -75,6 +75,9 @@ const PAGE = 24;
 export function DishesPage({ recipes }: { recipes: Recipe[] }) {
   const [data, setData] = useState<DishData | null>(null);
   const [failed, setFailed] = useState(false);
+  // 레시피 화면의 요리 사전 링크는 ?id= 로 항목 하나를 엽니다
+  const [params, setParams] = useSearchParams();
+  const only = params.get('id') ?? '';
   const [text, setText] = useState('');
   const [kind, setKind] = useState('');
   const [page, setPage] = useState(0);
@@ -95,7 +98,10 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
     };
   }, []);
   const kinds = useMemo(() => (data ? commonKinds(data.dishes) : []), [data]);
-  const shown = useMemo(() => (data ? data.dishes.filter((d) => dishMatches(d, text) && (!kind || d.kinds.includes(kind))) : []), [data, text, kind]);
+  const shown = useMemo(
+    () => (data ? data.dishes.filter((d) => (only ? d.id === only : dishMatches(d, text) && (!kind || d.kinds.includes(kind)))) : []),
+    [data, text, kind, only],
+  );
   const pages = Math.max(1, Math.ceil(shown.length / PAGE));
   const current = Math.min(page, pages - 1);
   const recipeCount = (name: string) => recipes.filter((r) => matchesText(r, name)).length;
@@ -115,6 +121,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                 onChange={(e) => {
                   setText(e.target.value);
                   setPage(0);
+                  if (only) setParams({});
                 }}
                 placeholder="예: 김치, 떡, 고추장"
               />
@@ -127,6 +134,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                 onChange={(e) => {
                   setKind(e.target.value);
                   setPage(0);
+                  if (only) setParams({});
                 }}
               >
                 <option value="">전체</option>
@@ -136,8 +144,13 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
               </select>
             </label>
           </div>
-          <p className="faint mt-3 text-xs">
+          <p className="faint mt-3 flex items-center gap-2 text-xs">
             {data.dishes.length}개 중 {shown.length}개
+            {only ? (
+              <button type="button" className="btn btn-sm" onClick={() => setParams({})}>
+                전체 보기
+              </button>
+            ) : null}
           </p>
           <ul className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {shown.slice(current * PAGE, (current + 1) * PAGE).map((d) => {
@@ -176,6 +189,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                             onClick={() => {
                               setKind(kind === k ? '' : k);
                               setPage(0);
+                              if (only) setParams({});
                             }}
                           >
                             {k}

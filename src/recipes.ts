@@ -63,6 +63,8 @@ export interface Recipe {
   cookTime?: string;
   /** 원문이 준비와 조리를 나누지 않고 적은 전체 시간 */
   totalTime?: string;
+  /** 같은 요리의 요리 사전 항목. 위키데이터 ID 입니다 */
+  dishId?: string;
   servingSize?: string;
   tip?: string;
   nutrition?: { kcal: number | null; sodium: number | null };
@@ -95,6 +97,7 @@ export const isRecipe = (x: unknown): x is Recipe =>
   ['source','sourceLicense','attribution','sourceBook','originalTitle','prepTime','cookTime','totalTime','servingSize'].every(k=>x[k]===undefined||isStr(x[k])) &&
   ['notes','originalNotes','originalSteps'].every(k=>x[k]===undefined||isArrayOf(isStr)(x[k])) &&
   (x.translated===undefined || typeof x.translated==='boolean') &&
+  (x.dishId===undefined || (isStr(x.dishId)&&/^Q\d+$/.test(x.dishId))) &&
   (x.language===undefined || x.language==='en');
 
 export const isLog = (x: unknown): x is CookLog => isObj(x) && isStr(x.id) && isStr(x.recipeId) && isStr(x.date) && isNum(x.rating) && isStr(x.note);

@@ -383,6 +383,7 @@ function RecipeDetailContent({
       {r.id.startsWith('wb-')?<Note tone="warn">누구나 고칠 수 있는 위키북스 요리책의 레시피입니다. 이 사이트가 내용을 따로 검증하지 않았으니 재료 양과 익힘 정도는 직접 확인해 주세요. {r.translated?'영문 원문을 이 사이트가 한국어로 옮기면서 화씨 온도와 인치에는 미터법 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'원문이 바뀌어 번역을 다시 확인하는 동안 영문 원문을 보여 줍니다.'}</Note>:r.language==='en'?<Note>{r.translated?'영문 원자료를 이 사이트가 한국어로 옮겼습니다. 단위는 원자료의 미국식 컵과 술을 그대로 쓰고, 화씨 온도에는 섭씨 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.'}</Note>:null}
       {r.prepTime||r.cookTime||r.totalTime||r.servingSize?<div className="flex flex-wrap gap-4 border-y border-[var(--border)] py-2 my-3 text-sm">{r.prepTime?<span>준비 {r.prepTime}</span>:null}{r.cookTime?<span>조리 {r.cookTime}</span>:null}{r.totalTime?<span>전체 {r.totalTime}</span>:null}{r.servingSize?<span>1회 제공량 {r.servingSize}</span>:null}</div>:null}
       <IngredientChips list={r.ingredients} cuisine={r.cuisine} />
+      {r.dishId ? <p className="mt-1 text-xs"><Link className="link" to={`/dishes?id=${r.dishId}`}>요리 사전에서 이 요리 보기</Link></p> : null}
       {r.tags.length ? (
         <div className="mt-2">
           <TagList>

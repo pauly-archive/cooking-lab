@@ -53,7 +53,7 @@ const international: Recipe[] = nih.recipes.map(r=>({
 
 /** scripts/fetch-wikibooks-recipes.mjs 가 만든 원문 한 건 */
 type WikiSource = WikiRecipe & { id: string; page: string; title: string; revid: number; revisionTime: string; url: string; historyUrl: string };
-export type WikiTranslation = { revid: number; title: string; time?: string; tags: string[]; g?: Record<string, string>; i: string[]; s: string[]; n: string[] };
+export type WikiTranslation = { revid: number; title: string; dish?: string; time?: string; tags: string[]; g?: Record<string, string>; i: string[]; s: string[]; n: string[] };
 const wikiTranslations = wbKo.recipes as Record<string, WikiTranslation | undefined>;
 
 /** 번역 재료 글은 이름|양 모양입니다. 양이 숫자와 단위뿐이면 인분에 맞춰 바꾸고, 범위나 설명이 붙으면 글 그대로 둡니다 */
@@ -74,6 +74,7 @@ export function wikibooksRecipe(r: WikiSource, t: WikiTranslation | undefined = 
     tags: t?.tags ?? [], memo: '', fav: false, createdAt: wb.source.fetchedAt, cuisine: '한식' as const,
     source: wb.source.name, sourceUrl: r.url, historyUrl: r.historyUrl, sourceLicense: wb.source.license, licenseUrl: wb.source.licenseUrl,
     language: 'en' as const,
+    ...(t?.dish ? { dishId: t.dish } : {}),
     attribution: `위키북스 기여자가 쓴 ${r.page} 문서의 ${r.revid}판을 바탕으로 이 사이트가 위키 문법을 정리했습니다.${ok ? ' 한국어 번역도 이 사이트가 했으며 원문과 같은 CC BY-SA 4.0 조건으로 공개합니다.' : ''} 사진은 쓰지 않았습니다.`,
   };
   if (!ok) {
