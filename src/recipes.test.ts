@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatAmount, ingredientToLine, matchesIngredients, parseIngredientLine, scaleIngredients, toMl, type Recipe } from './recipes';
+import { formatAmount, ingredientToLine, matchesIngredients, ingredientMatches, koreanIngredientKeywords, parseIngredientLine, scaleIngredients, toMl, type Recipe } from './recipes';
 
 const r = (names: string[]): Recipe => ({
   id: 'x',
@@ -59,4 +59,13 @@ describe('단위 환산', () => {
     expect(toMl(2, 'tsp')).toBe(10);
     expect(toMl(0.5, 'cup')).toBe(120);
   });
+});
+
+
+it('영어 원문 재료를 한국어로 검색하고 일부 일치를 수치로 구분합니다',()=>{
+  const recipe=r(['boneless chicken breast','fresh garlic','green bell pepper']);
+  expect(matchesIngredients(recipe,'닭가슴살, 마늘')).toBe(true);
+  expect(matchesIngredients(recipe,'마늘, 감자')).toBe(false);
+  expect(ingredientMatches(recipe,'마늘, 감자')).toEqual({matched:1,total:2});
+  expect(koreanIngredientKeywords('fresh salmon')).toContain('연어');
 });

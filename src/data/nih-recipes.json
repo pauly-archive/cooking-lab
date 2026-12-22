@@ -1,0 +1,3732 @@
+{
+  "source": {
+    "name": "미국 국립심장폐혈액연구소 NHLBI",
+    "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes",
+    "license": "Public domain",
+    "policy": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+    "fetchedAt": "2026-12-22",
+    "attribution": "Source: National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services."
+  },
+  "recipes": [
+    {
+      "id": "nih-20-minute-chicken-creole",
+      "title": "치킨 크리올",
+      "originalTitle": "20-Minute Chicken Creole",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "boneless, skinless chicken breast, cut into thin strips",
+          "amount": 12,
+          "unit": "oz"
+        },
+        {
+          "name": "canned whole peeled tomatoes, chopped",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "chili sauce (look for lowest sodium version)",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "green bell pepper, rinsed and chopped",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "celery, rinsed and chopped",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "onion, chopped",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "1 Tbsp garlic, minced (about 2–3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "crushed red pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "Cooking spray",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Spray sauté pan with cooking spray. Preheat over high heat.",
+        "Cook chicken in hot sauté pan, stirring for 3–5 minutes. Reduce heat.",
+        "Add tomatoes with juice, chili sauce, green pepper, celery, onion, garlic, basil, parsley, crushed red pepper, and salt. Bring to boil over high heat, and then reduce heat to simmer.",
+        "Simmer, covered, for 10 minutes."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "1½ C",
+      "nutrition": {
+        "kcal": 274,
+        "sodium": 383
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/20-minute-chicken-creole"
+    },
+    {
+      "id": "nih-alaska-salmon-salad",
+      "title": "알래스카 연어 샐러드",
+      "originalTitle": "Alaska Salmon Salad",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "1 fillet (14 oz) salmon",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped green onion",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "chopped celery",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "nonfat plain yogurt",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "lemon juice",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "Ground black pepper, to taste",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Bake fresh, unsalted salmon (until it flakes easily with a fork in the thickest part). Flake, place in a bowl, and chill.",
+        "After salmon has chilled, stir in the remaining ingredients.",
+        "Season with black pepper to taste.",
+        "Serve as a side dish or salad, or spread on pilot bread or unsalted crackers."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "30 minutes",
+      "servingSize": "¼ C",
+      "nutrition": {
+        "kcal": 105,
+        "sodium": 47
+      },
+      "sourceBook": "Honoring the Gift of Heart Health Manual for American Indians and Native Alaskans",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/alaska-salmon-salad"
+    },
+    {
+      "id": "nih-apple-coffee-cake",
+      "title": "사과 커피 케이크",
+      "originalTitle": "Apple Coffee Cake",
+      "servings": 20,
+      "ingredients": [
+        {
+          "name": "tart apples, cored, peeled, and chopped",
+          "amount": 5,
+          "unit": "C"
+        },
+        {
+          "name": "sugar",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "dark raisins",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "pecans, chopped",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "vegetable oil",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "vanilla",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "1 egg, beaten",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "sifted all-purpose flour",
+          "amount": 2.5,
+          "unit": "C"
+        },
+        {
+          "name": "baking soda",
+          "amount": 1.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground cinnamon",
+          "amount": 2,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Preheat oven to 350 °F. Lightly oil a 13×9×2-inch pan.",
+        "In a large mixing bowl, combine apples with sugar, raisins, and pecans; mix well. Let stand for 30 minutes.",
+        "Stir in oil, vanilla, and egg. Sift together flour, baking soda, and cinnamon; stir into apple mixture about 1/3 at a time, stirring just enough to moisten dry ingredients.",
+        "Turn batter into pan. Bake 35 to 40 minutes, until a toothpick inserted in the center of the cake comes out clean.",
+        "Cool cake slightly before serving."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "40 minutes",
+      "servingSize": "3½-inch × 2½-inch piece",
+      "nutrition": {
+        "kcal": 188,
+        "sodium": 68
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/apple-coffee-cake"
+    },
+    {
+      "id": "nih-asian-style-steamed-salmon",
+      "title": "아시아식 연어찜",
+      "originalTitle": "Asian-Style Steamed Salmon",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "low-sodium chicken broth",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "½ C shiitake mushroom caps, rinsed and sliced (or substitute dried shiitake mushrooms)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 Tbsp fresh ginger, minced (or 2 tsp ground)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "scallions (green onions), rinsed and chopped",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "lite soy sauce",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "sesame oil (optional)",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "12 oz salmon fillet, cut into 4 portions (3 oz each)",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Combine chicken broth, mushroom caps, ginger, scallions, soy sauce, and sesame oil (optional) in a large, shallow sauté pan. Bring to a boil over high heat, then lower heat and simmer for 2–3 minutes.",
+        "Add salmon fillets, and cover with a tight-fitting lid. Cook gently over low heat for 4–5 minutes or until the salmon flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+        "Serve one piece of salmon with ¼ cup of broth."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "10 minutes",
+      "servingSize": "3 oz salmon, 1/4 C broth",
+      "nutrition": {
+        "kcal": 175,
+        "sodium": 208
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/asian-style-steamed-salmon"
+    },
+    {
+      "id": "nih-asparagus-lemon-sauce",
+      "title": "레몬 소스 아스파라거스",
+      "originalTitle": "Asparagus With Lemon Sauce",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "20 medium asparagus spears, rinsed and trimmed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 fresh lemon, rinsed (for peel and juice)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "reduced-fat mayonnaise",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "dried parsley",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.0625,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Place 1 inch of water in a 4-quart pot with a lid. Place a steamer basket inside the pot, and add asparagus. Cover and bring to a boil over high heat. Reduce heat to medium. Cook for 5–10 minutes, until asparagus is easily pierced with a sharp knife. Do not overcook.",
+        "While the asparagus cooks, grate the lemon zest into a small bowl. Cut the lemon in half and squeeze the juice into the bowl. Use the back of a spoon to press out extra juice and remove pits. Add mayonnaise, parsley, pepper, and salt. Stir well. Set aside.",
+        "When the asparagus is tender, remove the pot from the heat. Place asparagus spears in a serving bowl. Drizzle the lemon sauce evenly over the asparagus (about 1½ teaspoons per portion) and serve."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "10 minutes",
+      "servingSize": "5 spears, 1½ tsp sauce",
+      "nutrition": {
+        "kcal": 39,
+        "sodium": 107
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/asparagus-lemon-sauce"
+    },
+    {
+      "id": "nih-autumn-salad",
+      "title": "가을 샐러드",
+      "originalTitle": "Autumn Salad",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "1 Granny Smith apple, rinsed and sliced thinly (with skin)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "lemon juice",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 bag mixed lettuce greens (or your favorite lettuce) (about 5 C), rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "dried cranberries",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "walnuts, chopped",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "unsalted sunflower seeds",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "low-fat raspberry vinaigrette dressing",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        }
+      ],
+      "steps": [
+        "Sprinkle lemon juice on the apple slices.",
+        "Mix the lettuce, cranberries, apple, walnuts, and sunflower seeds in a bowl.",
+        "Toss with raspberry vinaigrette dressing, to lightly cover the salad, and serve."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "1 C salad",
+      "nutrition": {
+        "kcal": 138,
+        "sodium": 41
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/autumn-salad"
+    },
+    {
+      "id": "nih-baby-spinach-golden-raisins-and",
+      "title": "건포도와 잣을 곁들인 어린 시금치",
+      "originalTitle": "Baby Spinach With Golden Raisins and Pine Nuts",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "pine nuts",
+          "amount": 4,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "2 bags (10 oz each) leaf spinach, rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "golden seedless raisins",
+          "amount": 0.6666666666666666,
+          "unit": "C"
+        },
+        {
+          "name": "ground nutmeg",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.125,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "In a medium nonstick pan over high heat, cook and stir the pine nuts until they begin to brown lightly and smell toasted, but not burnt. Set the pine nuts aside in another dish.",
+        "Return the pan to the burner over medium-high heat. Add ¼ cup water. As it begins to boil, add a small handful of the spinach. Cook and stir just until it begins to wilt. Then push it to the side of the pan, and add another ¼ cup water and handful of spinach. Continue until all the spinach has been cooked, adding the raisins with the last handful of spinach.",
+        "Sprinkle with nutmeg and salt. Cook and stir until all the spinach is wilted and the raisins are warm.",
+        "Remove from heat. Press out excess water. Place 1 cup spinach and raisins in a serving bowl. Top with pine nuts."
+      ],
+      "prepTime": "0 minutes",
+      "cookTime": "10 minutes",
+      "servingSize": "1 C spinach and raisins",
+      "nutrition": {
+        "kcal": 76,
+        "sodium": 130
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baby-spinach-golden-raisins-and"
+    },
+    {
+      "id": "nih-baked-fish",
+      "title": "오븐 생선구이",
+      "originalTitle": "Baked Fish",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "fish fillets",
+          "amount": 2,
+          "unit": "lb"
+        },
+        {
+          "name": "lemon juice",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "¼ C fat-free or 1 percent buttermilk",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 drops hot sauce",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "fresh garlic, minced",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground white pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "onion powder",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "½ C cornflakes, crumbled, or regular bread crumbs",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "vegetable oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 fresh lemon, cut in wedges",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat oven to 475 °F.",
+        "Drizzle lemon juice on fish. Then, pat dry.",
+        "Combine milk, hot sauce, and garlic in a mixing bowl.",
+        "Combine white pepper, salt, and onion powder with cornflakes, and spread on a plate.",
+        "Let fillets sit briefly in milk mixture. Remove a fillet, coat on both sides with seasoned crumbs, and let stand briefly until coating sticks to each side of fish. Repeat for all fillets.",
+        "Arrange fillets on a lightly oiled shallow baking dish.",
+        "Bake for 20 minutes on middle rack without turning.",
+        "Cut into 6 pieces. Serve with fresh lemon."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "25 minutes",
+      "servingSize": "1 cut piece",
+      "nutrition": {
+        "kcal": 183,
+        "sodium": 325
+      },
+      "sourceBook": "Heart Healthy Home Cooking African American Style",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-fish"
+    },
+    {
+      "id": "nih-baked-french-fries",
+      "title": "오븐 감자튀김",
+      "originalTitle": "Baked French Fries",
+      "servings": 5,
+      "ingredients": [
+        {
+          "name": "4 large potatoes (2 lbs)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "ice water",
+          "amount": 8,
+          "unit": "C"
+        },
+        {
+          "name": "garlic powder",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "onion powder",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "white pepper",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "allspice",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "hot pepper flakes",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "vegetable oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        }
+      ],
+      "steps": [
+        "Scrub potatoes and cut them into long ½-inch strips. Place the strips in the ice water, cover, and chill for 1 hour or longer.",
+        "Remove potato strips and dry them thoroughly. Preheat oven to 475 °F.",
+        "Place garlic powder, onion powder, salt, white pepper, allspice, and pepper flakes in a plastic bag. Toss the potato strips in the spice mixture.",
+        "Put the potato strips in a shallow baking pan, and brush them with oil.",
+        "Cover the baking pan with aluminum foil, and bake at 475 °F for 15 minutes.",
+        "Remove the foil, and continue baking, uncovered, for an additional 15 to 20 minutes or until golden brown. Turn fries occasionally to brown on all sides."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "35 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 238,
+        "sodium": 163
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-french-fries"
+    },
+    {
+      "id": "nih-baked-salmon-dijon",
+      "title": "디종 머스터드 연어구이",
+      "originalTitle": "Baked Salmon Dijon",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "fat-free sour cream",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "dried dill",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "scallions (green onions), rinsed and finely chopped",
+          "amount": 3,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "Dijon mustard",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "lemon juice",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1½ lb salmon fillet, cut into 6 portions (4 oz each)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "garlic powder",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "Cooking spray",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat oven to 400 °F.",
+        "Whisk sour cream, dill, scallions, mustard, and lemon juice in a small bowl to blend.",
+        "Lightly coat baking sheet with cooking spray.",
+        "Place salmon, skin side down, on the prepared baking sheet. Sprinkle with garlic powder and pepper, then spread with sauce.",
+        "Bake salmon fillets until each is opaque in the center and flakes easily with a fork in the thickest part, about 20 minutes (to a minimum internal temperature of 145 °F).",
+        "Serve immediately."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "4 oz salmon",
+      "nutrition": {
+        "kcal": 196,
+        "sodium": 229
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-salmon-dijon"
+    },
+    {
+      "id": "nih-baked-tilapia-tomatoes",
+      "title": "토마토 틸라피아 구이",
+      "originalTitle": "Baked Tilapia With Tomatoes",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Cooking spray",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 tilapia fillets",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 medium tomatoes, peeled and chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "thyme",
+          "amount": 1.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "pitted black olives, diced",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "red pepper flakes",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 cloves garlic, minced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "red onion, diced",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "lime juice",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "Parsley and lemon wedges for garnish",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat oven to 400 °F.",
+        "Spray baking dish with cooking spray.",
+        "Arrange fillets in the baking dish. The dish should be large enough so the fillets do not overlap.",
+        "Mix remaining ingredients, except parsley and lemon wedges, in a bowl.",
+        "Spoon the tomato mixture evenly over the fillets.",
+        "Bake uncovered 15 to 20 minutes or until the fish flakes easily with a fork.",
+        "Garnish with parsley and a lemon wedge, and serve."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "25 minutes",
+      "servingSize": "1 fillet",
+      "nutrition": {
+        "kcal": 265,
+        "sodium": 172
+      },
+      "sourceBook": "Delicious Heart Healthy Latino Recipes",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-tilapia-tomatoes"
+    },
+    {
+      "id": "nih-braised-cod-leeks",
+      "title": "리크와 대구 조림",
+      "originalTitle": "Braised Cod With Leeks",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "butter",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "leeks, split lengthwise, sliced thin, and rinsed well",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "3 medium carrots, rinsed, peeled, and cut into thin sticks",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 new (red) potatoes, rinsed and sliced into ½-inch thick circles",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "2 Tbsp fresh parsley, rinsed, dried, and chopped (or 2 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "12 oz cod fillets, cut into 4 portions (3 oz each)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "salt",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Heat butter in a large sauté pan. Add leeks and carrots, and cook gently for 3–5 minutes, stirring often, until the vegetables begin to soften.",
+        "Add potatoes, chicken broth, parsley, and salt and pepper, and bring to a boil over high heat. Reduce heat and simmer gently until the vegetables are just tender, about 10–12 minutes.",
+        "Add cod fillets, and cover with a tight-fitting lid. Continue cooking over low heat for an additional 5 minutes or until the fish is white and flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+        "Serve each cod fillet with 1½ cups broth and vegetables."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "25 minutes",
+      "servingSize": "3 oz cod, 1½ C broth and vegetables",
+      "nutrition": {
+        "kcal": 158,
+        "sodium": 437
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/braised-cod-leeks"
+    },
+    {
+      "id": "nih-caribbean-pink-beans",
+      "title": "카리브식 핑크빈",
+      "originalTitle": "Caribbean Pink Beans",
+      "servings": 16,
+      "ingredients": [
+        {
+          "name": "dried pink beans",
+          "amount": 1,
+          "unit": "lb"
+        },
+        {
+          "name": "2 medium plantains, finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 large tomato, rinsed and finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 small red bell pepper, rinsed and finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 medium white onion, finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1½ Tbsp garlic, minced (about 3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "salt",
+          "amount": 1.5,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Rinse and pick through beans for rocks and other debris (discard these). Put beans in a large pot, and add 10 cups of water. Place pot in refrigerator, and allow beans to soak overnight.",
+        "Place the soaked and drained beans in a large pot with enough water to cover them by about 1 inch. Boil gently with lid tilted until beans are soft, about 1 hour. Add more water while beans are cooking if water level drops below the top of the beans.",
+        "Add plantains, tomato, red pepper, onion, garlic, and salt. Continue cooking at low heat until plantains are soft.",
+        "Serve warm."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "1 hour",
+      "servingSize": "1/2 C beans",
+      "nutrition": {
+        "kcal": 133,
+        "sodium": 205
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/caribbean-pink-beans"
+    },
+    {
+      "id": "nih-chicken-and-mushroom-fricassee",
+      "title": "닭고기 버섯 프리카세",
+      "originalTitle": "Chicken and Mushroom Fricassee",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 carton (10 oz) white button mushrooms, rinsed and quartered",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "leeks, split into quarters, then sliced into small squares and rinsed well",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "potatoes, peeled and diced",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "celery, rinsed and diced",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "1 C pearl onions, raw or frozen",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "amount": 3,
+          "unit": "C"
+        },
+        {
+          "name": "1 lb skinless chicken legs or thighs (4 whole legs, split, or 8 thighs)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 Tbsp each fresh herbs (such as parsley and chives), rinsed, dried, and minced (or 2 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "lemon juice",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "cornstarch",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "fat-free sour cream",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Preheat oven to 350 ºF.",
+        "Heat olive oil in a medium-sized heavy-bottom roasting or braising pan (a large sauté pan with a metal handle will work as well).",
+        "Add mushrooms to pan, and cook until golden brown, about 3–5 minutes. Add leeks, potatoes, celery, and pearl onions, and continue to cook until the vegetables become soft, about 3–5 additional minutes.",
+        "Add chicken broth to the pan, and bring to a boil. Add chicken legs to the pan, cover, and place in the heated oven for about 20 minutes or until the chicken legs are tender when pierced with a fork (to a minimum internal temperature of 165 °F).",
+        "When chicken legs are tender, remove legs from the pan, return the pan to the stovetop, and bring the liquid to a boil. Add herbs and lemon juice.",
+        "In a bowl, mix the cornstarch with the sour cream, and add to the pan. Bring back to a boil and then remove from the heat.",
+        "Season with salt and pepper, and pour 1 cup of vegetables and sauce over chicken."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "30 minutes",
+      "servingSize": "1 chicken leg, 1 C vegetables and sauce",
+      "nutrition": {
+        "kcal": 242,
+        "sodium": 430
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-and-mushroom-fricassee"
+    },
+    {
+      "id": "nih-chicken-chile-stew",
+      "title": "닭고기 칠리 스튜",
+      "originalTitle": "Chicken Chile Stew",
+      "servings": 10,
+      "ingredients": [
+        {
+          "name": "Nonstick cooking spray",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "3 lb boneless, skinless chicken (breast or leg), cubed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "3 stalks celery, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 medium tomato, diced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "7 green chilies, roasted, peeled, seeded, and chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 cloves garlic, peeled and crushed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "Ground black pepper to taste",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Spray a heavy iron skillet with cooking spray, and preheat over medium heat. Brown the chicken cubes, in batches, with cooking spray as needed.",
+        "Place the meat in a 3- or 4-quart casserole (with cover), and add the remaining ingredients.",
+        "Deglaze the skillet: On high heat, add some cold water and scrape the hardened juices with a spoon or spatula to dissolve them into the water. Add the sauce to the casserole.",
+        "Add water to barely cover the ingredients. Cover the casserole, and simmer until the stew is thick and the meat is very tender, about 1½ hours.",
+        "Add black pepper to taste before serving."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "1 hour 45 minutes",
+      "servingSize": "½ C",
+      "nutrition": {
+        "kcal": 189,
+        "sodium": 90
+      },
+      "sourceBook": "Honoring the Gift of Heart Health Manual for American Indians and Native Alaskans",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-chile-stew"
+    },
+    {
+      "id": "nih-chicken-picadillo",
+      "title": "닭고기 피카디요",
+      "originalTitle": "Chicken Picadillo",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "1 large yellow onion, finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 medium green bell pepper, rinsed and finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 medium red bell pepper, rinsed and finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1½ Tbsp garlic, mashed (about 3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "boneless, skinless chicken breast, cut into thin strips",
+          "amount": 12,
+          "unit": "oz"
+        },
+        {
+          "name": "no-salt-added tomato sauce",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "lemon juice",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "ground cumin",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 bay leaves",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "water",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "golden seedless raisins",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "For garnish:1 Tbsp fresh cilantro, rinsed, dried, and chopped (or substitute 1 tsp dried coriander)1 Tbsp capers, drained2 Tbsp green olives, chopped",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Heat olive oil in a large sauté pan over medium heat. Add the onion, bell peppers, and garlic, and sauté until vegetables are soft, about 5 minutes.",
+        "Add the chicken, and stir fry for another 5–10 minutes until chicken is no longer pink inside.",
+        "Add the tomato sauce, chicken broth, lemon juice, cumin, bay leaves, water, and raisins to the vegetables and chicken.",
+        "Cover the pan, and reduce the heat. Simmer for 10 minutes.",
+        "Remove the bay leaves, and garnish with fresh cilantro, capers, and green olives, and serve."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "25 minutes",
+      "servingSize": "¾ C chicken and vegetables",
+      "nutrition": {
+        "kcal": 162,
+        "sodium": 133
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-picadillo"
+    },
+    {
+      "id": "nih-chicken-salad",
+      "title": "닭고기 샐러드",
+      "originalTitle": "Chicken Salad",
+      "servings": 5,
+      "ingredients": [
+        {
+          "name": "boneless, skinless chicken breast",
+          "amount": 3.25,
+          "unit": "C"
+        },
+        {
+          "name": "chopped celery",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "lemon juice",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "onion powder",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "reduced-fat mayonnaise",
+          "amount": 3,
+          "unit": "Tbsp"
+        }
+      ],
+      "steps": [
+        "Bake chicken, cut into cubes, and refrigerate.",
+        "In a large bowl, combine the rest of the ingredients. Add chilled chicken, and mix well."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "¾ C",
+      "nutrition": {
+        "kcal": 176,
+        "sodium": 179
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-salad"
+    },
+    {
+      "id": "nih-cold-fusilli-pasta-summer",
+      "title": "여름 채소 푸실리 냉파스타",
+      "originalTitle": "Cold Fusilli Pasta with Summer Vegetables",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "whole-wheat fusilli (spiral) pasta",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "cherry tomatoes, rinsed and halved",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "1 large green bell pepper, rinsed and sliced in pieces ¼ inch wide by 2 inches long",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "red onion, thinly sliced",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "1 medium zucchini, rinsed and shredded finely or sliced into small chunks (about 1 C)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 Tbsp fresh basil, rinsed, dried, and cut into thin strips (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "extra virgin olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "balsamic vinegar",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "shredded parmesan cheese",
+          "amount": 0.5,
+          "unit": "C"
+        }
+      ],
+      "steps": [
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "Add pasta, and cook according to package directions for the shortest recommended time, about 8–9 minutes. Drain. Rinse pasta under cold running water to cool, about 3 minutes.",
+        "Place all the vegetables and beans in a large salad serving bowl. Season with basil, salt, and pepper.",
+        "Add the cooled pasta.",
+        "Combine olive oil and vinegar in a small bowl. Mix until completely blended. Pour over vegetables and pasta. Mix gently until well coated.",
+        "Divide into four equal portions. Top each with 2 tablespoons shredded parmesan cheese.",
+        "Note: If you can't find beans labeled \"low-sodium,\" compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "10 minutes",
+      "servingSize": "about 1½ C pasta",
+      "nutrition": {
+        "kcal": 418,
+        "sodium": 455
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/cold-fusilli-pasta-summer"
+    },
+    {
+      "id": "nih-couscous-carrots-walnuts-and",
+      "title": "당근, 호두, 건포도 쿠스쿠스",
+      "originalTitle": "Couscous With Carrots, Walnuts, and Raisins",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "couscous (try whole-wheat couscous)",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "walnuts, coarsely chopped",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "½ tsp pumpkin pie spice or cinnamon",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "water",
+          "amount": 1.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "raisins",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "½ C carrots, rinsed, peeled, and shredded or thinly sliced; cut in half",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "In a 4-quart saucepan over medium heat, cook and stir couscous, olive oil, walnuts, salt, pepper, and spice just until couscous begins to brown.",
+        "Slowly add water, then raisins and carrots. Cover. Bring to a boil over high heat.",
+        "Remove from the heat, and let stand for 10 minutes.",
+        "Fluff with a fork. Serve immediately."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "12 minutes",
+      "servingSize": "1/2 C couscous",
+      "nutrition": {
+        "kcal": 218,
+        "sodium": 155
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/couscous-carrots-walnuts-and"
+    },
+    {
+      "id": "nih-creamy-squash-soup-shredded-apples",
+      "title": "사과채 호박 크림 수프",
+      "originalTitle": "Creamy Squash Soup With Shredded Apples",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "2 boxes (16 oz each) frozen pureed winter (butternut) squash",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 medium apples (try Golden Delicious or Gala)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "pumpkin pie spice",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 cans (12 oz each) fat-free evaporated milk",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Place the frozen squash in a microwave-safe dish. Cover loosely. Defrost in the microwave on medium power for 5–10 minutes, until mostly thawed.",
+        "Meanwhile, peel then shred the apples using a grater or food processor, or peel and finely chop apples into thin strips. Set aside ¼ cup.",
+        "Warm oil in a 4-quart saucepan over medium heat. Add all but ¼ cup of the apples. Cook and stir until apples soften, about 5 minutes.",
+        "Stir in thawed squash and pumpkin pie spice.",
+        "Add the evaporated milk about ½ cup at a time, stirring after each addition.",
+        "Season with salt and pepper.",
+        "Cook and stir over high heat just until soup is about to boil.",
+        "Ladle into individual soup bowls. Top each with a tablespoon of the unused apples. Sprinkle with additional pumpkin pie spice, if desired."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "1½ C soup",
+      "nutrition": {
+        "kcal": 334,
+        "sodium": 370
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/creamy-squash-soup-shredded-apples"
+    },
+    {
+      "id": "nih-flavorful-green-beans",
+      "title": "그린빈 요리",
+      "originalTitle": "Flavorful Green Beans",
+      "servings": 7,
+      "ingredients": [
+        {
+          "name": "fresh green beans",
+          "amount": 2,
+          "unit": "lb"
+        },
+        {
+          "name": "cold water",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "Nonstick cooking spray",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped onions",
+          "amount": 0.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "4 cloves garlic, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried basil",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried oregano",
+          "amount": 0.5,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Rinse green beans and snap off tips.",
+        "Place green beans in a large pot and add ½ cup of cold water.",
+        "Cook green beans on stovetop over medium heat for 10 minutes.",
+        "Spray a sauté pan with cooking spray, and sauté the chopped onions and garlic for 5 minutes, or until they are tender and very lightly browned.",
+        "Add onions, garlic, and black pepper to green beans. Spray the cooking spray over mixture, and cook on medium heat for another 20 minutes or until green beans are tender, but not soft. Stir occasionally.",
+        "Sprinkle dried basil and oregano over green beans. Mix and serve."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "40 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 40,
+        "sodium": 12
+      },
+      "sourceBook": "Heart Healthy Home Cooking African American Style",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/flavorful-green-beans"
+    },
+    {
+      "id": "nih-fresh-lumpia-lumpiang-sariwa",
+      "title": "필리핀식 생 룸피아",
+      "originalTitle": "Fresh Lumpia (Lumpiang Sariwa)",
+      "servings": 8,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp",
+          "group": "For filling"
+        },
+        {
+          "name": "½ C ground chicken breast or lean pork",
+          "amount": null,
+          "unit": "",
+          "group": "For filling"
+        },
+        {
+          "name": "shrimp, peeled and deveined",
+          "amount": 0.5,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "2 cloves garlic, chopped",
+          "amount": null,
+          "unit": "",
+          "group": "For filling"
+        },
+        {
+          "name": "cabbage, julienned",
+          "amount": 0.5,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "green beans, julienned",
+          "amount": 0.5,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "carrots, julienned",
+          "amount": 0.5,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "celery, julienned",
+          "amount": 0.25,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "jicama, julienned",
+          "amount": 0.25,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "amount": 0.5,
+          "unit": "C",
+          "group": "For filling"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp",
+          "group": "For filling"
+        },
+        {
+          "name": "black pepper",
+          "amount": 0.25,
+          "unit": "tsp",
+          "group": "For filling"
+        },
+        {
+          "name": "broth from preparing the filling",
+          "amount": 1,
+          "unit": "C",
+          "group": "For lumpia sauce"
+        },
+        {
+          "name": "lite soy sauce",
+          "amount": 1,
+          "unit": "Tbsp",
+          "group": "For lumpia sauce"
+        },
+        {
+          "name": "brown sugar",
+          "amount": 1,
+          "unit": "Tbsp",
+          "group": "For lumpia sauce"
+        },
+        {
+          "name": "3 cloves garlic, minced",
+          "amount": null,
+          "unit": "",
+          "group": "For lumpia sauce"
+        },
+        {
+          "name": "cornstarch",
+          "amount": 1,
+          "unit": "tsp",
+          "group": "For lumpia sauce"
+        },
+        {
+          "name": "cold water",
+          "amount": 2,
+          "unit": "Tbsp",
+          "group": "For lumpia sauce"
+        },
+        {
+          "name": "8 Vietnamese spring-roll wrappers or lumpia wrappers",
+          "amount": null,
+          "unit": "",
+          "group": "For wrap"
+        },
+        {
+          "name": "8 pieces red leaf lettuce",
+          "amount": null,
+          "unit": "",
+          "group": "For wrap"
+        },
+        {
+          "name": "dry roasted peanuts, chopped",
+          "amount": 0.3333333333333333,
+          "unit": "C",
+          "group": "For wrap"
+        }
+      ],
+      "steps": [
+        "Prepare the filling: Heat oil in a sauté pan, and sauté the ground meat with the shrimp and garlic.",
+        "Add the vegetables (cabbage, green beans, carrots, celery, and jicama), and sauté until slightly crisp.",
+        "Add the chicken broth, and continue until vegetables are cooked. Season with salt and black pepper.",
+        "Remove from heat and use a colander to strain; save the broth for use in preparing the lumpia sauce (steps below). Let meat and vegetable mixture cool to room temperature.",
+        "Meanwhile, prepare the sauce: Mix 1 cup of the broth strained from the cooked filling, soy sauce, brown sugar, and garlic together in a saucepan, and bring to a boil.",
+        "In a small bowl, mix the cornstarch in 2 tablespoons of cold water. Slowly add the cornstarch mixture to the broth in the saucepan. Stir over medium heat until sauce thickens.",
+        "To assemble the spring rolls: Soak one spring roll wrapper in warm water until soft and transparent. Dry immediately with a paper towel.",
+        "Place the wrapper on a plate, and lay a piece of lettuce on the wrapper. Put 2 tablespoons of the meat and vegetable mixture on the wrapper.",
+        "Fold bottom of wrapper over filling; wrap one side over filling and roll to the other side (to seal in the filling).",
+        "Repeat with remaining wrappers and filling.",
+        "Serve with lumpia sauce on top. Sprinkle with chopped peanuts."
+      ],
+      "prepTime": "30 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "1 lumpia",
+      "nutrition": {
+        "kcal": 160,
+        "sodium": 150
+      },
+      "sourceBook": "Healthy Heart, Healthy Family Manual for the Filipino Community",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/fresh-lumpia-lumpiang-sariwa"
+    },
+    {
+      "id": "nih-garden-potato-salad",
+      "title": "가든 감자 샐러드",
+      "originalTitle": "Garden Potato Salad",
+      "servings": 10,
+      "ingredients": [
+        {
+          "name": "3 lb potatoes (about 6 large), boiled in jackets, peeled and cut into ½-inch cubes",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped celery",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "sliced green onion",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "chopped parsley",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 C low-fat (1 percent) cottage cheese",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "¾ C low-fat (1 percent) milk",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "lemon juice",
+          "amount": 3,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "cider vinegar",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "celery seed",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dill weed",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dry mustard",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "white pepper",
+          "amount": 0.5,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "In a large bowl, place potatoes, celery, green onion, and parsley.",
+        "Meanwhile, in a blender or food processor, blend cottage cheese, milk, lemon juice, vinegar, celery seed, dill weed, dry mustard, and white pepper until smooth. Chill for 1 hour.",
+        "Pour chilled cottage cheese mixture over vegetables; mix well.",
+        "Chill for at least 30 minutes before serving."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 151,
+        "sodium": 118
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/garden-potato-salad"
+    },
+    {
+      "id": "nih-grapesicles",
+      "title": "포도 아이스바",
+      "originalTitle": "Grapesicles",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "48 green seedless grapes, rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "48 red seedless grapes, rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "6-inch wooden skewers",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Thread six grapes, alternating grape colors, onto each wooden skewer.",
+        "Place skewers into the freezer for 30 minutes, or until frozen.",
+        "Serve immediately.",
+        "Note: Skewers have sharp edges, so monitor younger children while eating, or take the grapes off the skewers for them. Grapes should be cut in half for children under 3 years old to prevent choking."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "30 minutes",
+      "servingSize": "4 skewers",
+      "nutrition": {
+        "kcal": 83,
+        "sodium": 2
+      },
+      "sourceBook": "Deliciously Healthy Family Meals",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grapesicles"
+    },
+    {
+      "id": "nih-grilled-tuna-chickpea-and-spinach",
+      "title": "병아리콩 시금치 샐러드와 참치구이",
+      "originalTitle": "Grilled Tuna With Chickpea and Spinach Salad",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "1 Tbsp olive or canola oil",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 Tbsp garlic, minced (about 2–3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "lemon juice",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 Tbsp oregano, minced (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "12 oz tuna steak, cut into 4 portions (3 oz each)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "For salad:½ can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed½ bag (10 oz) leaf spinach, rinsed and dried1 Tbsp lemon juice1 medium tomato, rinsed and cut into wedges⅛ tsp salt⅛ tsp ground black pepper",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat grill pan or oven broiler (with the rack 3 inches from heat source) on high temperature.",
+        "Combine oil, garlic, lemon juice, and oregano, and brush over tuna steaks. Marinate for 5–10 minutes.",
+        "Meanwhile, combine all salad ingredients. (Salad can be made up to 2 hours in advance and refrigerated.)",
+        "Grill or broil tuna on high heat for 3–4 minutes on each side until the flesh is opaque and separates easily with a fork (to a minimum internal temperature of 145 °F).",
+        "Serve one tuna steak over 1 cup of mixed salad.",
+        "Note: If you can't find beans labeled \"low sodium,\" compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+      ],
+      "prepTime": "25 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "1 tuna steak, 1 C salad",
+      "nutrition": {
+        "kcal": 282,
+        "sodium": 418
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grilled-tuna-chickpea-and-spinach"
+    },
+    {
+      "id": "nih-hawaiian-huli-huli-chicken",
+      "title": "하와이식 훌리훌리 치킨",
+      "originalTitle": "Hawaiian Huli Huli Chicken",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "12 oz boneless, skinless chicken breast, cut into 1-inch cubes (24 cubes) (about 2 large breasts)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 C fresh pineapple, diced (24 pieces) (or canned pineapple chunks in juice)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "8 6-inch wooden skewers",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "For sauce:2 Tbsp ketchup2 Tbsp lite soy sauce2 Tbsp honey2 tsp orange juice1 tsp garlic, minced (about 1 clove)1 tsp ginger, minced",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat a broiler or grill on medium-high heat.",
+        "Thread three chicken cubes and three pineapple chunks alternately on each skewer.",
+        "Combine ingredients for sauce and mix well; separate into two bowls and set one aside for later.",
+        "Grill skewers for 3–5 minutes on each side. Brush or spoon sauce (from the bowl that wasn’t set aside) onto chicken and pineapple about every other minute. Discard the sauce when done with this step.",
+        "To prevent chicken from drying out, finish cooking skewers in a 350 °F oven immediately after grilling (to a minimum internal temperature of 165 °F). Using a clean brush or spoon, coat with sauce from the set-aside bowl before serving.",
+        "Note: Skewers have sharp edges, so monitor younger children while eating, or take the chicken off the skewers for them."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "30 minutes",
+      "servingSize": "2 skewers",
+      "nutrition": {
+        "kcal": 156,
+        "sodium": 320
+      },
+      "sourceBook": "Deliciously Healthy Family Meals",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/hawaiian-huli-huli-chicken"
+    },
+    {
+      "id": "nih-heavenly-chicken-angel-hair-pasta",
+      "title": "닭고기 엔젤헤어 파스타",
+      "originalTitle": "Heavenly Chicken With Angel Hair Pasta",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "onion, finely chopped",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "1 Tbsp garlic, minced or pressed (about 2–3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 C broccoli florets, rinsed (about 1 lb)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "very thinly sliced chicken breast, cut in 1/2-inch strips",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "1 jar (26 oz) no-salt-added pasta sauce",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "ground cayenne pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "whole-wheat angel hair pasta",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "Cooking spray",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "While the water heats, chop onion, mince garlic, and cut broccoli into tiny florets. Set aside.",
+        "In a large nonstick pan, heat olive oil until very hot. Add the chicken. Cook and stir until lightly browned on both sides, about 5–8 minutes. Place chicken on a clean plate, and cover to keep warm.",
+        "Coat pan with cooking spray. Over medium heat, cook and stir the onion for about 3 minutes. Add the garlic and broccoli. Cook and stir for 2 more minutes.",
+        "Return the chicken to the pan. Add entire jar of pasta sauce, cayenne pepper, and salt. Gently mix to blend ingredients. Cover. Simmer until chicken and vegetables are warmed through, about 4 minutes.",
+        "Drop pasta into boiling water. Cook according to package directions for the shortest recommended time, about 2 minutes. Drain.",
+        "Divide pasta among four dinner plates (about 1 cup each). Top each with one-fourth of the chicken and sauce mixture. Serve immediately."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "15 minutes",
+      "servingSize": "about 2 C pasta and chicken",
+      "nutrition": {
+        "kcal": 452,
+        "sodium": 412
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/heavenly-chicken-angel-hair-pasta"
+    },
+    {
+      "id": "nih-homemade-turkey-soup",
+      "title": "칠면조 수프",
+      "originalTitle": "Homemade Turkey Soup",
+      "servings": 16,
+      "ingredients": [
+        {
+          "name": "1 turkey carcass—it should have some meat (at least 2 C) remaining",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 medium onions",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "3 stalks of celery",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "dried thyme",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried rosemary",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried sage",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried basil",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried marjoram",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried tarragon",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "Ground black pepper, to taste",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "½ lb Italian pastina or other small pasta",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Place turkey carcass in a large 6-quart pot. Cover with water, at least ¾ full.",
+        "Peel onions, cut into large pieces, and add to pot. Wash celery stalks, slice, and add to pot as well.",
+        "Simmer, covered, for about 2 ½ hours.",
+        "Remove carcass from pot. Cool soup in the refrigerator (hint: divide soup into smaller, shallower containers for quicker cooling).",
+        "While soup is cooling, remove remaining meat from turkey carcass. Discard bones and cut meat into bite-sized pieces.",
+        "After soup has cooled, skim off fat from top. Return soup to pot.",
+        "Add turkey meat to skimmed soup, along with herbs and spices.",
+        "Bring to a boil and add pastina. Continue cooking on low boil for about 20 minutes, until pastina is done. Serve at once or refrigerate for later reheating."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "3 hours",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 226,
+        "sodium": 217
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/homemade-turkey-soup"
+    },
+    {
+      "id": "nih-lentil-soup",
+      "title": "렌틸콩 수프",
+      "originalTitle": "Lentil Soup",
+      "servings": 11,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "2 medium carrots, diced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 medium stalks celery, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 small yellow onion, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 cloves garlic, minced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "dried oregano",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried basil",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dry lentils",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "1 can (14½ oz) crushed tomatoes",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "vegetable broth",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "water",
+          "amount": 6.5,
+          "unit": "C"
+        }
+      ],
+      "steps": [
+        "In a large soup pot, heat oil over medium heat. Add carrots, celery, and onion; cook and stir until the onion is tender.",
+        "Stir in garlic, oregano, basil, and pepper. Cook for 2 minutes.",
+        "Stir in lentils and tomatoes, then add the vegetable broth and water.",
+        "Cover and bring to a boil. Reduce heat and simmer for at least 1 hour or until lentils are tender.",
+        "Store leftovers in the refrigerator and reheat on the stove or in the microwave. The soup will taste better the next day!"
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "1 hour 30 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 151,
+        "sodium": 248
+      },
+      "sourceBook": "Delicious Heart Healthy Latino Recipes",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/lentil-soup"
+    },
+    {
+      "id": "nih-mango-shake",
+      "title": "망고 셰이크",
+      "originalTitle": "Mango Shake",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "2 C low-fat (1 percent) milk",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 Tbsp frozen mango juice (or 1 fresh pitted mango)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 small banana",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 ice cubes",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Put all ingredients into a blender. Blend until foamy. Serve immediately.",
+        "Variations: Instead of mango juice, try orange juice, papaya, or strawberries."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "¾ C",
+      "nutrition": {
+        "kcal": 106,
+        "sodium": 63
+      },
+      "sourceBook": "Delicious Heart Healthy Latino Recipes",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/mango-shake"
+    },
+    {
+      "id": "nih-marinated-chicken-adobong-manok",
+      "title": "필리핀식 치킨 아도보",
+      "originalTitle": "Marinated Chicken (Adobong Manok)",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 cloves fresh garlic, crushed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 medium onions, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "boneless, skinless chicken breasts",
+          "amount": 1,
+          "unit": "lb"
+        },
+        {
+          "name": "lite soy sauce",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "vinegar",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "paprika",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 bay leaf, broken in half",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 medium red tomato (optional)",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Combine olive oil, garlic, and chopped onion in a frying pan. Add chicken, and sauté together until chicken has browned.",
+        "Add soy sauce, vinegar, paprika, black pepper, and bay leaf, and stir to mix.",
+        "Bring to a boil. Simmer for 45 to 60 minutes, or until chicken is done.",
+        "Remove the chicken, and save the liquid in the pan. Arrange the chicken on a broiler pan. Broil until the chicken has nicely browned. Remove from the broiler, and place chicken in a serving bowl.",
+        "Boil the sauce in the uncovered pan until its volume is reduced to about half and the sauce is thick.",
+        "Pour the thickened sauce over the broiled adobo (chicken), and garnish with red tomato wedges, if desired."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "1 hour 30 minutes",
+      "servingSize": "½ C",
+      "nutrition": {
+        "kcal": 190,
+        "sodium": 330
+      },
+      "sourceBook": "Healthy Heart, Healthy Family Manual for the Filipino Community",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/marinated-chicken-adobong-manok"
+    },
+    {
+      "id": "nih-minestrone-soup",
+      "title": "미네스트로네 수프",
+      "originalTitle": "Minestrone Soup",
+      "servings": 16,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "1 clove garlic, minced, or ⅛ tsp garlic powder",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "coarsely chopped onion",
+          "amount": 1.3333333333333333,
+          "unit": "C"
+        },
+        {
+          "name": "coarsely chopped celery and leaves",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "1 can (6 oz) no-salt-added tomato paste",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped fresh parsley",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 C sliced carrots, fresh or frozen",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "shredded cabbage",
+          "amount": 4.75,
+          "unit": "C"
+        },
+        {
+          "name": "1 can (1 lb) no-salt-added tomatoes, cut up",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 can (15½ oz) low-sodium red kidney beans, drained and rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "frozen peas",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "fresh green beans",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "Dash hot sauce",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "water",
+          "amount": 11,
+          "unit": "C"
+        },
+        {
+          "name": "spaghetti, finely broken, uncooked",
+          "amount": 2,
+          "unit": "C"
+        }
+      ],
+      "steps": [
+        "Heat oil in a 4-quart saucepan.",
+        "Add garlic, onion, and celery and sauté about 5 minutes.",
+        "Add all remaining ingredients except spaghetti, and stir until ingredients are well mixed.",
+        "Bring to a boil. Reduce heat, cover, and simmer about 45 minutes or until vegetables are tender.",
+        "Add uncooked spaghetti and simmer 2-3 minutes only. Serve warm."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "1 hour",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 153,
+        "sodium": 191
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/minestrone-soup"
+    },
+    {
+      "id": "nih-mushroom-penne",
+      "title": "버섯 펜네",
+      "originalTitle": "Mushroom Penne",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "whole-wheat penne pasta",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "olive oil",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "white mushrooms, rinsed and sliced",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "onion, thinly sliced",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "1 Tbsp garlic, minced or pressed (about 2–3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "dry red wine",
+          "amount": 6,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried thyme",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "shredded parmesan cheese",
+          "amount": 4,
+          "unit": "Tbsp"
+        }
+      ],
+      "steps": [
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "While water heats and pasta cooks, warm olive oil in a large nonstick pan over medium heat.",
+        "Add pasta, and cook according to package directions for the shortest recommended time, about 8 minutes.",
+        "Chop the mushrooms into bite-sized pieces. Cook the mushrooms in the oil for 5 minutes.",
+        "Meanwhile, slice onion and mince garlic. Add to mushrooms. Cook for 3 minutes, stirring occasionally.",
+        "Add wine. Cook and stir to loosen any flavorful browned bits to mix into the sauce. Stir in chicken broth, salt, pepper, and thyme.",
+        "Drain pasta. Stir into mushroom mixture. Continue simmering mixture until all moisture is absorbed, about 3 minutes.",
+        "Divide into four equal portions (each about 1¼ cups). Top each with 1 tablespoon shredded parmesan cheese."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "15 minutes",
+      "servingSize": "about 1¼ C pasta",
+      "nutrition": {
+        "kcal": 418,
+        "sodium": 436
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/mushroom-penne"
+    },
+    {
+      "id": "nih-new-orleans-red-beans",
+      "title": "뉴올리언스식 붉은콩",
+      "originalTitle": "New Orleans Red Beans",
+      "servings": 8,
+      "ingredients": [
+        {
+          "name": "dry red beans",
+          "amount": 1,
+          "unit": "lb"
+        },
+        {
+          "name": "8 C (2 quarts) water",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped onion",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "chopped celery",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "4 bay leaves",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped green pepper",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "chopped garlic",
+          "amount": 3,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "chopped parsley",
+          "amount": 3,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "dried thyme, crushed",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Pick through beans to remove bad beans; rinse thoroughly.",
+        "In a large pot combine the beans, water, onion, celery, and bay leaves. Bring to a boil; reduce heat. Cover and cook over low heat for about 1½ hours or until beans are tender. Stir. Use a spoon to mash the beans against the side of the pot.",
+        "Add green pepper, garlic, parsley, thyme, salt, and black pepper. Cook, uncovered, over low heat until creamy, about 30 minutes. Remove bay leaves.",
+        "Serve with hot cooked brown rice, if desired."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "2 hours 20 minutes",
+      "servingSize": "1 1/4 C",
+      "nutrition": {
+        "kcal": 171,
+        "sodium": 285
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/new-orleans-red-beans"
+    },
+    {
+      "id": "nih-oven-fried-yucca",
+      "title": "오븐 유카 구이",
+      "originalTitle": "Oven-Fried Yucca",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "1 pound fresh yucca (cassava), cut into 3-inch sections and peeled (or 1 pound peeled frozen yucca)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "Nonstick cooking spray",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "In a kettle, combine the yucca with enough cold water to cover it by 1 inch. Bring the water to a boil, and slowly simmer the yucca for 20 to 30 minutes, or until it is tender.",
+        "Preheat oven to 350° F.",
+        "Transfer the yucca with a slotted spoon to a cutting board, let it cool, and cut it lengthwise into ¾-inch-wide wedges, discarding the thin woody core.",
+        "Spray a cookie sheet lightly with the cooking spray. Spread yucca wedges in a single layer on the cookie sheet, and spray the wedges with cooking spray. Cover with foil and bake for 8 minutes. Uncover and return to oven to bake for an additional 7 minutes."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "45 minutes",
+      "servingSize": "1 piece (2 ½ inches long)",
+      "nutrition": {
+        "kcal": 93,
+        "sodium": 3
+      },
+      "sourceBook": "Delicious Heart Healthy Latino Recipes",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/oven-fried-yucca"
+    },
+    {
+      "id": "nih-pinto-beans",
+      "title": "핀토빈 요리",
+      "originalTitle": "Pinto Beans",
+      "servings": 16,
+      "ingredients": [
+        {
+          "name": "dried pinto beans, cooked",
+          "amount": 3,
+          "unit": "C"
+        },
+        {
+          "name": "Nonstick cooking spray",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped celery",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "chopped onion",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "1 large green bell pepper, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 medium tomatoes, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "water",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "2 garlic cloves, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Cook the dried beans as directed on the package, until they are soft. Set aside.",
+        "Spray a large saucepan with nonstick cooking spray, and preheat over medium heat. Cook celery, onion, and green pepper until soft, about 5 minutes.",
+        "Add tomatoes, water, and seasonings to vegetable mixture. Bring to a boil. Add beans, and return to a boil.",
+        "Cover and cook over low heat until flavors are blended and liquid is absorbed away, about 15 minutes. Stir once in a while to prevent from sticking.",
+        "Serve with rice that is cooked without salt."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "45 minutes",
+      "servingSize": "½ C",
+      "nutrition": {
+        "kcal": 133,
+        "sodium": 205
+      },
+      "sourceBook": "Honoring the Gift of Heart Health Manual for American Indians and Native Alaskans",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/pinto-beans"
+    },
+    {
+      "id": "nih-pita-pizzas",
+      "title": "피타 피자",
+      "originalTitle": "Pita Pizzas",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "chunky tomato sauce",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "1 C grilled boneless, skinless chicken breast, diced (about 2 small breasts)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "broccoli, rinsed, chopped, and cooked",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "grated parmesan cheese",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "4 (6½-inch) whole-wheat pitas",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat oven or toaster oven to 450 °F.",
+        "For each pizza, spread ¼ cup tomato sauce on a pita and top with ¼ cup chicken, ¼ cup broccoli, ½ tablespoon parmesan cheese, and ¼ tablespoon chopped basil.",
+        "Place pitas on a nonstick baking sheet and bake for about 5–8 minutes until golden brown and chicken is heated through. Serve immediately."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "8 minutes",
+      "servingSize": "1 pita pizza",
+      "nutrition": {
+        "kcal": 275,
+        "sodium": 486
+      },
+      "sourceBook": "Deliciously Healthy Family Meals",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/pita-pizzas"
+    },
+    {
+      "id": "nih-rainbow-fruit-salad",
+      "title": "무지개 과일 샐러드",
+      "originalTitle": "Rainbow Fruit Salad",
+      "servings": 12,
+      "ingredients": [
+        {
+          "name": "For salad:1 large mango, peeled and diced2 C fresh blueberries2 bananas, sliced2 C fresh strawberries, halved2 C seedless grapes2 nectarines, peeled and sliced1 kiwi fruit, peeled and sliced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "For honey orange sauce:⅓ C unsweetened orange juice2 Tbsp lemon juice1½ Tbsp honey¼ tsp ground gingerDash nutmeg",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Mix the fruit together in a large bowl.",
+        "In a small bowl, combine all the ingredients for the honey orange sauce and mix well.",
+        "Just before serving, pour the honey orange sauce over the fruit."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "4 oz",
+      "nutrition": {
+        "kcal": 96,
+        "sodium": 4
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/rainbow-fruit-salad"
+    },
+    {
+      "id": "nih-red-beans-and-rice",
+      "title": "붉은콩 밥",
+      "originalTitle": "Red Beans and Rice",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "onion, cut into 1/2-inch pieces",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "green bell pepper, rinsed and diced",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "1 Tbsp garlic, minced or pressed (about 2–3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "ground cumin",
+          "amount": 1.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried oregano",
+          "amount": 1.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "1 can (14½ oz) low-sodium chicken broth or vegetable broth",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "instant brown rice, uncooked",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "2 cans (15 oz each) low-sodium red kidney beans, drained and rinsed",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Heat oil in a 12-inch sauté pan over medium heat. Cook onion, stirring occasionally, for 5 minutes, until pieces begin to soften, but not brown.",
+        "Meanwhile, dice green pepper into pieces about ¼ inch in size. Tip: Slice pepper lengthwise into ¼-inch strips. Holding the strips together, cut crosswise in ¼-inch pieces. Add green pepper to cooking onion. Cover. Cook for 5 minutes, stirring occasionally.",
+        "While the green pepper and onion cook, mince the garlic. Add garlic, cumin, and oregano to the sauté pan. Cook and stir for 1 minute.",
+        "Add broth and rice to sauté pan with green pepper and onion. Stir well, cover, and simmer for 10 minutes.",
+        "Meanwhile, drain beans and rinse thoroughly.",
+        "Add beans to sauté pan. Stir well. Cover. Simmer for 5 minutes to heat beans and blend flavors.",
+        "Note: If you can't find beans labeled “low sodium,” compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "25 minutes",
+      "servingSize": "2 C beans and rice",
+      "nutrition": {
+        "kcal": 344,
+        "sodium": 331
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/red-beans-and-rice"
+    },
+    {
+      "id": "nih-roasted-beets-orange-sauce",
+      "title": "오렌지 소스 비트 구이",
+      "originalTitle": "Roasted Beets with Orange Sauce",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "small beets, leaves trimmed, each peeled and cut into four chunks",
+          "amount": 1.5,
+          "unit": "lb"
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "1 orange, rinsed (for peel and juice)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "anise seeds (optional)",
+          "amount": 0.5,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Preheat oven to 450 °F. Cover a baking sheet with aluminum foil for easy cleanup.",
+        "In a medium bowl, toss the beets with the olive oil until well coated.",
+        "Spread beets on baking sheet in a single layer.",
+        "Bake 30–40 minutes. When done, beets should be easily pierced with a sharp knife.",
+        "While beets bake, grate the zest from the orange. Place in a small bowl. Cut the orange in half. Squeeze the juice (about ½ cup) into the bowl with the orange zest. (Use a large spoon to press the inside of the orange to extract more juice.) Add anise seeds (optional). Set aside.",
+        "When the beets are tender, return them to the tossing bowl. Pour the juice mixture over the beets. Mix well to coat, and serve."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "45 minutes",
+      "servingSize": "1 C beets",
+      "nutrition": {
+        "kcal": 59,
+        "sodium": 88
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/roasted-beets-orange-sauce"
+    },
+    {
+      "id": "nih-savory-potato-salad",
+      "title": "감자 샐러드",
+      "originalTitle": "Savory Potato Salad",
+      "servings": 10,
+      "ingredients": [
+        {
+          "name": "6 medium potatoes (about 2 lb)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 stalks celery, finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 scallions, finely chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "red bell pepper, coarsely chopped",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "green bell pepper, coarsely chopped",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "onion, finely chopped",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 egg, hard boiled, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "reduced-fat mayonnaise",
+          "amount": 6,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "mustard",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "dried dill weed",
+          "amount": 0.25,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Wash potatoes, cut in half, and place in saucepan of cold water. Cook, covered, over medium heat for 25 to 30 minutes or until tender.",
+        "Drain and dice potatoes when cool.",
+        "Add vegetables and egg to potatoes, and toss.",
+        "In a small bowl, blend together the mayonnaise, mustard, salt, pepper, and dill weed.",
+        "Pour dressing over potato mixture and stir gently to coat evenly.",
+        "Chill for at least 1 hour before serving."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "30 minutes",
+      "servingSize": "½ C",
+      "nutrition": {
+        "kcal": 98,
+        "sodium": 212
+      },
+      "sourceBook": "Heart Healthy Home Cooking African American Style",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/savory-potato-salad"
+    },
+    {
+      "id": "nih-spicy-southern-barbecued-chicken",
+      "title": "미국 남부식 매콤한 바비큐 치킨",
+      "originalTitle": "Spicy Southern Barbecued Chicken",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "tomato paste",
+          "amount": 5,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "ketchup",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "honey",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "molasses",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "Worcestershire sauce",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "white vinegar",
+          "amount": 4,
+          "unit": "tsp"
+        },
+        {
+          "name": "cayenne pepper",
+          "amount": 0.75,
+          "unit": "tsp"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "onion powder",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "grated ginger",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 cloves garlic, minced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "8 pieces skinless chicken (4 breasts, 4 drumsticks)",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Combine all ingredients except chicken in a saucepan. Simmer for 15 minutes.",
+        "Place chicken on a large platter and brush it with half the sauce mixture.",
+        "Cover with plastic wrap and marinate in refrigerator for 1 hour.",
+        "Place chicken on a baking sheet lined with aluminum foil, and broil for 10 minutes on each side to seal in juices.",
+        "Remove from oven and brush chicken pieces with remaining sauce. Cover with aluminum foil and bake at 350 °F for 30 minutes."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "1 hour 5 minutes",
+      "servingSize": "½ breast or 2 small drumsticks",
+      "nutrition": {
+        "kcal": 176,
+        "sodium": 199
+      },
+      "sourceBook": "Heart Healthy Home Cooking African American Style",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/spicy-southern-barbecued-chicken"
+    },
+    {
+      "id": "nih-strawberry-banana-yogurt-parfait",
+      "title": "딸기 바나나 요거트 파르페",
+      "originalTitle": "Strawberry Banana Yogurt Parfait",
+      "servings": 8,
+      "ingredients": [
+        {
+          "name": "fat-free, no-sugar-added vanilla yogurt",
+          "amount": 4,
+          "unit": "C"
+        },
+        {
+          "name": "2 large bananas, sliced (about 2 C)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 C fresh strawberries, sliced (or use thawed frozen fruit)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "crumbled graham crackers",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "fat-free whipped topping (optional)",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "4 8-oz wine or parfait glasses",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Spoon 1 tablespoon of yogurt into the bottom of each 8-ounce wine or parfait glass. Top the yogurt with 1 tablespoon sliced bananas, 1 tablespoon sliced strawberries, and ¼ cup graham cracker crumbs.",
+        "Repeat the yogurt, banana, strawberry, and graham cracker layers.",
+        "Top with a rounded tablespoon of fat-free whipped topping, if desired.",
+        "Serve the parfait immediately, or cover each glass with plastic wrap and chill for up to 2 hours before serving."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "1 parfait (1 C)",
+      "nutrition": {
+        "kcal": 179,
+        "sodium": 190
+      },
+      "sourceBook": "Delicious Heart Healthy Latino Recipes",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/strawberry-banana-yogurt-parfait"
+    },
+    {
+      "id": "nih-summer-breeze-smoothie",
+      "title": "여름 스무디",
+      "originalTitle": "Summer Breeze Smoothie",
+      "servings": 3,
+      "ingredients": [
+        {
+          "name": "nonfat plain yogurt",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "6 medium strawberries",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "pineapple, crushed, canned in juice",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "1 medium banana",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "vanilla extract",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "4 ice cubes",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Place all ingredients in blender, and puree until smooth.",
+        "Serve in frosted glasses."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 121,
+        "sodium": 64
+      },
+      "sourceBook": "Heart Healthy Home Cooking African American Style",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/summer-breeze-smoothie"
+    },
+    {
+      "id": "nih-sweet-potato-custard",
+      "title": "고구마 커스터드",
+      "originalTitle": "Sweet Potato Custard",
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "Nonstick cooking spray",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "mashed cooked sweet potato",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "½ C mashed banana (about 2 small)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "evaporated skim milk",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "packed brown sugar",
+          "amount": 2,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "2 beaten egg yolks (or ⅓ C egg substitute; if using egg substitite, cholesterol will be lower)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "salt",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "raisins",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "sugar",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "ground cinnamon",
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Preheat oven to 325 °F. Spray a 1-quart casserole with nonstick cooking spray.",
+        "In a medium bowl, stir together sweet potato and banana. Add milk, blending well.",
+        "Add brown sugar, egg yolks, and salt, and mix thoroughly.",
+        "Transfer sweet potato mixture to casserole dish.",
+        "Combine raisins, sugar, and cinnamon; sprinkle over the top of the sweet potato mixture.",
+        "Bake for 40 to 45 minutes, or until a knife inserted near the center comes out clean."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "45 minutes",
+      "servingSize": "½ C",
+      "nutrition": {
+        "kcal": 144,
+        "sodium": 235
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/sweet-potato-custard"
+    },
+    {
+      "id": "nih-tropical-fruit-compote",
+      "title": "열대 과일 콩포트",
+      "originalTitle": "Tropical Fruit Compote",
+      "servings": 8,
+      "ingredients": [
+        {
+          "name": "water",
+          "amount": 0.75,
+          "unit": "C"
+        },
+        {
+          "name": "sugar",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "fresh lemon juice",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": "1 piece lemon peel",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "½ tsp rum or vanilla extract (optional)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 pineapple, cored and peeled, cut into 8 slices",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "2 mangos, peeled and pitted, cut into 8 pieces",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "3 bananas, peeled, cut into 8 diagonal pieces",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "Fresh mint leaves (optional)",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "In a saucepan combine ¾ cup of water with the sugar, lemon juice, and lemon peel (and rum or vanilla extract if desired). Bring to a boil, then reduce the heat and add the fruit. Cook at a very low heat for 5 minutes.",
+        "Pour the syrup into a cup and set aside. Remove the lemon peel and cool the cooked fruit for 2 hours.",
+        "To serve the compote, arrange the fruit in a serving dish and pour a few teaspoons of syrup over the fruit. Garnish with mint leaves (if desired)."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 148,
+        "sodium": 3
+      },
+      "sourceBook": "Stay Young At Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/tropical-fruit-compote"
+    },
+    {
+      "id": "nih-turkey-and-beef-meatballs-whole",
+      "title": "칠면조 소고기 미트볼 통밀 스파게티",
+      "originalTitle": "Turkey and Beef Meatballs with Whole-Wheat Spaghetti",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "dry whole-wheat spaghetti",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "chunky tomato sauce",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "grated parmesan cheese",
+          "amount": 4,
+          "unit": "tsp"
+        },
+        {
+          "name": "For turkey meatballs:6 oz 99 percent lean ground turkey¼ C whole-wheat breadcrumbs2 Tbsp fat-free evaporated milk1 Tbsp grated parmesan cheese½ Tbsp fresh chives, rinsed, dried, and chopped (or 1 tsp dried)½ Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "For beef meatballs:6 oz 93 percent lean ground beef¼ C whole-wheat breadcrumbs2 Tbsp fat-free evaporated milk1 Tbsp grated parmesan cheese½ Tbsp fresh chives, rinsed, dried, and chopped (or 1 tsp dried)½ Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Preheat oven to 400 ºF.",
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "Add pasta, and cook according to package directions. Drain.",
+        "Meanwhile, combine ingredients for the turkey and beef meatballs in separate bowls, and mix well. Measure 1½ tablespoons of turkey mixture and roll in hand to form a ball; then place the meatball on a nonstick baking sheet. Repeat, and follow same instruction for beef mixture, until eight turkey and eight beef meatballs are made.",
+        "Bake meatballs on a nonstick baking sheet for 10 minutes (to a minimal internal temperature of 165 °F).",
+        "Warm sauce, if necessary.",
+        "Serve four meatballs, ¾ cup hot pasta, ½ cup sauce, 1 teaspoon cheese, and a pinch of basil per portion."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "4 meatballs, ¾ C pasta, ½ C sauce, 1 tsp cheese, pinch of basil",
+      "nutrition": {
+        "kcal": 299,
+        "sodium": 277
+      },
+      "sourceBook": "Deliciously Healthy Family Meals",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/turkey-and-beef-meatballs-whole"
+    },
+    {
+      "id": "nih-turkey-bolognese-shell-pasta",
+      "title": "칠면조 볼로네제 조개 파스타",
+      "originalTitle": "Turkey Bolognese With Shell Pasta",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "dry red wine (optional)",
+          "amount": 1.5,
+          "unit": "C"
+        },
+        {
+          "name": "dried porcini mushrooms (optional)",
+          "amount": 0.5,
+          "unit": "oz"
+        },
+        {
+          "name": "onion, chopped",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "celery, rinsed and chopped",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "1 C carrots, rinsed and thinly sliced or shredded",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 Tbsp garlic, pressed or finely chopped (about 2–3 cloves)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "99 percent lean ground turkey",
+          "amount": 12,
+          "unit": "oz"
+        },
+        {
+          "name": "anise seed",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt",
+          "amount": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "name": "medium shell pasta",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "no-salt-added tomato paste",
+          "amount": 4,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "shredded parmesan cheese",
+          "amount": 0.5,
+          "unit": "C"
+        }
+      ],
+      "steps": [
+        "Optional step: Bring the wine to a boil in a medium saucepan. Break up the mushrooms, then stir them into the wine. Cover, reduce heat, and simmer for 20 minutes.",
+        "Finely chop the onion, celery, carrots, and garlic. Or you can coarsely chop them, place them in a food processor, and pulse until all vegetables are finely chopped.",
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "While the water is heating up, warm the olive oil in a large nonstick pan over medium-high heat. Crumble in the ground turkey. Sprinkle with anise seed and salt. Cook for 5–10 minutes to brown, stirring occasionally.",
+        "Meanwhile, when the water comes to a boil, add pasta to boiling water. Cook according to package directions for the shortest recommended time, about 10–12 minutes.",
+        "Add vegetables to cooking turkey. Reduce heat to medium. Cook and stir 10 minutes until all vegetables are soft, but not browned. And tomato paste, and simmer for an additional 5–10 minutes. (Continue to optional step 7 if including the optional ingredients; otherwise, skip to step 8.)",
+        "Optional step: While the pasta and turkey mixture cooks, strain mushrooms, draining unabsorbed wine directly into the turkey mixture. Place mushrooms on a cutting board and chop finely, or place in food processor and pulse once or twice to more finely chop mushrooms. Stir mushrooms into turkey mixture. Simmer for 10–15 minutes to blend flavors.",
+        "Drain pasta. Add pasta to turkey mixture (the minimum internal temperature of cooked turkey should be 165 °F). Stir to blend well.",
+        "Divide pasta mixture evenly (about 2 cups each) among four dinner plates. Top each with 2 tablespoons of shredded parmesan cheese."
+      ],
+      "prepTime": "5 minutes",
+      "cookTime": "35 minutes",
+      "servingSize": "about 2 C pasta",
+      "nutrition": {
+        "kcal": 463,
+        "sodium": 465
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/turkey-bolognese-shell-pasta"
+    },
+    {
+      "id": "nih-turkey-club-burger",
+      "title": "칠면조 클럽 버거",
+      "originalTitle": "Turkey Club Burger",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "99 percent fat-free ground turkey",
+          "amount": 12,
+          "unit": "oz",
+          "group": "For turkey burger"
+        },
+        {
+          "name": "scallions (green onions), rinsed and sliced",
+          "amount": 0.5,
+          "unit": "C",
+          "group": "For turkey burger"
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.25,
+          "unit": "tsp",
+          "group": "For turkey burger"
+        },
+        {
+          "name": "1 large egg",
+          "amount": null,
+          "unit": "",
+          "group": "For turkey burger"
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp",
+          "group": "For turkey burger"
+        },
+        {
+          "name": "light mayonnaise",
+          "amount": 2,
+          "unit": "Tbsp",
+          "group": "For spread"
+        },
+        {
+          "name": "Dijon mustard",
+          "amount": 1,
+          "unit": "Tbsp",
+          "group": "For spread"
+        },
+        {
+          "name": "4 oz spinach or arugula, rinsed and dried",
+          "amount": null,
+          "unit": "",
+          "group": "For toppings"
+        },
+        {
+          "name": "4 oz portabella mushroom, rinsed, grilled or broiled, and sliced (optional)",
+          "amount": null,
+          "unit": "",
+          "group": "For toppings"
+        },
+        {
+          "name": "4 whole-wheat hamburger buns",
+          "amount": null,
+          "unit": "",
+          "group": "For toppings"
+        }
+      ],
+      "steps": [
+        "Preheat oven broiler on high temperature (with the rack 3 inches from heat source) or grill on medium-high heat.",
+        "To prepare burgers, combine ground turkey, scallions, pepper, and egg, and mix well. Form into ½- to ¾-inch thick patties, and coat each lightly with olive oil.",
+        "Broil or grill burgers for about 7–9 minutes on each side (to a minimum internal temperature of 160 °F).",
+        "Combine mayonnaise and mustard to make a spread.",
+        "Assemble ¾ tablespoon spread, 1 ounce spinach or arugula, several slices of grilled portabella mushroom (optional), and one burger on each bun."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "20 minutes",
+      "servingSize": "1 burger with toppings",
+      "nutrition": {
+        "kcal": 299,
+        "sodium": 393
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/turkey-club-burger"
+    },
+    {
+      "id": "nih-tuscan-beans-tomatoes-and-oregano",
+      "title": "토스카나식 토마토 오레가노 콩 요리",
+      "originalTitle": "Tuscan Beans With Tomatoes and Oregano",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "cherry tomatoes, rinsed and halved",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "olive oil",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "balsamic vinegar",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 Tbsp fresh oregano, minced (or 1 teaspoon dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "ground black pepper",
+          "amount": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "name": "salt-free seasoning blend",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "4 whole inner leaves of romaine lettuce, rinsed and dried",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "In a large salad bowl, combine beans and tomatoes.",
+        "In a small bowl, combine olive oil, vinegar, oregano, pepper, and salt-free seasoning blend. Using a wire whisk, beat the ingredients until they blend into one thick sauce at the point where the oil and vinegar no longer separate.",
+        "Pour the dressing over the beans and tomatoes, and mix gently to coat.",
+        "Line four salad bowls with one romaine lettuce leaf each.",
+        "Top each leaf with one-fourth of the bean mixture, and serve.",
+        "Note: If you can't find beans labeled “low sodium,” compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "1¼ C salad",
+      "nutrition": {
+        "kcal": 265,
+        "sodium": 116
+      },
+      "sourceBook": "Deliciously Healthy Dinners",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/tuscan-beans-tomatoes-and-oregano"
+    },
+    {
+      "id": "nih-vegetable-stew",
+      "title": "채소 스튜",
+      "originalTitle": "Vegetable Stew",
+      "servings": 8,
+      "ingredients": [
+        {
+          "name": "water",
+          "amount": 3,
+          "unit": "C"
+        },
+        {
+          "name": "1 cube (1 tsp) low-sodium vegetable bouillon",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "white potatoes, cut into 2-inch strips",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "carrots, sliced",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "summer squash, cut into 1-inch squares",
+          "amount": 4,
+          "unit": "C"
+        },
+        {
+          "name": "summer squash, cut into 4 large chunks",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "1 can (15 oz) sweet corn, rinsed and drained (or 2 ears fresh corn, 1½ C)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "dried thyme",
+          "amount": 1,
+          "unit": "tsp"
+        },
+        {
+          "name": "2 cloves garlic, minced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 stalk scallion (green onion), chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "½ small hot pepper, chopped",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "coarsely chopped onion",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "diced tomatoes",
+          "amount": 1,
+          "unit": "C"
+        }
+      ],
+      "steps": [
+        "Put water and bouillon in a large pot, and bring to a boil.",
+        "Add potatoes and carrots, and simmer for 5 minutes.",
+        "Add remaining ingredients, except for tomatoes, and continue cooking for 15 minutes over medium heat.",
+        "Remove the four large chunks of squash and puree in a blender. Return pureed mixture to the pot, and let cook for 10 minutes more.",
+        "Add tomatoes and cook for another 5 minutes.",
+        "Remove from heat and let sit for 10 minutes to allow stew to thicken before serving.",
+        "Note: You can add other favorite vegetables, such as broccoli and cauliflower."
+      ],
+      "prepTime": "20 minutes",
+      "cookTime": "45 minutes",
+      "servingSize": "1¼ C",
+      "nutrition": {
+        "kcal": 119,
+        "sodium": 196
+      },
+      "sourceBook": "Heart Healthy Home Cooking African American Style",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/vegetable-stew"
+    },
+    {
+      "id": "nih-vietnamese-fresh-spring-rolls-goi",
+      "title": "베트남식 월남쌈",
+      "originalTitle": "Vietnamese Fresh Spring Rolls (Gỏi Cuốn)",
+      "servings": 8,
+      "ingredients": [
+        {
+          "name": "carrots, cut into long, thin strips",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "bean sprouts",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "cucumber, seeded and cut into long, thin strips",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "minced scallions",
+          "amount": 1,
+          "unit": "C"
+        },
+        {
+          "name": "chopped fresh cilantro",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "chopped fresh mint",
+          "amount": 0.25,
+          "unit": "C"
+        },
+        {
+          "name": "8 rice paper wrappers",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Toss first six ingredients in a large bowl.",
+        "Soak one rice paper wrapper in warm water until soft (1 to 2 minutes). Shake off excess water.",
+        "Place vegetable filling off-center on rice paper, and fold like an egg roll (tuck in the sides to keep the filling inside).",
+        "Repeat with remaining vegetable filling and rice paper wrappers.",
+        "Once you have assembled all of the spring rolls, serve immediately."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "0 minutes",
+      "servingSize": "1 roll",
+      "nutrition": {
+        "kcal": 70,
+        "sodium": 28
+      },
+      "sourceBook": "Your Health Is Golden! Heart Health Promotion Activities for Vietnamese Communities",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/vietnamese-fresh-spring-rolls-goi"
+    },
+    {
+      "id": "nih-wiki-fast-rice",
+      "title": "빠른 위키 라이스",
+      "originalTitle": "Wiki (Fast) Rice",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "1 Tbsp fresh garlic, minced (about 3 cloves) (or 1 tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 tsp fresh ginger, minced (or ¼ tsp dried)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "scallions (green onions), rinsed and minced",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "1 Tbsp olive or canola oil",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "canned sliced water chestnuts, drained",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "2 C cooked mixed vegetables (or ½ bag frozen stir-fry vegetable mix) (Leftover Friendly)",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "cooked brown rice (Leftover Friendly)",
+          "amount": 2,
+          "unit": "C"
+        },
+        {
+          "name": "lite soy sauce",
+          "amount": 1,
+          "unit": "Tbsp"
+        },
+        {
+          "name": "sesame oil",
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        "Heat canola oil in a large wok or sauté pan over medium heat. Add garlic, ginger, and scallions, and cook until fragrant, about 1 minute.",
+        "Add water chestnuts, and continue to cook until they begin to soften, another 1–2 minutes.",
+        "Add vegetables, and toss until heated through, about 2–3 minutes (or up to 5 minutes for frozen vegetables).",
+        "Add rice, and continue to cook until hot, about 3–5 minutes.",
+        "Add soy sauce and sesame oil. Toss well, and serve."
+      ],
+      "prepTime": "10 minutes",
+      "cookTime": "15 minutes",
+      "servingSize": "about 1 C rice and vegetables",
+      "nutrition": {
+        "kcal": 179,
+        "sodium": 113
+      },
+      "sourceBook": "Deliciously Healthy Family Meals",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/wiki-fast-rice"
+    },
+    {
+      "id": "nih-zucchini-medley",
+      "title": "주키니 모둠 채소",
+      "originalTitle": "Zucchini Medley",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "zucchini chunks",
+          "amount": 3,
+          "unit": "C"
+        },
+        {
+          "name": "1 small yellow onion, sliced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "1 medium tomato, diced",
+          "amount": null,
+          "unit": ""
+        },
+        {
+          "name": "chopped mushroom",
+          "amount": 0.5,
+          "unit": "C"
+        },
+        {
+          "name": "dried basil",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": "½ C (2 oz) low-fat cheddar cheese, shredded",
+          "amount": null,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        "Place all ingredients except the cheese in a microwave-safe 2-quart casserole dish.",
+        "Microwave on high for 7 to 10 minutes, or until vegetables are fork tender.",
+        "Add the cheese, and microwave on high for 30 seconds.",
+        "Let stand for 2 to 3 minutes before serving."
+      ],
+      "prepTime": "15 minutes",
+      "cookTime": "10 minutes",
+      "servingSize": "1 C",
+      "nutrition": {
+        "kcal": 52,
+        "sodium": 93
+      },
+      "sourceBook": "Honoring the Gift of Heart Health Manual for American Indians and Native Alaskans",
+      "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/zucchini-medley"
+    }
+  ]
+}

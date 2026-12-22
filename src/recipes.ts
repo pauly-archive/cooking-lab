@@ -11,6 +11,7 @@ export interface Ingredient {
   unit: string;
   /** 원문에 함께 적힌 어림 양. 예: 3/4모 */
   note?: string;
+  group?: string;
 }
 
 /** 요리 종류. 재료 태그 색을 정합니다 */
@@ -39,6 +40,15 @@ export interface Recipe {
   cuisine?: Cuisine;
   /** 공개 레시피면 출처 이름. 직접 적은 레시피는 비어 있습니다 */
   source?: string;
+  sourceUrl?: string;
+  sourceLicense?: string;
+  attribution?: string;
+  sourceBook?: string;
+  originalTitle?: string;
+  language?: 'en';
+  prepTime?: string;
+  cookTime?: string;
+  servingSize?: string;
   tip?: string;
   nutrition?: { kcal: number | null; sodium: number | null };
 }
@@ -52,7 +62,7 @@ export interface CookLog {
 }
 
 export const isIngredient = (x: unknown): x is Ingredient =>
-  isObj(x) && isStr(x.name) && (x.amount === null || isNum(x.amount)) && isStr(x.unit) && (x.note === undefined || isStr(x.note));
+  isObj(x) && isStr(x.name) && (x.amount === null || isNum(x.amount)) && isStr(x.unit) && (x.note === undefined || isStr(x.note)) && (x.group === undefined || isStr(x.group));
 
 export const isRecipe = (x: unknown): x is Recipe =>
   isObj(x) &&
@@ -65,7 +75,10 @@ export const isRecipe = (x: unknown): x is Recipe =>
   isStr(x.memo) &&
   typeof x.fav === 'boolean' &&
   isStr(x.createdAt) &&
-  (x.cuisine === undefined || isCuisine(x.cuisine));
+  (x.cuisine === undefined || isCuisine(x.cuisine)) &&
+  (x.sourceUrl===undefined || (isStr(x.sourceUrl)&&/^https:\/\//.test(x.sourceUrl))) &&
+  ['source','sourceLicense','attribution','sourceBook','originalTitle','prepTime','cookTime','servingSize'].every(k=>x[k]===undefined||isStr(x[k])) &&
+  (x.language===undefined || x.language==='en');
 
 export const isLog = (x: unknown): x is CookLog => isObj(x) && isStr(x.id) && isStr(x.recipeId) && isStr(x.date) && isNum(x.rating) && isStr(x.note);
 
@@ -106,20 +119,35 @@ export function scaleIngredients(list: Ingredient[], from: number, to: number): 
   return list.map((i) => (i.amount === null ? i : { ...i, amount: i.amount * k }));
 }
 
-/** 가진 재료 낱말로 레시피를 찾습니다. 모든 낱말이 재료 이름에 들어 있어야 합니다 */
-export function matchesIngredients(r: Recipe, query: string): boolean {
-  const words = query
-    .split(/[,\s]+/)
-    .map((w) => w.trim())
-    .filter(Boolean);
-  if (!words.length) return true;
-  return words.every((w) => r.ingredients.some((i) => i.name.includes(w)));
+/** 영어 원자료에서 확인 가능한 재료명만 한국어 검색어에 연결합니다. */
+const ingredientAliases: [string, RegExp][] = [
+  ['닭고기',/\bchicken\b/i],['닭가슴살',/chicken breast/i],['소고기',/\bbeef\b/i],['돼지고기',/\bpork\b/i],['칠면조',/\bturkey\b/i],
+  ['연어',/\bsalmon\b/i],['참치',/\btuna\b/i],['대구',/\bcod\b/i],['생선',/\b(fish|salmon|cod|tuna|tilapia)\b/i],['새우',/\bshrimp\b/i],
+  ['달걀',/\beggs?\b/i],['계란',/\beggs?\b/i],['우유',/\bmilk\b/i],['요거트',/\byogurt\b/i],['치즈',/\bcheese\b/i],['버터',/\bbutter\b/i],
+  ['양파',/\b(?:onions?)\b/i],['마늘',/\bgarlic\b/i],['감자',/\bpotatoes?\b/i],['고구마',/sweet potatoes?/i],['당근',/\bcarrots?\b/i],['토마토',/\btomatoes?\b/i],
+  ['파프리카',/bell peppers?/i],['시금치',/\bspinach\b/i],['양배추',/\bcabbage\b/i],['상추',/\blettuce\b/i],['브로콜리',/\bbroccoli\b/i],['샐러리',/\bcelery\b/i],
+  ['버섯',/\bmushrooms?\b|shiitake/i],['호박',/squash|pumpkin|zucchini/i],['콩',/\bbeans?\b|chickpeas?|lentils?/i],['병아리콩',/chickpeas?/i],['렌틸콩',/lentils?/i],
+  ['쌀',/\brice\b/i],['밀가루',/\bflour\b/i],['파스타',/pasta|spaghetti|fusilli|penne/i],['빵',/\bbread\b/i],['간장',/soy sauce/i],['소금',/\bsalt\b/i],
+  ['후추',/black pepper|ground pepper/i],['설탕',/\bsugar\b/i],['꿀',/\bhoney\b/i],['올리브유',/olive oil/i],['참기름',/sesame oil/i],['생강',/\bginger\b/i],
+  ['사과',/\bapples?\b/i],['바나나',/\bbananas?\b/i],['딸기',/strawberr(?:y|ies)/i],['오렌지',/\boranges?\b/i],['레몬',/\blemons?\b/i],['망고',/\bmango(?:es)?\b/i],['포도',/\bgrapes?\b/i],['호두',/\bwalnuts?\b/i],['잣',/pine nuts?/i],['땅콩',/\bpeanuts?\b/i],
+];
+export const koreanIngredientKeywords = (name: string) => ingredientAliases.filter(([,re])=>re.test(name)).map(([k])=>k);
+const queryWords = (query: string) => [...new Set(query.toLowerCase().split(/[,\s]+/).map(w=>w.trim()).filter(Boolean))];
+export function matchesIngredient(i: Ingredient, word: string): boolean {
+  return i.name.toLowerCase().includes(word.toLowerCase()) || koreanIngredientKeywords(i.name).includes(word);
 }
-
+export function ingredientMatches(r: Recipe, query: string) {
+  const words=queryWords(query);
+  return { matched: words.filter(w=>r.ingredients.some(i=>matchesIngredient(i,w))).length, total:words.length };
+}
+export function matchesIngredients(r: Recipe, query: string): boolean {
+  const count=ingredientMatches(r,query);
+  return count.matched===count.total;
+}
 export function matchesText(r: Recipe, query: string): boolean {
-  const q = query.trim();
+  const q = query.trim().toLowerCase();
   if (!q) return true;
-  return r.title.includes(q) || r.tags.some((t) => t.includes(q)) || r.memo.includes(q);
+  return [r.title,r.originalTitle||'',r.memo,...r.tags].some(t=>t.toLowerCase().includes(q));
 }
 
 export function allTags(list: Recipe[]): string[] {

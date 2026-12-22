@@ -4,7 +4,7 @@ import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { startAutoSync } from './sync';
 import { isArrayOf, isStr, newId, useStored } from './store';
-import { PUBLIC_RECIPES, PUBLIC_SOURCE, isPublicId } from './publicRecipes';
+import { PUBLIC_RECIPES, PUBLIC_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicRecipes';
 import { Field, KV, Note, PageHeader, Planned, Section, Segmented, Tag, TagList, TextLink } from './ui';
 import {
   allTags,
@@ -17,6 +17,8 @@ import {
   isLog,
   isRecipe,
   matchesIngredients,
+  ingredientMatches,
+  koreanIngredientKeywords,
   matchesText,
   parseIngredientLine,
   scaleIngredients,
@@ -80,22 +82,31 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
   const [tag, setTag] = useState('');
   const [favOnly, setFavOnly] = useState(false);
   const [origin, setOrigin] = useState<'all' | 'public' | 'mine'>('all');
+  const [cuisineFilter,setCuisineFilter]=useState('');
+  const [provider,setProvider]=useState('');
+  const [partial,setPartial]=useState(false);
+  const [page,setPage]=useState(0);
+  const pageSize=12;
   const tags = useMemo(() => allTags(recipes), [recipes]);
   const shown = recipes.filter(
     (r) =>
       matchesText(r, text) &&
-      matchesIngredients(r, have) &&
+      (partial&&have.trim() ? ingredientMatches(r,have).matched>0 : matchesIngredients(r,have)) &&
       (!tag || r.tags.includes(tag)) &&
       (!favOnly || r.fav) &&
-      (origin === 'all' || (origin === 'public') === !!r.source),
+      (origin === 'all' || (origin === 'public') === !!r.source) &&
+      (!cuisineFilter||r.cuisine===cuisineFilter) && (!provider||r.source===provider),
   );
+  if(partial&&have.trim()) shown.sort((a,b)=>ingredientMatches(b,have).matched-ingredientMatches(a,have).matched);
+  const pageCount=Math.max(1,Math.ceil(shown.length/pageSize));
+  const currentPage=Math.min(page,pageCount-1);
   const cooked = (id: string) => logs.filter((l) => l.recipeId === id).length;
 
   return (
     <>
       <PageHeader
-        title="내 레시피"
-        desc="공개 레시피와 직접 적은 레시피를 이름, 태그, 가진 재료로 찾습니다. 직접 적은 레시피와 기록은 이 브라우저에 저장됩니다."
+        title="레시피 둘러보기"
+        desc="공개 레시피와 내 레시피를 이름, 요리 종류, 가진 재료로 찾습니다."
         actions={
           <Link to="/new" className="btn btn-primary">
             새 레시피
@@ -115,10 +126,10 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
         <>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="이름이나 태그">
-              <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="예: 찌개" />
+              <input className="input" value={text} onChange={(e) => {setText(e.target.value);setPage(0);}} placeholder="예: 찌개" />
             </Field>
             <Field label="가진 재료 (쉼표나 띄어쓰기로 구분)">
-              <input className="input" value={have} onChange={(e) => setHave(e.target.value)} placeholder="예: 달걀, 양파" />
+              <input className="input" value={have} onChange={(e) => {setHave(e.target.value);setPage(0);}} placeholder="예: 달걀, 양파" />
             </Field>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -126,7 +137,7 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
               size="sm"
               label="출처"
               value={origin}
-              onChange={setOrigin}
+              onChange={v=>{setOrigin(v);setPage(0);setProvider('');}}
               options={[
                 { value: 'all', label: '전체' },
                 { value: 'public', label: '공개 레시피' },
@@ -134,25 +145,29 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
               ]}
             />
             <label className="flex items-center gap-1.5 text-sm">
-              <input type="checkbox" checked={favOnly} onChange={(e) => setFavOnly(e.target.checked)} /> 즐겨찾기만
+              <input type="checkbox" checked={favOnly} onChange={(e) => {setFavOnly(e.target.checked);setPage(0);}} /> 즐겨찾기만
             </label>
-            {tags.length ? (
-              <Segmented size="sm" label="태그" value={tag} onChange={setTag} options={[{ value: '', label: '전체' }, ...tags.map((t) => ({ value: t, label: t }))]} />
-            ) : null}
+            <label className="flex items-center gap-1.5 text-sm"><input type="checkbox" checked={partial} onChange={e=>{setPartial(e.target.checked);setPage(0);}}/> 일부 재료도 포함</label>
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            <label><span className="label">요리 종류</span><select className="input" value={cuisineFilter} onChange={e=>{setCuisineFilter(e.target.value);setPage(0);}}><option value="">전체</option>{CUISINES.map(c=><option key={c}>{c}</option>)}</select></label>
+            <label><span className="label">태그</span><select className="input" value={tag} onChange={e=>{setTag(e.target.value);setPage(0);}}><option value="">전체</option>{tags.map(t=><option key={t}>{t}</option>)}</select></label>
+            <label><span className="label">자료 제공기관</span><select className="input" value={provider} disabled={origin==='mine'} onChange={e=>{setProvider(e.target.value);setPage(0);}}><option value="">전체</option>{PUBLIC_SOURCES.map(p=><option key={p.name} value={p.name}>{p.name}</option>)}</select></label>
           </div>
           <p className="faint mt-3 text-xs">
             {recipes.length}개 중 {shown.length}개
           </p>
           <ul className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-            {shown.map((r) => (
+            {shown.slice(currentPage*pageSize,(currentPage+1)*pageSize).map((r) => (
               <li key={r.id} className="flex items-center gap-3 py-2.5">
                 <div className="min-w-0 flex-1">
                   <Link to={`/r/${r.id}`} className="font-medium hover:underline">
                     {r.title}
                   </Link>
+                  {r.originalTitle?<p className="faint text-xs">{r.originalTitle}</p>:null}
                   <p className="faint truncate text-xs">
-                    {r.source ? '공개 레시피, ' : ''}
-                    {r.servings}인분, 재료 {r.ingredients.length}가지{cooked(r.id) ? `, ${cooked(r.id)}번 요리함` : ''}
+                    {r.source ? (r.language==='en'?'NIH 영문 원자료, ':'식약처 공개 자료, ') : ''}
+                    {r.servings}인분, 재료 {r.ingredients.length}가지{cooked(r.id) ? `, ${cooked(r.id)}번 요리함` : ''}{have.trim()? `, 검색 재료 ${ingredientMatches(r,have).matched}/${ingredientMatches(r,have).total}`:''}
                   </p>
                 </div>
                 <TagList>
@@ -168,9 +183,8 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
             ))}
           </ul>
           {shown.length === 0 ? <p className="muted mt-3 text-sm">조건에 맞는 레시피가 없습니다.</p> : null}
-          <p className="faint mt-4 text-xs">
-            공개 레시피 출처: <TextLink to={PUBLIC_SOURCE.url}>{PUBLIC_SOURCE.name}</TextLink>, {PUBLIC_SOURCE.license}. 원문 글을 그대로 싣고 사진은 싣지 않았습니다.
-          </p>
+          {pageCount>1?<div className="my-3 flex justify-center items-center gap-3"><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>이전</button><span className="text-sm">{currentPage+1} / {pageCount}</span><button className="btn btn-sm" disabled={currentPage===pageCount-1} onClick={()=>setPage(currentPage+1)}>다음</button></div>:null}
+          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피의 한국어 제목과 검색용 분류는 이 사이트가 붙였습니다. 재료와 조리 방법은 영문 원자료이며 사진은 사용하지 않습니다.</p></details>
         </>
       )}
     </>
@@ -208,10 +222,11 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
     if (!title.trim()) return setErr('이름을 적어 주세요.');
     if (!Number.isFinite(n) || n <= 0) return setErr('인분은 0보다 큰 숫자로 적어 주세요.');
     const r: Recipe = {
+      ...initial,
       id: initial?.id ?? newId(),
       title: title.trim(),
       servings: n,
-      ingredients: ing.split('\n').map(parseIngredientLine).filter((x) => x !== null),
+      ingredients: initial && ing===initial.ingredients.map(ingredientToLine).join('\n') ? initial.ingredients : ing.split('\n').map(parseIngredientLine).filter((x) => x !== null),
       steps: steps
         .split('\n')
         .map((s) => s.trim())
@@ -267,7 +282,12 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
   );
 }
 
-function RecipeDetail({
+function RecipeDetail(props: Parameters<typeof RecipeDetailContent>[0]) {
+  const {id}=useParams();
+  return <RecipeDetailContent key={id} {...props}/>;
+}
+
+function RecipeDetailContent({
   recipes,
   logs,
   toggleFav,
@@ -289,6 +309,8 @@ function RecipeDetail({
   const [date, setDate] = useState(today());
   const [rating, setRating] = useState(3);
   const [note, setNote] = useState('');
+  const [prepared,setPrepared]=useState<number[]>([]);
+  const [completed,setCompleted]=useState<number[]>([]);
   if (!r) return <NotFound />;
   const target = servings ?? r.servings;
   const scaled = scaleIngredients(r.ingredients, r.servings, target);
@@ -298,7 +320,7 @@ function RecipeDetail({
     <>
       <PageHeader
         title={r.title}
-        desc={r.memo || undefined}
+        desc={r.memo || r.originalTitle || undefined}
         actions={
           <>
             <button type="button" className="btn" aria-pressed={r.fav} onClick={() => toggleFav(r.id)}>
@@ -338,6 +360,8 @@ function RecipeDetail({
           </>
         }
       />
+      {r.language==='en'?<Note>제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.</Note>:null}
+      {r.prepTime||r.cookTime||r.servingSize?<div className="flex flex-wrap gap-4 border-y border-[var(--border)] py-2 my-3 text-sm">{r.prepTime?<span>준비 {r.prepTime}</span>:null}{r.cookTime?<span>조리 {r.cookTime}</span>:null}{r.servingSize?<span>1회 제공량 {r.servingSize}</span>:null}</div>:null}
       <IngredientChips list={r.ingredients} cuisine={r.cuisine} />
       {r.tags.length ? (
         <div className="mt-2">
@@ -365,34 +389,37 @@ function RecipeDetail({
             </label>
           }
         >
-          {target !== r.servings ? <p className="faint mb-2 text-xs">원래 {r.servings}인분 기준에서 바꾼 양입니다.</p> : null}
+          {target !== r.servings ? <p className="faint mb-2 text-xs">원래 {r.servings}인분 기준에서 바꾼 양입니다. 수량을 나누기 어려운 재료는 원문 그대로 표시합니다.</p> : null}
+          <p className="faint mb-2 text-xs">준비한 재료 {prepared.length}/{scaled.length}개</p>
           <ul className="space-y-1 text-sm">
             {scaled.map((i, k) => (
-              <li key={k} className="flex justify-between gap-3 border-b border-[var(--border)] py-1">
-                <span>{i.name}</span>
-                <span className="muted whitespace-nowrap">
-                  {i.amount === null ? '' : `${formatAmount(i.amount)} ${i.unit}`}
-                  {i.note && target === r.servings ? ` (${i.note})` : ''}
-                </span>
+              <li key={k} className="border-b border-[var(--border)] py-1">
+                {i.group && i.group!==scaled[k-1]?.group?<p className="h3 mb-1">{i.group}</p>:null}
+                <label className="flex items-start gap-2 cursor-pointer"><input type="checkbox" className="mt-1 shrink-0" checked={prepared.includes(k)} onChange={e=>setPrepared(v=>e.target.checked?[...v,k]:v.filter(x=>x!==k))}/>
+                  <span className="min-w-0 flex-1">{i.name}{r.language==='en'&&koreanIngredientKeywords(i.name).length?<span className="faint block text-xs">{koreanIngredientKeywords(i.name).join(', ')}</span>:null}</span>
+                  <span className="muted text-right shrink-0">{i.amount === null ? '' : `${formatAmount(i.amount)} ${i.unit}`}{i.note && target === r.servings ? ` (${i.note})` : ''}</span>
+                </label>
               </li>
             ))}
           </ul>
         </Section>
         <Section title="순서">
-          <ol className="list-decimal space-y-2 pl-5 text-sm leading-6">
+          <div className="mb-2 flex items-center justify-between gap-2"><p className="faint text-xs">완료한 단계 {completed.length}/{r.steps.length}개</p><button className="btn btn-sm" type="button" onClick={()=>{setPrepared([]);setCompleted([]);}}>체크 초기화</button></div>
+          <ol className="space-y-2 text-sm leading-6">
             {r.steps.map((s, k) => (
-              <li key={k}>{s}</li>
+              <li key={k} className="border-b border-[var(--border)] py-2"><label className="flex gap-2 items-start cursor-pointer"><input type="checkbox" className="mt-1.5 shrink-0" checked={completed.includes(k)} onChange={e=>setCompleted(v=>e.target.checked?[...v,k]:v.filter(x=>x!==k))}/><span>{k+1}. {s}</span></label></li>
             ))}
-          </ol>
+          </ol><p className="faint mt-2 text-xs">조리 체크는 현재 화면에서만 유지합니다.</p>
           {r.tip ? <Note>{r.tip}</Note> : null}
         </Section>
       </div>
-      {r.source ? (
-        <p className="faint mt-4 text-xs">
-          출처: <TextLink to={PUBLIC_SOURCE.url}>{r.source}</TextLink>, {PUBLIC_SOURCE.license}. 1인분 기준
-          {r.nutrition?.kcal != null ? ` 열량 ${r.nutrition.kcal} kcal` : ''}
-          {r.nutrition?.sodium != null ? `, 나트륨 ${r.nutrition.sodium} mg` : ''}, 원자료 값입니다. 요리 종류는 이 사이트가 붙였습니다.
-        </p>
+      {r.source||r.sourceUrl ? (
+        <div className="faint mt-4 text-xs">
+          <p>출처: <TextLink to={r.sourceUrl||PUBLIC_SOURCE.url}>{r.source||'원본 레시피 보기'}</TextLink>, {r.sourceLicense||PUBLIC_SOURCE.license}. {r.sourceBook||''}</p>
+          {r.source && (r.nutrition?.kcal!=null||r.nutrition?.sodium!=null)?<p>원자료의 1회 제공량 기준{r.nutrition?.kcal != null ? ` 열량 ${r.nutrition.kcal} kcal` : ''}{r.nutrition?.sodium != null ? `, 나트륨 ${r.nutrition.sodium} mg` : ''}입니다.</p>:null}
+          {r.attribution?<p>{r.attribution}</p>:null}
+          <p>요리 종류와 검색용 태그는 이 사이트가 붙였습니다.</p>
+        </div>
       ) : null}
       <Section title="요리 기록 남기기">
         <div className="flex flex-wrap items-end gap-3">
