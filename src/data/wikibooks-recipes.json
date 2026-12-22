@@ -1,0 +1,531 @@
+{
+ "source": {
+  "name": "위키북스 요리책",
+  "url": "https://en.wikibooks.org/wiki/Category:Korean_recipes",
+  "category": "Category:Korean recipes",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "fetchedAt": "2026-12-22"
+ },
+ "recipes": [
+  {
+   "id": "wb-bibimbap",
+   "page": "Cookbook:Bibimbap",
+   "title": "Bibimbap",
+   "revid": 4523906,
+   "revisionTime": "2025-07-15T18:30:42Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Bibimbap&oldid=4523906",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Bibimbap&action=history",
+   "servings": 3,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "2 small carrots",
+     "group": "Carrot namul"
+    },
+    {
+     "text": "2 tbsp sesame oil",
+     "group": "Carrot namul"
+    },
+    {
+     "text": "2 tbsp ground sesame seeds",
+     "group": "Carrot namul"
+    },
+    {
+     "text": "¼ tsp grated garlic",
+     "group": "Carrot namul"
+    },
+    {
+     "text": "1–2 pinches salt",
+     "group": "Carrot namul"
+    },
+    {
+     "text": "10 oz fresh spinach",
+     "group": "Spinach namul"
+    },
+    {
+     "text": "1 tbsp sesame oil",
+     "group": "Spinach namul"
+    },
+    {
+     "text": "2 tsp ground sesame seeds",
+     "group": "Spinach namul"
+    },
+    {
+     "text": "¼ tsp grated garlic",
+     "group": "Spinach namul"
+    },
+    {
+     "text": "8 oz bean sprouts, with beans attached",
+     "group": "Bean sprout namul"
+    },
+    {
+     "text": "2 tsp sesame oil",
+     "group": "Bean sprout namul"
+    },
+    {
+     "text": "1 tsp ground sesame seeds",
+     "group": "Bean sprout namul"
+    },
+    {
+     "text": "¼ tsp grated garlic",
+     "group": "Bean sprout namul"
+    },
+    {
+     "text": "1 pinch salt",
+     "group": "Bean sprout namul"
+    },
+    {
+     "text": "1 tbsp olive or other oil",
+     "group": "Beef soboro"
+    },
+    {
+     "text": "1 lb steak",
+     "group": "Beef soboro"
+    },
+    {
+     "text": "¼ cup soy sauce",
+     "group": "Beef soboro"
+    },
+    {
+     "text": "1 tbsp sesame oil",
+     "group": "Beef soboro"
+    },
+    {
+     "text": "1 tbsp ground sesame seeds",
+     "group": "Beef soboro"
+    },
+    {
+     "text": "¼ tsp grated garlic",
+     "group": "Beef soboro"
+    },
+    {
+     "text": "¾–1 ½ cup white rice, steamed",
+     "group": "Assembly"
+    },
+    {
+     "text": "3 eggs, cooked over easy",
+     "group": "Assembly"
+    },
+    {
+     "text": "¾ cup kimchi",
+     "group": "Assembly"
+    },
+    {
+     "text": "1 cucumber, cut into strips",
+     "group": "Assembly"
+    },
+    {
+     "text": "Gochujang",
+     "group": "Assembly"
+    },
+    {
+     "text": "1 tbsp vegetable oil",
+     "group": "Assembly"
+    }
+   ],
+   "steps": [
+    "Carrot namul: Cut the carrots into matchsticks.",
+    "Carrot namul: Boil matchsticks in a covered pot of salted water for a few minutes. Drain.",
+    "Carrot namul: Rinse carrots with cold water until cool. Drain again, then put in a bowl.",
+    "Carrot namul: Add the sesame oil, ground sesame seeds, grated garlic, and salt. Toss together with your fingers.",
+    "Spinach namul: Put the spinach in a large covered pot with 1 inch of water.",
+    "Spinach namul: Bring to a boil and cook as usual. Stir occasionally to keep the spinach from sticking to the pot. The spinach is done when it's dark green and reduced to a small fraction of its original volume.",
+    "Spinach namul: Drain the cooked spinach. Cool by adding cold water to the pot and drain again. Squeeze the spinach in your hands to remove the water.",
+    "Spinach namul: Slice the cooked spinach into 1-inch pieces.",
+    "Spinach namul: Put the cooked spinach in a bowl with the sesame oil, ground sesame seeds, and grated garlic. Mix with your fingers.",
+    "Bean sprout namul: Blanch the bean sprouts in a pot of salted water until they become clear.",
+    "Bean sprout namul: Drain the cooked sprouts, and transfer to a bowl.",
+    "Bean sprout namul: Toss with sesame oil, ground sesame seeds, grated garlic, and salt.",
+    "Beef soboro: Slice the steak thinly, but not paper-thin.",
+    "Beef soboro: Heat the oil in a large frying pan on high heat. When the oil is hot, but not smoking, add the beef. Stir-fry.",
+    "Beef soboro: While the beef is cooking, add the sesame oil, ground sesame seeds, and grated garlic. Cook until the meat is well browned.",
+    "Beef soboro: Add the soy sauce. Continue cooking until the liquid has boiled off.",
+    "Assembly, Simple variation: Place rice in each bowl.",
+    "Assembly, Simple variation: Arrange the prepared namuls, beef soboro, cucumbers, and egg on top of the rice. They should be arranged separately and attractively. The egg sits in the middle. Gochujang, kimchi, and any other root or leafy vegetable is served on the side in small individual bowls for the table to help themselves.",
+    "Assembly, Dolsot bibimbap Variation: Rub the inside of the dolsots with sesame oil.",
+    "Assembly, Dolsot bibimbap Variation: Spread the cooked rice evenly over the bottom of the dolsots and part way up the sides. Place the namurus and the beef soboro on top of the rice, each in its own area.",
+    "Assembly, Dolsot bibimbap Variation: Cover the dolsots and cook over medium-high heat. Watch carefully near the end to avoid burning the rice on the bottom. To test, use a spoon to scrape the rice from the side. Remember that the bottom cooks more than the sides and that the rice keeps cooking after you remove it from the heat. Do not preheat the dolsots.",
+    "Assembly, Dolsot bibimbap Variation: Add an uncooked egg to the middle of each dolsot.",
+    "Assembly, Dolsot bibimbap Variation: Serve dolsots on small pieces of wood to keep the heat from damaging the table.",
+    "Serving: To eat, start by scraping the rice from the bottom and stirring the ingredients together with a metal spoon. The egg will cook as it breaks up. The rice on the bottom will be crunchy and sometimes hard to remove unless you continue stirring as you eat."
+   ],
+   "notes": [
+    "Sesame seeds expand when ground; 2 or 3 tablespoons of sesame seeds will make ¼ cup of ground sesame seeds.",
+    "Vegetables that can be served on the side (in small individual bowls) include lettuce, shiitake mushrooms, doraji namul, kong namul, gaji namul, sukju namul, gosari namul, and hobak namul. Other ingredients like dried sesame seeds and gim (seaweed) are added to the mix at varying times, depending on personal taste."
+   ]
+  },
+  {
+   "id": "wb-bulgogi",
+   "page": "Cookbook:Bulgogi",
+   "title": "Bulgogi",
+   "revid": 4610539,
+   "revisionTime": "2026-01-05T00:13:08Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Bulgogi&oldid=4610539",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Bulgogi&action=history",
+   "servings": 6,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "1 lb (450 g) beef suitable for grilling, sliced as thin as possible"
+    },
+    {
+     "text": "3 green onions, sliced on the bias"
+    },
+    {
+     "text": "4 button mushrooms (optional), sliced"
+    },
+    {
+     "text": "½ onion (optional), thinly sliced"
+    },
+    {
+     "text": "¾ cup soy sauce"
+    },
+    {
+     "text": "¼ cup white granulated sugar"
+    },
+    {
+     "text": "¼ cup (4 tbsp) sesame oil"
+    },
+    {
+     "text": "4 tsp pepper"
+    },
+    {
+     "text": "1–2 tbsp minced garlic"
+    },
+    {
+     "text": "1 tbsp mirin (optional)"
+    }
+   ],
+   "steps": [
+    "Combine all the ingredients in a big bowl. Marinate for at least 30 minutes, but marinating overnight will get the best flavor and tenderization.",
+    "Grill the beef.",
+    "Serve with rice."
+   ],
+   "notes": [
+    "Use same amount of soy sauce and sugar.",
+    "If you do this a day ahead, reduce the amount of soy sauce and don't forget to put it in a refrigerator.",
+    "Use thinly-sliced beef, available specifically for Bulgogi in some grocery stores, for best results.",
+    "You can grill this on a table top, with a shallow pan. You can also use just a normal fry pan.",
+    "Grill over medium-high heat and have the juice of beef and vegetables on rice.",
+    "You may marinate the beef in cola (Coca-Cola works best) instead of using just sugar. The extra liquid helps the meat to absorb the marinade more quickly.",
+    "You can also add 1 finely-chopped or grated Korean pear to your marinade overnight in lieu of sugar or cola. This will help tenderize the meat."
+   ]
+  },
+  {
+   "id": "wb-cabbage-kimchi",
+   "page": "Cookbook:Cabbage Kimchi",
+   "title": "Cabbage Kimchi",
+   "revid": 4681441,
+   "revisionTime": "2026-11-10T17:41:26Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Cabbage_Kimchi&oldid=4681441",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Cabbage_Kimchi&action=history",
+   "servings": null,
+   "time": "3–6 days",
+   "ingredients": [
+    {
+     "text": "1 head napa cabbage (baechu, Chinese cabbage, wombok)"
+    },
+    {
+     "text": "½ cup sea salt (or any coarse salt)"
+    },
+    {
+     "text": "1 cup water"
+    },
+    {
+     "text": "2 tbsp minced garlic"
+    },
+    {
+     "text": "1 tsp minced ginger"
+    },
+    {
+     "text": "½ cup gochugaru (Korean chile flakes)"
+    },
+    {
+     "text": "2 tsp salt"
+    },
+    {
+     "text": "1 tbsp sugar"
+    },
+    {
+     "text": "¼ cup aekjeot (Korean fish sauce)"
+    },
+    {
+     "text": "½ onion, thinly sliced"
+    },
+    {
+     "text": "¼ carrot, thinly julienned"
+    },
+    {
+     "text": "¼ Korean radish (muwoo), thinly julienned"
+    },
+    {
+     "text": "4 green onions, cut into 3-cm pieces"
+    }
+   ],
+   "steps": [
+    "Quarter the napa cabbage, wash, and drain.",
+    "Combine coarse sea salt and water.",
+    "Put cabbages in salted water and take out one at a time to get salt down.",
+    "Add cabbages to a container. Pour salted water over top, and set aside for at least 6–8 hours (overnight is great). The cabbage should be soft enough to bend.",
+    "Wash cabbages and drain well.",
+    "Combine gochugaru, salt, sugar, jeot gal (Korean fish sauce), minced garlic, and minced ginger.",
+    "Mix the onion, carrot, radish, and green onion into the chilli powder mixture.",
+    "Take one cabbage, and stuff the above mixture between every layer.",
+    "Try to fold the cabbage in half. With 2 outer leaves, wrap the whole thing securely.",
+    "Put cabbages in an airtight container, and let it sit at room temperature overnight.",
+    "Refrigerate for 2–3 days at minimum. After a few days, you will notice some liquid. This is totally normal and a sign that the kimchi is ripening.",
+    "Enjoy your kimchi!"
+   ],
+   "notes": [
+    "Korean radishes are large (about ½ to 1 kilogram). Japanese (daikon) radishes or a larger quantity of small European radishes could substitute.",
+    "The brine can be varied to include many other ingredients. Be creative.",
+    "The aekjeot can be replaced with moderate amounts of saeujeot (Korean salted tiny shrimp), raw butterfish, or raw oysters. Seafood can also be left out entirely, although an appropriate amount of salt needs to be added in place of missing jeot gal. Alternative flavors can include Asian pears or tangerines."
+   ]
+  },
+  {
+   "id": "wb-dalgona-coffee",
+   "page": "Cookbook:Dalgona Coffee",
+   "title": "Dalgona Coffee",
+   "revid": 4595360,
+   "revisionTime": "2025-10-31T19:12:19Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Dalgona_Coffee&oldid=4595360",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Dalgona_Coffee&action=history",
+   "servings": 1,
+   "time": "10 minutes",
+   "ingredients": [
+    {
+     "text": "2 tbsp instant coffee"
+    },
+    {
+     "text": "2 tbsp sugar"
+    },
+    {
+     "text": "2 tbsp warm water"
+    },
+    {
+     "text": "Milk"
+    },
+    {
+     "text": "Ice cubes (optional—you can omit if you're using hot milk if you prefer hot coffee)"
+    }
+   ],
+   "steps": [
+    "Put instant coffee and sugar in a bowl.",
+    "Gradually add water while whipping with a hand mixer (highly recommended; if not available, manually whisk the mixture up to 400 times).",
+    "Pour milk in a cup, add ice cubes, and add the cream on top."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-euneo-juk-korean-sweetfish-porridge",
+   "page": "Cookbook:Euneo-juk (Korean Sweetfish Porridge)",
+   "title": "Euneo-juk (Korean Sweetfish Porridge)",
+   "revid": 4518397,
+   "revisionTime": "2025-06-21T16:27:02Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Euneo-juk_(Korean_Sweetfish_Porridge)&oldid=4518397",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Euneo-juk_(Korean_Sweetfish_Porridge)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "180 g uncooked rice"
+    },
+    {
+     "text": "200 g whole sweetfish, cleaned and gutted"
+    },
+    {
+     "text": "2 L water"
+    },
+    {
+     "text": "Doenjang"
+    },
+    {
+     "text": "Gochujang"
+    },
+    {
+     "text": "Fresh ginger"
+    },
+    {
+     "text": "50 g water celery (Oenanthe javanica) greens"
+    },
+    {
+     "text": "30 g crown daisy greens"
+    },
+    {
+     "text": "30 g green chili, sliced"
+    },
+    {
+     "text": "10 g perilla leaves, sliced"
+    }
+   ],
+   "steps": [
+    "Soak rice in cold water.",
+    "Remove fish viscera, and wash fish well in cold water. Place fish in a pot and cover with water. Boil until the fish is cooked through.",
+    "Remove the fish, and save the cooking water. Remove the fish flesh from the bones, and reserve it. If desired, return the remaining fish carcass to the cooking water and continue cooking to make a stronger broth. Remove the fish carcass.",
+    "Add the doenjang, gochujang, and ginger to the fish broth.",
+    "Drain the rice and add to the broth. Cook until rice is tender.",
+    "Add water celery, crown daisy, chili, and perilla leaves to the soup.",
+    "Simmer soup until greens are cooked as desired.",
+    "Return the cooked fish meat to the soup, and serve."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-gimbap",
+   "page": "Cookbook:Gimbap",
+   "title": "Gimbap",
+   "revid": 4524745,
+   "revisionTime": "2025-07-17T23:18:44Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gimbap&oldid=4524745",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gimbap&action=history",
+   "servings": null,
+   "time": "30 minutes",
+   "ingredients": [
+    {
+     "text": "Yellow pickled daikon radish"
+    },
+    {
+     "text": "Spinach"
+    },
+    {
+     "text": "Salt"
+    },
+    {
+     "text": "Sesame oil"
+    },
+    {
+     "text": "Sesame seeds"
+    },
+    {
+     "text": "Carrots"
+    },
+    {
+     "text": "Ground pepper"
+    },
+    {
+     "text": "Vegetable oil"
+    },
+    {
+     "text": "Eggs"
+    },
+    {
+     "text": "Steamed short-grain or sushi rice"
+    },
+    {
+     "text": "Gim seaweed"
+    },
+    {
+     "text": "Tuna, ham, sausage, or any other kind of cooked meat"
+    }
+   ],
+   "steps": [
+    "Slice radish lengthwise, about 1 cm thick.",
+    "Boil water and add spinach. Boil for about 10 seconds, then drain it.",
+    "Rinse the spinach with cold water, and squeeze all the water out. Season with salt, sesame oil, and sesame seeds.",
+    "Shred carrots about 2 inches (5 cm) long. Stir-fry it with salt, pepper, and vegetable oil. You don’t have to cook it all the way through.",
+    "Crack about 4–5 eggs into a little bowl. Mix well, and season with salt and pepper. Transfer beaten eggs to a hot greased skillet, and cook like an omelet until it is solid. Cut lengthwise, about 1 cm thick.",
+    "Mix rice, 2 tbsp of oil, and sesame seed together.",
+    "Place the mat on a flat surface and place a sheet of seaweed on top. Spread a layer of seasoned rice on top of the seaweed, and arrange the eggs, carrots, spinach, radish, and meat on top of that in long strips.",
+    "Use the bamboo mat to tightly roll everything up, with the fillings on the inside and the seaweed on the outside.",
+    "If desired, slice the roll into rounds."
+   ],
+   "notes": [
+    "Avoid spreading the rice too thick on the seaweed, which will make it hard to roll up.",
+    "Gimbap is good to pack for lunch or a snack, and it makes great picnic food."
+   ]
+  },
+  {
+   "id": "wb-korean-shortribs",
+   "page": "Cookbook:Korean Shortribs",
+   "title": "Korean Shortribs",
+   "revid": 4507073,
+   "revisionTime": "2025-06-11T18:19:02Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Korean_Shortribs&oldid=4507073",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Korean_Shortribs&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "⅓ cup soy sauce"
+    },
+    {
+     "text": "4 scallions, chopped"
+    },
+    {
+     "text": "6 cloves garlic, smashed and minced"
+    },
+    {
+     "text": "1 ½ tbsp toasted sesame oil"
+    },
+    {
+     "text": "2 tbsp minced fresh ginger"
+    },
+    {
+     "text": "¼ cup canola oil"
+    },
+    {
+     "text": "4 Thai bird chiles, stemmed"
+    },
+    {
+     "text": "12 English-cut beef shortribs"
+    }
+   ],
+   "steps": [
+    "Process all ingredients except meat in a blender until smooth. Pour into a gallon size zip-top bag, and add shortribs.",
+    "Toss to coat the meat in the marinade, and refrigerate overnight. Note that this flavors but does not tenderize the meat.",
+    "Preheat grill to 225–300°F. Add shortribs and cover. Cook 5 hours or until meat falls right off the bone and is extremely tender. Serve immediately."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-quail-egg-and-chili-jangjorim",
+   "page": "Cookbook:Quail Egg and Chili Jangjorim",
+   "title": "Quail Egg and Chili Jangjorim",
+   "revid": 4511553,
+   "revisionTime": "2025-06-17T15:03:31Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Quail_Egg_and_Chili_Jangjorim&oldid=4511553",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Quail_Egg_and_Chili_Jangjorim&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "Quail eggs"
+    },
+    {
+     "text": "3 cups water"
+    },
+    {
+     "text": "1 cup soy sauce"
+    },
+    {
+     "text": "½ cup sugar"
+    },
+    {
+     "text": "¼ cup refined rice wine"
+    },
+    {
+     "text": "6 cloves garlic"
+    },
+    {
+     "text": "3 slices of fresh ginger"
+    },
+    {
+     "text": "3 dried red chile peppers"
+    }
+   ],
+   "steps": [
+    "Bring a pot of water to a boil. Add the quail eggs, and boil for about 10 minutes.",
+    "Carefully drain the eggs, and cool in cold water.",
+    "Peel the cooled eggs.",
+    "Combine the water, soy sauce, sugar, wine, garlic, and ginger in a saucepan. Bring to a boil.",
+    "Add the eggs to the pot, and simmer until the liquid is reduced by half.",
+    "Add the peppers, and cook just for 1–2 minutes."
+   ],
+   "notes": [
+    "Adding 1 tablespoon each of salt and vinegar to the boiling water makes the eggs easier to peel.",
+    "Don't overcook after adding the chili pepper—it will get too soft."
+   ]
+  }
+ ]
+}

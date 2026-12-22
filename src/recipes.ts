@@ -32,6 +32,7 @@ export const isCuisine = (x: unknown): x is Cuisine => (CUISINES as readonly unk
 export interface Recipe {
   id: string;
   title: string;
+  /** 0이면 원문에 인분 표시가 없다는 뜻입니다. 이때는 인분에 따라 양을 바꾸지 않습니다 */
   servings: number;
   ingredients: Ingredient[];
   steps: string[];
@@ -44,6 +45,10 @@ export interface Recipe {
   source?: string;
   sourceUrl?: string;
   sourceLicense?: string;
+  /** 이용 조건 안내 주소. 예: CC BY-SA 4.0 */
+  licenseUrl?: string;
+  /** 여러 사람이 고친 원문의 기여 기록 주소 */
+  historyUrl?: string;
   attribution?: string;
   sourceBook?: string;
   originalTitle?: string;
@@ -51,8 +56,13 @@ export interface Recipe {
   /** 영문 원자료를 이 사이트가 한국어로 옮겼으면 true. 원문 단계는 originalSteps 에 둡니다 */
   translated?: boolean;
   originalSteps?: string[];
+  /** 원문의 참고와 변형 */
+  notes?: string[];
+  originalNotes?: string[];
   prepTime?: string;
   cookTime?: string;
+  /** 원문이 준비와 조리를 나누지 않고 적은 전체 시간 */
+  totalTime?: string;
   servingSize?: string;
   tip?: string;
   nutrition?: { kcal: number | null; sodium: number | null };
@@ -81,8 +91,10 @@ export const isRecipe = (x: unknown): x is Recipe =>
   typeof x.fav === 'boolean' &&
   isStr(x.createdAt) &&
   (x.cuisine === undefined || isCuisine(x.cuisine)) &&
-  (x.sourceUrl===undefined || (isStr(x.sourceUrl)&&/^https:\/\//.test(x.sourceUrl))) &&
-  ['source','sourceLicense','attribution','sourceBook','originalTitle','prepTime','cookTime','servingSize'].every(k=>x[k]===undefined||isStr(x[k])) &&
+  ['sourceUrl','licenseUrl','historyUrl'].every(k=>x[k]===undefined || (isStr(x[k])&&/^https:\/\//.test(x[k]))) &&
+  ['source','sourceLicense','attribution','sourceBook','originalTitle','prepTime','cookTime','totalTime','servingSize'].every(k=>x[k]===undefined||isStr(x[k])) &&
+  ['notes','originalNotes','originalSteps'].every(k=>x[k]===undefined||isArrayOf(isStr)(x[k])) &&
+  (x.translated===undefined || typeof x.translated==='boolean') &&
   (x.language===undefined || x.language==='en');
 
 export const isLog = (x: unknown): x is CookLog => isObj(x) && isStr(x.id) && isStr(x.recipeId) && isStr(x.date) && isNum(x.rating) && isStr(x.note);
@@ -109,7 +121,28 @@ function parseAmount(t: string): number | null {
 }
 
 export function ingredientToLine(i: Ingredient): string {
-  return i.amount === null ? i.name : `${i.name} ${formatAmount(i.amount)}${i.unit ? ' ' + i.unit : ''}`;
+  if (i.amount === null) return i.note ? `${i.name} ${i.note}` : i.name;
+  return `${i.name} ${formatAmount(i.amount)}${i.unit ? ' ' + i.unit : ''}`;
+}
+
+/** 번역에 적은 양 글을 숫자와 단위로 나눕니다. 범위나 설명이 붙은 글은 null 입니다. 예: 1/4작은술, 2 큰술, 180 g */
+export function parseQuantity(text: string): { amount: number; unit: string } | null {
+  const m = /^(\d+ \d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*(큰술|작은술|컵|개|대|쪽|통|꼬집|장|마리|g|kg|mL|L|온스|파운드)$/.exec(text.trim());
+  if (!m) return null;
+  const amount = parseAmount(m[1]);
+  return amount && amount > 0 ? { amount, unit: m[2] } : null;
+}
+
+/** 재료 양은 자주 쓰는 분수로 보여 줍니다. 예: 0.25 → 1/4, 1.5 → 1 1/2. 맞는 분수가 없으면 소수로 씁니다 */
+export function formatQuantity(n: number): string {
+  const whole = Math.floor(n + 1e-9);
+  const frac = n - whole;
+  if (frac < 0.01) return String(whole);
+  for (const d of [2, 3, 4, 8]) {
+    const k = Math.round(frac * d);
+    if (k > 0 && k < d && Math.abs(frac - k / d) < 0.01) return `${whole ? whole + ' ' : ''}${k}/${d}`;
+  }
+  return formatAmount(n);
 }
 
 /** 소수 둘째 자리까지 보이고 끝의 0은 지웁니다 */
@@ -147,9 +180,12 @@ export function matchesIngredient(i: Ingredient, word: string): boolean {
 const UNIT_KO: Record<string, string> = { C: '컵', c: '컵', cup: '컵', cups: '컵', Tbsp: '큰술', tbsp: '큰술', T: '큰술', tsp: '작은술', t: '작은술', oz: '온스', lb: '파운드', lbs: '파운드' };
 export const unitLabel = (unit: string) => UNIT_KO[unit] ?? unit;
 
-/** 글 속 화씨 온도 뒤에 섭씨 어림값을 붙입니다. 예: 350 °F → 350 °F, 약 177 °C */
+/** 글 속 화씨 온도 뒤에 섭씨 어림값을 붙입니다. 예: 350 °F → 350 °F, 약 177 °C. 225–300 °F 같은 범위도 바꿉니다 */
 export function withCelsius(text: string): string {
-  return text.replace(/(\d+)\s*[°º]\s*F\b/g, (_, f: string) => `${f} °F, 약 ${Math.round(((Number(f) - 32) * 5) / 9)} °C`);
+  const c = (f: string) => Math.round(((Number(f) - 32) * 5) / 9);
+  return text.replace(/(\d+)(?:\s*[–~-]\s*(\d+))?\s*[°º]\s*F\b/g, (_, a: string, b?: string) =>
+    b ? `${a}–${b} °F, 약 ${c(a)}–${c(b)} °C` : `${a} °F, 약 ${c(a)} °C`,
+  );
 }
 
 /** 재료 태그에는 쉼표 앞의 짧은 이름만 씁니다 */

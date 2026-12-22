@@ -73,8 +73,56 @@ describe('NIH 시간과 제공량 표기', () => {
 describe('첫 화면용 출처 정보', () => {
   it('자료 파일의 출처와 같습니다', async () => {
     const { DATA_SOURCES } = await import('./publicRecipes');
-    for (const [a, b] of [[PUBLIC_SOURCE, DATA_SOURCES.mfds], [NIH_SOURCE, DATA_SOURCES.nih]] as const) {
+    const { WIKIBOOKS_SOURCE } = await import('./publicRecipes');
+    for (const [a, b] of [[PUBLIC_SOURCE, DATA_SOURCES.mfds], [NIH_SOURCE, DATA_SOURCES.nih], [WIKIBOOKS_SOURCE, DATA_SOURCES.wb]] as const) {
       expect(a.name).toBe(b.name); expect(a.url).toBe(b.url); expect(a.license).toBe(b.license);
     }
+  });
+});
+
+describe('위키북스 한식 레시피', () => {
+  it('8개 모두 판 번호가 맞는 번역을 쓰고 출처 표시를 갖춥니다', async () => {
+    const { PUBLIC_RECIPES } = await import('./publicRecipes');
+    const wb = PUBLIC_RECIPES.filter((r) => r.id.startsWith('wb-'));
+    expect(wb).toHaveLength(8);
+    for (const r of wb) {
+      expect(isRecipe(r)).toBe(true);
+      expect(isPublicId(r.id)).toBe(true);
+      expect(r.translated).toBe(true);
+      expect(r.title).toMatch(/[가-힣]/);
+      expect(r.cuisine).toBe('한식');
+      expect(r.sourceLicense).toBe('CC BY-SA 4.0');
+      expect(r.licenseUrl).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+      expect(r.sourceUrl).toMatch(/^https:\/\/en\.wikibooks\.org\/w\/index\.php\?title=Cookbook:.+&oldid=\d+$/);
+      expect(r.historyUrl).toMatch(/action=history$/);
+      expect(r.attribution).toContain('위키북스 기여자');
+      expect(r.attribution).toContain(r.sourceUrl!.split('oldid=')[1] + '판');
+      expect(r.ingredients.every((i) => /[가-힣]/.test(i.name) && !!i.original && !i.name.includes('|'))).toBe(true);
+      expect(r.originalSteps).toHaveLength(r.steps.length);
+      expect(r.notes?.length ?? 0).toBe(r.originalNotes?.length ?? 0);
+    }
+  });
+  it('양이 숫자와 단위뿐이면 인분에 맞춰 바꾸고, 범위는 글로 둡니다', async () => {
+    const { PUBLIC_RECIPES } = await import('./publicRecipes');
+    const bibimbap = PUBLIC_RECIPES.find((r) => r.id === 'wb-bibimbap')!;
+    expect(bibimbap.servings).toBe(3);
+    expect(bibimbap.ingredients[1]).toMatchObject({ name: '참기름', amount: 2, unit: '큰술', group: '당근나물' });
+    expect(bibimbap.ingredients[4]).toMatchObject({ name: '소금', amount: null, note: '1~2꼬집' });
+    const kimchi = PUBLIC_RECIPES.find((r) => r.id === 'wb-cabbage-kimchi')!;
+    expect(kimchi.servings).toBe(0);
+    expect(kimchi.totalTime).toBe('3~6일');
+  });
+  it('원문 판이 바뀌면 영문 원문을 보여 주고 번역했다고 적지 않습니다', async () => {
+    const { wikibooksRecipe } = await import('./publicRecipes');
+    const src = { id: 'wb-x', page: 'Cookbook:X', title: 'X', revid: 2, revisionTime: '', url: 'https://en.wikibooks.org/w/index.php?title=Cookbook:X&oldid=2', historyUrl: 'https://en.wikibooks.org/w/index.php?title=Cookbook:X&action=history', servings: null, time: '', ingredients: [{ text: '1 cup rice' }], steps: ['Cook.'], notes: [] };
+    const t = { revid: 1, title: '엑스', tags: [], i: ['쌀|1컵'], s: ['짓습니다.'], n: [] };
+    const old = wikibooksRecipe(src, t);
+    expect(old.translated).toBeUndefined();
+    expect(old.ingredients[0].name).toBe('1 cup rice');
+    expect(old.steps).toEqual(['Cook.']);
+    expect(old.attribution).not.toContain('번역');
+    const same = wikibooksRecipe(src, { ...t, revid: 2 });
+    expect(same.translated).toBe(true);
+    expect(same.ingredients[0]).toMatchObject({ name: '쌀', amount: 1, unit: '컵', original: '1 cup rice' });
   });
 });

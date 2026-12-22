@@ -81,3 +81,40 @@ describe('영문 원자료 표시 도우미', () => {
     expect(matchesIngredient({ name: '닭가슴살, 채 썬 것', amount: 1, unit: '', original: 'chicken breast' }, '닭고기')).toBe(true);
   });
 });
+
+describe('위키북스 레시피용 양 표기', () => {
+  it('화씨 범위에도 섭씨 어림값을 붙입니다', async () => {
+    const { withCelsius } = await import('./recipes');
+    expect(withCelsius('그릴을 225–300 °F로 예열합니다.')).toBe('그릴을 225–300 °F, 약 107–149 °C로 예열합니다.');
+    expect(withCelsius('Bake at 350°F.')).toBe('Bake at 350 °F, 약 177 °C.');
+  });
+  it('번역에 적은 양 글을 숫자와 단위로 나누고 범위는 나누지 않습니다', async () => {
+    const { parseQuantity } = await import('./recipes');
+    expect(parseQuantity('1/4작은술')).toEqual({ amount: 0.25, unit: '작은술' });
+    expect(parseQuantity('1 1/2큰술')).toEqual({ amount: 1.5, unit: '큰술' });
+    expect(parseQuantity('180 g')).toEqual({ amount: 180, unit: 'g' });
+    expect(parseQuantity('1~2꼬집')).toBeNull();
+    expect(parseQuantity('1파운드, 450 g')).toBeNull();
+    expect(parseQuantity('')).toBeNull();
+  });
+  it('재료 양은 자주 쓰는 분수로 보여 줍니다', async () => {
+    const { formatQuantity } = await import('./recipes');
+    expect(formatQuantity(0.25)).toBe('1/4');
+    expect(formatQuantity(1.5)).toBe('1 1/2');
+    expect(formatQuantity(2 / 3)).toBe('2/3');
+    expect(formatQuantity(0.375)).toBe('3/8');
+    expect(formatQuantity(3)).toBe('3');
+    expect(formatQuantity(0.17)).toBe('0.17');
+  });
+  it('양이 글로만 있는 재료는 고치기 화면에서 양 글을 이어 붙입니다', () => {
+    expect(ingredientToLine({ name: '소금', amount: null, unit: '', note: '1~2꼬집' })).toBe('소금 1~2꼬집');
+  });
+  it('공개 레시피를 복사한 자료의 새 칸도 모양을 검사합니다', async () => {
+    const { isRecipe } = await import('./recipes');
+    const base = { ...r(['쌀']), servings: 0, notes: ['참고'], historyUrl: 'https://en.wikibooks.org/w/index.php?title=X&action=history', totalTime: '30분' };
+    expect(isRecipe(base)).toBe(true);
+    expect(isRecipe({ ...base, notes: [1] })).toBe(false);
+    expect(isRecipe({ ...base, historyUrl: 'http://example.com' })).toBe(false);
+    expect(isRecipe({ ...base, translated: 'yes' })).toBe(false);
+  });
+});

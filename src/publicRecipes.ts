@@ -2,10 +2,13 @@
 import mfds from './data/recipes.json';
 import nih from './data/nih-recipes.json';
 import nihKo from './data/nih-recipes-ko.json';
-import type { Cuisine, Recipe } from './recipes';
+import wb from './data/wikibooks-recipes.json';
+import wbKo from './data/wikibooks-recipes-ko.json';
+import { parseQuantity, type Cuisine, type Ingredient, type Recipe } from './recipes';
+import type { WikiRecipe } from './wikitext';
 
-export { PUBLIC_SOURCE, NIH_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicSources';
-export const DATA_SOURCES = { mfds: mfds.source, nih: nih.source };
+export { PUBLIC_SOURCE, NIH_SOURCE, WIKIBOOKS_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicSources';
+export const DATA_SOURCES = { mfds: mfds.source, nih: nih.source, wb: wb.source };
 
 const korean: Recipe[] = mfds.recipes.map((r) => ({
   id: r.id, title: r.title, servings: r.servings,
@@ -47,4 +50,47 @@ const international: Recipe[] = nih.recipes.map(r=>({
   sourceUrl:r.url,sourceLicense:nih.source.license,attribution:nih.source.attribution,sourceBook:r.sourceBook,
   language:'en',prepTime:timeKo(r.prepTime),cookTime:timeKo(r.cookTime),servingSize:(r.servingSize&&servingKo[r.servingSize])||r.servingSize,nutrition:r.nutrition,
 }));
-export const PUBLIC_RECIPES: Recipe[] = [...korean,...international];
+
+/** scripts/fetch-wikibooks-recipes.mjs 가 만든 원문 한 건 */
+type WikiSource = WikiRecipe & { id: string; page: string; title: string; revid: number; revisionTime: string; url: string; historyUrl: string };
+export type WikiTranslation = { revid: number; title: string; time?: string; tags: string[]; g?: Record<string, string>; i: string[]; s: string[]; n: string[] };
+const wikiTranslations = wbKo.recipes as Record<string, WikiTranslation | undefined>;
+
+/** 번역 재료 글은 이름|양 모양입니다. 양이 숫자와 단위뿐이면 인분에 맞춰 바꾸고, 범위나 설명이 붙으면 글 그대로 둡니다 */
+function wikiIngredient(line: string): Pick<Ingredient, 'name' | 'amount' | 'unit' | 'note'> {
+  const [name, qty = ''] = line.split('|');
+  const q = parseQuantity(qty);
+  return q ? { name, ...q } : { name, amount: null, unit: '', ...(qty ? { note: qty } : {}) };
+}
+
+/**
+ * 위키북스 레시피는 누구나 고칠 수 있으므로 옮긴 판 번호를 함께 둡니다.
+ * 번역은 원문 판 번호와 재료, 순서, 참고 개수가 모두 맞을 때만 씁니다. 하나라도 다르면 영문 원문을 보여 줍니다.
+ */
+export function wikibooksRecipe(r: WikiSource, t: WikiTranslation | undefined = wikiTranslations[r.id]): Recipe {
+  const ok = !!t && t.revid === r.revid && t.i.length === r.ingredients.length && t.s.length === r.steps.length && t.n.length === r.notes.length;
+  const base = {
+    id: r.id, title: t?.title ?? r.title, originalTitle: r.title, servings: r.servings ?? 0,
+    tags: t?.tags ?? [], memo: '', fav: false, createdAt: wb.source.fetchedAt, cuisine: '한식' as const,
+    source: wb.source.name, sourceUrl: r.url, historyUrl: r.historyUrl, sourceLicense: wb.source.license, licenseUrl: wb.source.licenseUrl,
+    language: 'en' as const,
+    attribution: `위키북스 기여자가 쓴 ${r.page} 문서의 ${r.revid}판을 바탕으로 이 사이트가 위키 문법을 정리했습니다.${ok ? ' 한국어 번역도 이 사이트가 했으며 원문과 같은 CC BY-SA 4.0 조건으로 공개합니다.' : ''} 사진은 쓰지 않았습니다.`,
+  };
+  if (!ok) {
+    return {
+      ...base,
+      ingredients: r.ingredients.map((i) => ({ name: i.text, amount: null, unit: '', ...(i.group ? { group: i.group } : {}) })),
+      steps: r.steps, ...(r.notes.length ? { notes: r.notes } : {}), ...(r.time ? { totalTime: r.time } : {}),
+    };
+  }
+  return {
+    ...base,
+    ingredients: r.ingredients.map((x, k) => ({ ...wikiIngredient(t.i[k]), original: x.text, ...(x.group ? { group: t.g?.[x.group] ?? x.group } : {}) })),
+    steps: t.s, originalSteps: r.steps, translated: true,
+    ...(t.n.length ? { notes: t.n, originalNotes: r.notes } : {}),
+    ...(t.time || r.time ? { totalTime: t.time || r.time } : {}),
+  };
+}
+const wikibooks: Recipe[] = (wb.recipes as WikiSource[]).map((r) => wikibooksRecipe(r));
+
+export const PUBLIC_RECIPES: Recipe[] = [...korean,...international,...wikibooks];

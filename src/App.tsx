@@ -4,7 +4,7 @@ import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { startAutoSync } from './sync';
 import { isArrayOf, isStr, newId, useStored } from './store';
-import { PUBLIC_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicSources';
+import { PUBLIC_SOURCE, PUBLIC_SOURCES, isPublicId, sourceShort } from './publicSources';
 import { Field, KV, Note, PageHeader, Planned, Section, Segmented, Tag, TagList, TextLink } from './ui';
 import {
   allTags,
@@ -13,6 +13,7 @@ import {
   type Cuisine,
   type Ingredient,
   formatAmount,
+  formatQuantity,
   ingredientToLine,
   isLog,
   isRecipe,
@@ -178,8 +179,8 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
                   </Link>
                   {r.originalTitle?<p className="faint text-xs">{r.originalTitle}</p>:null}
                   <p className="faint truncate text-xs">
-                    {r.source ? (r.language==='en'?'NIH 영문 원자료, ':'식약처 공개 자료, ') : ''}
-                    {r.servings}인분, 재료 {r.ingredients.length}가지{cooked(r.id) ? `, ${cooked(r.id)}번 요리함` : ''}{have.trim()? `, 검색 재료 ${ingredientMatches(r,have).matched}/${ingredientMatches(r,have).total}`:''}
+                    {r.source ? `${sourceShort(r.id)}, ` : ''}
+                    {r.servings ? `${r.servings}인분` : '인분 표시 없음'}, 재료 {r.ingredients.length}가지{cooked(r.id) ? `, ${cooked(r.id)}번 요리함` : ''}{have.trim()? `, 검색 재료 ${ingredientMatches(r,have).matched}/${ingredientMatches(r,have).total}`:''}
                   </p>
                 </div>
                 <TagList>
@@ -196,7 +197,7 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
           </ul>
           {shown.length === 0 ? <p className="muted mt-3 text-sm">조건에 맞는 레시피가 없습니다.</p> : null}
           {pageCount>1?<div className="my-3 flex justify-center items-center gap-3"><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>이전</button><span className="text-sm">{currentPage+1} / {pageCount}</span><button className="btn btn-sm" disabled={currentPage===pageCount-1} onClick={()=>setPage(currentPage+1)}>다음</button></div>:null}
-          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피의 한국어 제목, 재료와 조리 순서의 한국어 번역, 검색용 분류는 이 사이트가 붙였습니다. 상세 화면에서 영문 원문을 함께 볼 수 있으며 사진은 사용하지 않습니다.</p></details>
+          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피와 위키북스 레시피의 한국어 제목, 재료와 조리 순서의 한국어 번역, 검색용 분류는 이 사이트가 붙였습니다. 상세 화면에서 영문 원문을 함께 볼 수 있으며 사진은 사용하지 않습니다.</p><p className="faint text-xs">위키북스 레시피는 누구나 고칠 수 있는 문서라 옮긴 판 번호와 기여 기록을 함께 남기고, 한국어 번역도 원문과 같은 CC BY-SA 4.0 조건으로 공개합니다.</p></details>
         </>
       )}
     </>
@@ -221,7 +222,8 @@ function NotFound() {
 function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe) => void }) {
   const nav = useNavigate();
   const [title, setTitle] = useState(initial?.title ?? '');
-  const [servings, setServings] = useState(String(initial?.servings ?? 2));
+  // 인분 표시가 없는 공개 레시피를 복사했으면 비워 두고 직접 적게 합니다
+  const [servings, setServings] = useState(String(initial ? initial.servings || '' : 2));
   const [ing, setIng] = useState(initial ? initial.ingredients.map(ingredientToLine).join('\n') : '');
   const [steps, setSteps] = useState(initial ? initial.steps.join('\n') : '');
   const [tags, setTags] = useState(initial ? initial.tags.join(', ') : '');
@@ -344,7 +346,7 @@ function RecipeDetailContent({
                 type="button"
                 className="btn"
                 onClick={() => {
-                  const mine: Recipe = { ...r, id: newId(), fav: false, source: undefined, createdAt: today(), memo: `${r.source}의 ${r.title}을 옮겨 왔습니다.` };
+                  const mine: Recipe = { ...r, id: newId(), fav: false, source: undefined, createdAt: today(), memo: `${r.source}의 ${r.title}을 옮겨 왔습니다.${r.servings ? '' : ' 원문에 인분 표시가 없어 고칠 때 인분을 적어야 합니다.'}` };
                   copy(mine);
                   nav(`/r/${mine.id}/edit`);
                 }}
@@ -373,8 +375,8 @@ function RecipeDetailContent({
           </>
         }
       />
-      {r.language==='en'?<Note>{r.translated?'영문 원자료를 이 사이트가 한국어로 옮겼습니다. 단위는 원자료의 미국식 컵과 술을 그대로 쓰고, 화씨 온도에는 섭씨 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.'}</Note>:null}
-      {r.prepTime||r.cookTime||r.servingSize?<div className="flex flex-wrap gap-4 border-y border-[var(--border)] py-2 my-3 text-sm">{r.prepTime?<span>준비 {r.prepTime}</span>:null}{r.cookTime?<span>조리 {r.cookTime}</span>:null}{r.servingSize?<span>1회 제공량 {r.servingSize}</span>:null}</div>:null}
+      {r.id.startsWith('wb-')?<Note tone="warn">누구나 고칠 수 있는 위키북스 요리책의 레시피입니다. 이 사이트가 내용을 따로 검증하지 않았으니 재료 양과 익힘 정도는 직접 확인해 주세요. {r.translated?'영문 원문을 이 사이트가 한국어로 옮기면서 화씨 온도와 인치에는 미터법 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'원문이 바뀌어 번역을 다시 확인하는 동안 영문 원문을 보여 줍니다.'}</Note>:r.language==='en'?<Note>{r.translated?'영문 원자료를 이 사이트가 한국어로 옮겼습니다. 단위는 원자료의 미국식 컵과 술을 그대로 쓰고, 화씨 온도에는 섭씨 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.'}</Note>:null}
+      {r.prepTime||r.cookTime||r.totalTime||r.servingSize?<div className="flex flex-wrap gap-4 border-y border-[var(--border)] py-2 my-3 text-sm">{r.prepTime?<span>준비 {r.prepTime}</span>:null}{r.cookTime?<span>조리 {r.cookTime}</span>:null}{r.totalTime?<span>전체 {r.totalTime}</span>:null}{r.servingSize?<span>1회 제공량 {r.servingSize}</span>:null}</div>:null}
       <IngredientChips list={r.ingredients} cuisine={r.cuisine} />
       {r.tags.length ? (
         <div className="mt-2">
@@ -389,6 +391,7 @@ function RecipeDetailContent({
         <Section
           title="재료"
           aside={
+            !r.servings ? <span className="faint text-xs">원문에 인분 표시가 없습니다</span> :
             <label className="flex items-center gap-2 text-sm">
               인분
               <input
@@ -410,7 +413,7 @@ function RecipeDetailContent({
                 {i.group && i.group!==scaled[k-1]?.group?<p className="h3 mb-1">{i.group}</p>:null}
                 <label className="flex items-start gap-2 cursor-pointer"><input type="checkbox" className="mt-1 shrink-0" checked={prepared.includes(k)} onChange={e=>setPrepared(v=>e.target.checked?[...v,k]:v.filter(x=>x!==k))}/>
                   <span className="min-w-0 flex-1">{i.name}{showOriginal&&i.original?<span className="faint block text-xs">{i.original}</span>:r.language==='en'&&!r.translated&&koreanIngredientKeywords(i.name).length?<span className="faint block text-xs">{koreanIngredientKeywords(i.name).join(', ')}</span>:null}</span>
-                  <span className="muted text-right shrink-0">{i.amount === null ? '' : `${formatAmount(i.amount)} ${unitLabel(i.unit)}`}{i.note && target === r.servings ? ` (${i.note})` : ''}</span>
+                  <span className="muted text-right shrink-0">{i.amount === null ? i.note ?? '' : `${formatQuantity(i.amount)} ${unitLabel(i.unit)}${i.note && target === r.servings ? ` (${i.note})` : ''}`}</span>
                 </label>
               </li>
             ))}
@@ -424,11 +427,22 @@ function RecipeDetailContent({
             ))}
           </ol><p className="faint mt-2 text-xs">조리 체크는 현재 화면에서만 유지합니다.</p>
           {r.tip ? <Note>{r.tip}</Note> : null}
+          {r.notes?.length ? (
+            <div className="mt-4">
+              <h3 className="h3 mb-1">참고</h3>
+              <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
+                {r.notes.map((n, k) => (
+                  <li key={k}>{withCelsius(n)}{showOriginal && r.originalNotes?.[k] ? <span className="faint block text-xs">{r.originalNotes[k]}</span> : null}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </Section>
       </div>
       {r.source||r.sourceUrl ? (
         <div className="faint mt-4 text-xs">
-          <p>출처: <TextLink to={r.sourceUrl||PUBLIC_SOURCE.url}>{r.source||'원본 레시피 보기'}</TextLink>, {r.sourceLicense||PUBLIC_SOURCE.license}. {r.sourceBook||''}</p>
+          <p>출처: <TextLink to={r.sourceUrl||PUBLIC_SOURCE.url}>{r.source||'원본 레시피 보기'}</TextLink>, {r.licenseUrl?<TextLink to={r.licenseUrl}>{r.sourceLicense}</TextLink>:r.sourceLicense||PUBLIC_SOURCE.license}. {r.sourceBook||''}</p>
+          {r.historyUrl?<p>지은이: 위키북스 기여자, <TextLink to={r.historyUrl}>문서 기여 기록</TextLink></p>:null}
           {r.source && (r.nutrition?.kcal!=null||r.nutrition?.sodium!=null)?<p>원자료의 1회 제공량 기준{r.nutrition?.kcal != null ? ` 열량 ${r.nutrition.kcal} kcal` : ''}{r.nutrition?.sodium != null ? `, 나트륨 ${r.nutrition.sodium} mg` : ''}입니다.</p>:null}
           {r.attribution?<p>{r.attribution}</p>:null}
           <p>요리 종류와 검색용 태그는 이 사이트가 붙였습니다.</p>
@@ -563,9 +577,9 @@ function IngredientChips({ list, cuisine = '기타' }: { list: Ingredient[]; cui
   return (
     <div className="mb-1 flex flex-wrap items-center gap-1.5" aria-label="재료">
       <span className={`ing ${CUISINE_CLASS[cuisine]} font-medium`}>{cuisine}</span>
-      {list.map((i, k) => (
-        <span key={k} className={`ing ${CUISINE_CLASS[cuisine]}`}>
-          {shortName(i.name)}
+      {[...new Set(list.map((i) => shortName(i.name)))].map((name) => (
+        <span key={name} className={`ing ${CUISINE_CLASS[cuisine]}`}>
+          {name}
         </span>
       ))}
     </div>
