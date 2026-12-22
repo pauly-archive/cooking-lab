@@ -271,7 +271,7 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
         <Field label="순서 (한 줄에 한 단계)">
           <textarea className="input min-h-32" value={steps} onChange={(e) => setSteps(e.target.value)} />
         </Field>
-        <Field label="요리 종류 (재료 태그 색이 바뀝니다)">
+        <Field label="요리 종류 (재료 태그 색이 바뀝니다)" group>
           <Segmented size="sm" value={cuisine} onChange={setCuisine} options={CUISINES.map((c) => ({ value: c, label: c }))} />
         </Field>
         <Field label="태그 (쉼표로 구분)">
@@ -439,7 +439,7 @@ function RecipeDetailContent({
           <Field label="날짜">
             <input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </Field>
-          <Field label="평점">
+          <Field label="평점" group>
             <Segmented size="sm" label="평점" value={rating} onChange={setRating} options={[1, 2, 3, 4, 5].map((n) => ({ value: n, label: String(n) }))} />
           </Field>
           <Field label="메모" className="min-w-0 flex-1 basis-56">
@@ -512,7 +512,7 @@ function UnitsPage() {
         <Field label="양">
           <input className="input !w-28" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
-        <Field label="단위">
+        <Field label="단위" group>
           <Segmented value={unit} onChange={setUnit} options={(Object.keys(US_LABEL_ML) as (keyof typeof US_LABEL_ML)[]).map((u) => ({ value: u, label: names[u] }))} />
         </Field>
       </div>
