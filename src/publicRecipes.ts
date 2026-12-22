@@ -4,9 +4,8 @@ import nih from './data/nih-recipes.json';
 import nihKo from './data/nih-recipes-ko.json';
 import type { Cuisine, Recipe } from './recipes';
 
-export const PUBLIC_SOURCE = mfds.source;
-export const NIH_SOURCE = nih.source;
-export const PUBLIC_SOURCES = [mfds.source, nih.source];
+export { PUBLIC_SOURCE, NIH_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicSources';
+export const DATA_SOURCES = { mfds: mfds.source, nih: nih.source };
 
 const korean: Recipe[] = mfds.recipes.map((r) => ({
   id: r.id, title: r.title, servings: r.servings,
@@ -49,4 +48,3 @@ const international: Recipe[] = nih.recipes.map(r=>({
   language:'en',prepTime:timeKo(r.prepTime),cookTime:timeKo(r.cookTime),servingSize:(r.servingSize&&servingKo[r.servingSize])||r.servingSize,nutrition:r.nutrition,
 }));
 export const PUBLIC_RECIPES: Recipe[] = [...korean,...international];
-export const isPublicId = (id: string) => id.startsWith('mfds-') || id.startsWith('nih-');

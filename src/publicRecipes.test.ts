@@ -69,3 +69,12 @@ describe('NIH 시간과 제공량 표기', () => {
     }
   });
 });
+
+describe('첫 화면용 출처 정보', () => {
+  it('자료 파일의 출처와 같습니다', async () => {
+    const { DATA_SOURCES } = await import('./publicRecipes');
+    for (const [a, b] of [[PUBLIC_SOURCE, DATA_SOURCES.mfds], [NIH_SOURCE, DATA_SOURCES.nih]] as const) {
+      expect(a.name).toBe(b.name); expect(a.url).toBe(b.url); expect(a.license).toBe(b.license);
+    }
+  });
+});

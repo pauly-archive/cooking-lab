@@ -4,7 +4,7 @@ import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { startAutoSync } from './sync';
 import { isArrayOf, isStr, newId, useStored } from './store';
-import { PUBLIC_RECIPES, PUBLIC_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicRecipes';
+import { PUBLIC_SOURCE, PUBLIC_SOURCES, isPublicId } from './publicSources';
 import { Field, KV, Note, PageHeader, Planned, Section, Segmented, Tag, TagList, TextLink } from './ui';
 import {
   allTags,
@@ -47,8 +47,16 @@ export function App() {
   const [recipes, setRecipes] = useStored<Recipe[]>('recipes', [], isArrayOf(isRecipe));
   const [logs, setLogs] = useStored<CookLog[]>('logs', [], isArrayOf(isLog));
   const [favPublic, setFavPublic] = useStored<string[]>('fav-public', [], isArrayOf(isStr));
-  // 공개 레시피는 읽기 전용입니다. 즐겨찾기만 따로 저장합니다
-  const all = useMemo(() => [...recipes, ...PUBLIC_RECIPES.map((r) => ({ ...r, fav: favPublic.includes(r.id) }))], [recipes, favPublic]);
+  // 공개 레시피는 읽기 전용이고 크기가 커서 첫 화면과 따로 불러옵니다. 즐겨찾기만 따로 저장합니다
+  const [publicRecipes, setPublicRecipes] = useState<Recipe[] | null>(null);
+  const [publicFailed, setPublicFailed] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    import('./publicRecipes').then((m) => alive && setPublicRecipes(m.PUBLIC_RECIPES)).catch(() => { if (alive) { setPublicRecipes([]); setPublicFailed(true); } });
+    return () => { alive = false; };
+  }, []);
+  const all = useMemo(() => [...recipes, ...(publicRecipes ?? []).map((r) => ({ ...r, fav: favPublic.includes(r.id) }))], [recipes, publicRecipes, favPublic]);
+  const waiting = publicRecipes === null ? <p className="muted">공개 레시피를 불러오는 중입니다.</p> : null;
   const upsert = (r: Recipe) => setRecipes((list) => (list.some((x) => x.id === r.id) ? list.map((x) => (x.id === r.id ? r : x)) : [r, ...list]));
   const remove = (id: string) => {
     setRecipes((list) => list.filter((x) => x.id !== id));
@@ -63,12 +71,13 @@ export function App() {
 
   return (
     <Layout title="Cooking Lab" nav={NAV}>
+      {publicFailed ? <Note>공개 레시피를 불러오지 못했습니다. 내 레시피와 기록은 그대로 쓸 수 있습니다. 새로고침하면 다시 시도합니다.</Note> : null}
       <Routes>
-        <Route path="/" element={<RecipeList recipes={all} logs={logs} toggleFav={toggleFav} />} />
+        <Route path="/" element={waiting ?? <RecipeList recipes={all} logs={logs} toggleFav={toggleFav} />} />
         <Route path="/new" element={<RecipeForm onSave={upsert} />} />
-        <Route path="/r/:id" element={<RecipeDetail recipes={all} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} copy={upsert} />} />
+        <Route path="/r/:id" element={waiting ?? <RecipeDetail recipes={all} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} copy={upsert} />} />
         <Route path="/r/:id/edit" element={<EditRoute recipes={recipes} onSave={upsert} />} />
-        <Route path="/log" element={<LogPage recipes={all} logs={logs} removeLog={removeLog} />} />
+        <Route path="/log" element={waiting ?? <LogPage recipes={all} logs={logs} removeLog={removeLog} />} />
         <Route path="/units" element={<UnitsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
