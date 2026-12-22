@@ -1,8 +1,24 @@
 {
  "source": {
   "name": "위키북스 요리책",
-  "url": "https://en.wikibooks.org/wiki/Category:Korean_recipes",
-  "category": "Category:Korean recipes",
+  "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisines",
+  "categories": [
+   "Category:Korean recipes",
+   "Category:Japanese recipes",
+   "Category:Chinese recipes",
+   "Category:Thai recipes",
+   "Category:Vietnamese recipes",
+   "Category:Indonesian recipes",
+   "Category:Filipino recipes",
+   "Category:Malaysian recipes",
+   "Category:Italian recipes",
+   "Category:French recipes",
+   "Category:Spanish recipes",
+   "Category:Greek recipes",
+   "Category:German recipes",
+   "Category:Mexican recipes",
+   "Category:Indian recipes"
+  ],
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "fetchedAt": "2026-12-22"
@@ -12,6 +28,9 @@
    "id": "wb-bibimbap",
    "page": "Cookbook:Bibimbap",
    "title": "Bibimbap",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4523906,
    "revisionTime": "2025-07-15T18:30:42Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Bibimbap&oldid=4523906",
@@ -159,6 +178,9 @@
    "id": "wb-bulgogi",
    "page": "Cookbook:Bulgogi",
    "title": "Bulgogi",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4610539,
    "revisionTime": "2026-01-05T00:13:08Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Bulgogi&oldid=4610539",
@@ -216,6 +238,9 @@
    "id": "wb-cabbage-kimchi",
    "page": "Cookbook:Cabbage Kimchi",
    "title": "Cabbage Kimchi",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4681441,
    "revisionTime": "2026-11-10T17:41:26Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Cabbage_Kimchi&oldid=4681441",
@@ -284,9 +309,84 @@
    ]
   },
   {
+   "id": "wb-croque-monsieur",
+   "page": "Cookbook:Croque Monsieur",
+   "title": "Croque Monsieur",
+   "cuisine": "양식",
+   "country": "프랑스",
+   "category": "Category:French recipes",
+   "revid": 4628600,
+   "revisionTime": "2026-03-30T09:19:27Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Croque_Monsieur&oldid=4628600",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Croque_Monsieur&action=history",
+   "servings": 1,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "12 g (1 tablespoon) butter",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "12 g (1 tablespoon) flour",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "125 ml (½ cup) milk",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "1 tsp Dijon mustard",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "1 pinch of ground nutmeg (optional)",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "Salt to taste",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "Pepper to taste",
+     "group": "Béchamel sauce"
+    },
+    {
+     "text": "2 slices of crusty bread",
+     "group": "Sandwich"
+    },
+    {
+     "text": "2 slices of ham",
+     "group": "Sandwich"
+    },
+    {
+     "text": "2 slices of cheese, such as gruyère",
+     "group": "Sandwich"
+    },
+    {
+     "text": "1 egg (for croque madame)",
+     "group": "Sandwich"
+    }
+   ],
+   "steps": [
+    "Béchamel sauce: Melt the butter in a small saucepan.",
+    "Béchamel sauce: Add the flour and stir over a medium heat until blended.",
+    "Béchamel sauce: Gradually add the milk, whisking continuously into a smooth sauce.",
+    "Béchamel sauce: Simmer gently for 2–3 minutes until the sauce has thickened.",
+    "Béchamel sauce: Mix in the mustard, nutmeg, salt, and pepper. Set aside.",
+    "Sandwich: Preheat a grill to high. Lightly toast the bread on both sides under the grill.",
+    "Sandwich: Arrange slices of ham and cheese on each slice of bread, then top with béchamel sauce.",
+    "Sandwich: Place back under the grill to brown the béchamel and melt the cheese until golden brown and delicious.",
+    "Sandwich: Serve hot."
+   ],
+   "notes": []
+  },
+  {
    "id": "wb-dalgona-coffee",
    "page": "Cookbook:Dalgona Coffee",
    "title": "Dalgona Coffee",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4595360,
    "revisionTime": "2025-10-31T19:12:19Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Dalgona_Coffee&oldid=4595360",
@@ -321,6 +421,9 @@
    "id": "wb-euneo-juk-korean-sweetfish-porridge",
    "page": "Cookbook:Euneo-juk (Korean Sweetfish Porridge)",
    "title": "Euneo-juk (Korean Sweetfish Porridge)",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4518397,
    "revisionTime": "2025-06-21T16:27:02Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Euneo-juk_(Korean_Sweetfish_Porridge)&oldid=4518397",
@@ -372,9 +475,294 @@
    "notes": []
   },
   {
+   "id": "wb-french-onion-soup",
+   "page": "Cookbook:French Onion Soup",
+   "title": "French Onion Soup",
+   "cuisine": "양식",
+   "country": "프랑스",
+   "category": "Category:French recipes",
+   "revid": 4518404,
+   "revisionTime": "2025-06-21T16:27:05Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:French_Onion_Soup&oldid=4518404",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:French_Onion_Soup&action=history",
+   "servings": null,
+   "time": "Prep: 10 minutes prepCooking: 35 minutes",
+   "ingredients": [
+    {
+     "text": "3 rounded cups (500g) chopped onion"
+    },
+    {
+     "text": "A knob of butter (a little less than 2 tbsp or 25g)"
+    },
+    {
+     "text": "1 tbsp (15g) flour"
+    },
+    {
+     "text": "1.5 liters (roughly 5¼ cups) beef stock (chicken or vegetable stock is an acceptable alternative)"
+    },
+    {
+     "text": "1 bouquet garni (fresh bay, thyme, and Herbes de Provence, tied in a bundle or in a temporary sack made of cheesecloth)"
+    },
+    {
+     "text": "1 slice of stale french bread, per person (or fresh bread, toasted beforehand)"
+    },
+    {
+     "text": "3 tbsp red (50ml) port wine"
+    },
+    {
+     "text": "1 cup grated (125g) Gruyère cheese"
+    },
+    {
+     "text": "Nutmeg"
+    },
+    {
+     "text": "Salt"
+    },
+    {
+     "text": "Pepper"
+    }
+   ],
+   "steps": [
+    "Melt the butter in a large saucepan. Stir in the onions, and let the onions blonde on moderate heat (which is to say, let them cook until they are light gold and transparent, but do not let them over-caramelize and become dark).",
+    "Add the flour to the onions. Stir gently for 3–4 minutes. The flour will seem to have disappeared, but has been absorbed into the butter. This will give the soup its characteristic slight thickness. Scrape up any of the dark brown butter and flour mixture that has stuck to the bottom of the saucepan; it is called fond, and will add flavour to the soup.",
+    "Pour ⅔ of the beef broth over the onions and mix well. Add the bouquet garni. Bring to a boil, stirring regularly.",
+    "Season with salt and pepper and a little nutmeg, to taste. Add the rest of the broth, and let the soup simmer gently for 10–15 minutes.",
+    "If your bread is fresh, then toast it now over low heat.",
+    "Remove the soup from the heat, and remove the bouquet garni. Add port and stir well.",
+    "Divide the soup into 6 oven-safe ceramic or glass bowls. Press a slice of bread into the top of each bowl of soup. Generously sprinkle grated Gruyère cheese on top. Broil on low for 10 minutes, or until the cheese is melted and browned.",
+    "Serve piping hot."
+   ],
+   "notes": [
+    "You can use plain water instead of stock, but it is less tasty.",
+    "After the flour has had time to mix in butter, you can further brown the mixture in ¾ cup white wine or beer, before adding the broth. If you do this, skip adding the port later on.",
+    "An alternative to the port wine is dry fino sherry (e.g. Tio Pepe). The flavor will be subtly different.",
+    "In Auvergne, this dish was traditionally eaten by shepherds and drovers. Living nomadically, moving with the herds as they went, it was important for them to keep ingredients that would travel well: onions, lard, and fresh cheese made on the spot from the milk of the cows or ewes. If you would like to make a more traditional recipe, you can replace the butter with lard, and replace the Gruyére with Saint-Nectaire or Tomme cheese. As Auvergne is not wine country, you can replace the wine with a fruit brandy, like plum or pear, for a truly exceptional result."
+   ]
+  },
+  {
+   "id": "wb-gambas-al-ajillo-garlic-shrimp",
+   "page": "Cookbook:Gambas al Ajillo (Garlic Shrimp)",
+   "title": "Gambas al Ajillo (Garlic Shrimp)",
+   "cuisine": "양식",
+   "country": "스페인",
+   "category": "Category:Spanish recipes",
+   "revid": 4533840,
+   "revisionTime": "2025-08-26T21:21:23Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gambas_al_Ajillo_(Garlic_Shrimp)&oldid=4533840",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gambas_al_Ajillo_(Garlic_Shrimp)&action=history",
+   "servings": 4,
+   "time": "20 minutes",
+   "ingredients": [
+    {
+     "text": "1 pound shrimp"
+    },
+    {
+     "text": "4–6 large cloves of garlic, finely minced"
+    },
+    {
+     "text": "1 teaspoon sweet Spanish paprika"
+    },
+    {
+     "text": "2–3 oz dry sherry (you may substitute cognac instead)"
+    },
+    {
+     "text": "¼ cup virgin olive oil"
+    },
+    {
+     "text": "3 teaspoon chopped fresh parsley"
+    },
+    {
+     "text": "1 oz fresh lemon juice"
+    }
+   ],
+   "steps": [
+    "In a sauté pan or other heavy frying pan, warm the olive oil over medium heat. Add the garlic and sauté for about one minute or until it begins to brown. Be careful not to burn the garlic.",
+    "Raise the heat to high and add the shrimp, lemon juice, sherry or cognac and paprika. Stir well, then sauté, stirring briskly until the shrimp turn pink and curl (about 3 minutes).",
+    "Remove from heat and transfer shrimp with oil and sauce to a warm plate or serve right from the pan.",
+    "Season to taste with salt and freshly ground black pepper. Sprinkle with parsley."
+   ],
+   "notes": [
+    "The shrimp can be peeled first, before cooking them if you prefer.",
+    "If you like larger shrimp, you may purchase shrimp with fewer count to a pound. However, 25 to a pound are about the right size for this tapa."
+   ]
+  },
+  {
+   "id": "wb-gazpacho",
+   "page": "Cookbook:Gazpacho",
+   "title": "Gazpacho",
+   "cuisine": "양식",
+   "country": "스페인",
+   "category": "Category:Spanish recipes",
+   "revid": 4518408,
+   "revisionTime": "2025-06-21T16:27:08Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gazpacho&oldid=4518408",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gazpacho&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "2 oz (50 g) 2–3 day-old white bread (optional—leave out for a thinner soup)",
+     "group": "Soup"
+    },
+    {
+     "text": "1 lb (450 g) tomatoes, skinned and quartered",
+     "group": "Soup"
+    },
+    {
+     "text": "½ lb (225 g) green bell peppers, seeded and trimmed",
+     "group": "Soup"
+    },
+    {
+     "text": "½ cucumber, peeled and cut in chunks",
+     "group": "Soup"
+    },
+    {
+     "text": "1 clove of garlic",
+     "group": "Soup"
+    },
+    {
+     "text": "½ mild Spanish onion, chopped",
+     "group": "Soup"
+    },
+    {
+     "text": "1 tbsp white or red wine vinegar",
+     "group": "Soup"
+    },
+    {
+     "text": "2 tbsp olive oil",
+     "group": "Soup"
+    },
+    {
+     "text": "¼ chile pepper, seeds removed (optional)",
+     "group": "Soup"
+    },
+    {
+     "text": "Cilantro (optional)",
+     "group": "Soup"
+    },
+    {
+     "text": "⅓ pt (2.4 dl) iced water",
+     "group": "Soup"
+    },
+    {
+     "text": "Sea salt",
+     "group": "Soup"
+    },
+    {
+     "text": "Black pepper",
+     "group": "Soup"
+    },
+    {
+     "text": "Ice cubes",
+     "group": "Soup"
+    },
+    {
+     "text": "1 tomato, skinned and diced fine",
+     "group": "Garnish"
+    },
+    {
+     "text": "½ green bell pepper, diced fine",
+     "group": "Garnish"
+    },
+    {
+     "text": "¼ peeled cucumber, diced fine",
+     "group": "Garnish"
+    },
+    {
+     "text": "bread",
+     "group": "Garnish"
+    }
+   ],
+   "steps": [
+    "Soup: If using, tear up the bread, and soak it in water for 30 minutes. Squeeze it dry.",
+    "Soup: Blend bread, tomatoes, bell peppers, cucumber, garlic, onion, vinegar, olive oil, chiles, cilantro, and water in a blender until roughly chopped. The soup should have texture and discernible vegetable bits, so do not chop too finely.",
+    "Soup: Pour soup into a large bowl with some ice, and season to taste with salt and pepper.",
+    "Garnish: Dice the bread, and fry it in a little olive oil until brown.",
+    "Garnish: Chop the other vegetables finely.",
+    "Garnish: Serve all garnishes in separate little bowls on the table.",
+    "Serving: Serve gazpacho chilled.",
+    "Serving: Allow diners to sprinkle on their own toppings."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-german-potato-salad",
+   "page": "Cookbook:German Potato Salad",
+   "title": "German Potato Salad",
+   "cuisine": "양식",
+   "country": "독일",
+   "category": "Category:German recipes",
+   "revid": 4613709,
+   "revisionTime": "2026-01-26T02:33:03Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:German_Potato_Salad&oldid=4613709",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:German_Potato_Salad&action=history",
+   "servings": 5,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "1 ¾ lbs (790 g) red potatoes"
+    },
+    {
+     "text": "4 tbsp vegetable oil"
+    },
+    {
+     "text": "1 tbsp mayonnaise"
+    },
+    {
+     "text": "5 tbsp apple cider vinegar"
+    },
+    {
+     "text": "2 tbsp Riesling wine"
+    },
+    {
+     "text": "4 tbsp beef stock"
+    },
+    {
+     "text": "4 tbsp chicken stock"
+    },
+    {
+     "text": "8 tbsp chopped red onion"
+    },
+    {
+     "text": "¼ tsp salt"
+    },
+    {
+     "text": "¼ tsp pepper"
+    },
+    {
+     "text": "1 tbsp wheat flour"
+    },
+    {
+     "text": "1 tbsp sugar"
+    },
+    {
+     "text": "1 tbsp coarse prepared mustard"
+    },
+    {
+     "text": "1 tbsp chopped green onions"
+    },
+    {
+     "text": "¼ lb (113 g) uncooked chopped bacon"
+    }
+   ],
+   "steps": [
+    "Peel, thinly slice, and boil the potatoes about 17 minutes or until done but still somewhat firm. Drain, set aside, and allow to cool.",
+    "Cook the bacon until crisp. Crumble or chop.",
+    "Reserve a small amount of bacon grease and mix with flour, breaking up all clumps of flour. Cook briefly, but try to avoid browning.",
+    "Add chopped bacon and remaining ingredients and mix.",
+    "Cook for 20 minutes or until smooth at low heat.",
+    "Pour sauce over potatoes and stir gently.",
+    "Serve warm, room temperature, or cooled."
+   ],
+   "notes": []
+  },
+  {
    "id": "wb-gimbap",
    "page": "Cookbook:Gimbap",
    "title": "Gimbap",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4524745,
    "revisionTime": "2025-07-17T23:18:44Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gimbap&oldid=4524745",
@@ -436,9 +824,339 @@
    ]
   },
   {
+   "id": "wb-gyudon-japanese-beef-and-rice-bowl",
+   "page": "Cookbook:Gyudon (Japanese Beef and Rice Bowl)",
+   "title": "Gyudon (Japanese Beef and Rice Bowl)",
+   "cuisine": "일식",
+   "country": "일본",
+   "category": "Category:Japanese recipes",
+   "revid": 4536308,
+   "revisionTime": "2025-09-04T23:59:43Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gyudon_(Japanese_Beef_and_Rice_Bowl)&oldid=4536308",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Gyudon_(Japanese_Beef_and_Rice_Bowl)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "2 eggs"
+    },
+    {
+     "text": "200 g thinly-sliced beef"
+    },
+    {
+     "text": "½ onion, cut into wedges"
+    },
+    {
+     "text": "1 tablespoon sake"
+    },
+    {
+     "text": "1 tablespoon sugar"
+    },
+    {
+     "text": "1 tablespoon mirin"
+    },
+    {
+     "text": "2 tablespoons soy sauce"
+    },
+    {
+     "text": "100 ml water"
+    },
+    {
+     "text": "½ teaspoon dashi"
+    },
+    {
+     "text": "5 g ginger, grated"
+    },
+    {
+     "text": "Steamed rice"
+    },
+    {
+     "text": "Beni shōga (pickled ginger)"
+    },
+    {
+     "text": "Shichimi seasoning"
+    },
+    {
+     "text": "Scallions, chopped"
+    }
+   ],
+   "steps": [
+    "Cover the eggs in boiling water, and let them sit for 20 minutes so they are soft inside and not hard. Carefully peel off the shell.",
+    "Boil the beef and drain the water.",
+    "Combine sake, mirin, soy sauce, and sugar in a frying pan. Stir over at medium heat.",
+    "Add beef and cook. Before all the sauce evaporates, remove the beef.",
+    "Add water, dashi, grated ginger, and onions to the sauce. Cover and boil.",
+    "Mix in the beef.",
+    "Put the steamed rice in a bowl, and top with the sauced meat.",
+    "Arrange the soft egg and pickled ginger on top. Top with scallions and shichimi seasoning."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-hongshao-rou-red-braised-pork-belly",
+   "page": "Cookbook:Hongshao Rou (Red Braised Pork Belly)",
+   "title": "Hongshao Rou (Red Braised Pork Belly)",
+   "cuisine": "중식",
+   "country": "중국",
+   "category": "Category:Chinese recipes",
+   "revid": 4512050,
+   "revisionTime": "2025-06-18T02:27:21Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Hongshao_Rou_(Red_Braised_Pork_Belly)&oldid=4512050",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Hongshao_Rou_(Red_Braised_Pork_Belly)&action=history",
+   "servings": null,
+   "time": "Prep: ~15 minutes, Cooking: 1 hour",
+   "ingredients": [
+    {
+     "text": "700 g pork belly, cubed"
+    },
+    {
+     "text": "3 tbsp vegetable oil"
+    },
+    {
+     "text": "2 tbsp white sugar"
+    },
+    {
+     "text": "350 ml pork or chicken stock"
+    },
+    {
+     "text": "1 tbsp minced ginger"
+    },
+    {
+     "text": "2 tbsp dark soy sauce"
+    },
+    {
+     "text": "50 ml Shaoxing rice wine"
+    },
+    {
+     "text": "3 star anise pods"
+    },
+    {
+     "text": "4 small spring onions, sliced"
+    }
+   ],
+   "steps": [
+    "In a medium saucepan, over high heat, heat the oil and sugar together until the sugar melts and turns brown.",
+    "Add the cubed pork to the sugar and oil and brown all over.",
+    "Reduce the heat, add the stock, ginger, star anise, soy sauce, and Shaoxing wine to the pan.",
+    "Cover tightly and simmer for 40 minutes, stirring occasionally to prevent it burning at the bottom.",
+    "Remove the lid and add the spring onions.",
+    "Boil the sauce until only a thick, dark gravy is left.",
+    "The dish may be served now, but if possible, refrigerate for a day to allow the flavours to develop.",
+    "Serve with rice, garnish with sliced spring onion."
+   ],
+   "notes": [
+    "Add 500 g sliced tripe. If the tripe was frozen, boil vigorously for about 40 mins until tender and not chewy. If fresh tripe is used (highly recommended) this is not required. Add to the pan about halfway through the simmering.",
+    "Add 250 g beef tendon, cut into small cubes. Boil vigorously for about 40 mins until translucent and not too chewy. Add this to the pan about halfway through the simmering."
+   ]
+  },
+  {
+   "id": "wb-hot-and-sour-soup",
+   "page": "Cookbook:Hot and Sour Soup",
+   "title": "Hot and Sour Soup",
+   "cuisine": "중식",
+   "country": "중국",
+   "category": "Category:Chinese recipes",
+   "revid": 4518420,
+   "revisionTime": "2025-06-21T16:27:14Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Hot_and_Sour_Soup&oldid=4518420",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Hot_and_Sour_Soup&action=history",
+   "servings": null,
+   "time": "15–20 minutes",
+   "ingredients": [
+    {
+     "text": "6 cups chicken stock or broth (or 4 cups water and 4 chicken bouillon cubes)"
+    },
+    {
+     "text": "4 ½ tablespoons soy sauce"
+    },
+    {
+     "text": "⅓ cup cooked shredded chicken or pork"
+    },
+    {
+     "text": "¾ cup mushrooms, diced"
+    },
+    {
+     "text": "¾ tablespoon garlic chili sauce"
+    },
+    {
+     "text": "⅓ teaspoon freshly-ground black pepper"
+    },
+    {
+     "text": "⅓ cup white vinegar"
+    },
+    {
+     "text": "½ cup canned bamboo shoots, julienned"
+    },
+    {
+     "text": "4 ½ oz block of tofu, cut into ¼-inch dice"
+    },
+    {
+     "text": "3 tablespoons cornstarch and 2 tablespoons cold water"
+    },
+    {
+     "text": "1 egg, beaten"
+    },
+    {
+     "text": "3 green onion stalks, diced (including tops)"
+    },
+    {
+     "text": "¾ teaspoon toasted sesame oil"
+    }
+   ],
+   "steps": [
+    "Bring chicken broth to a simmer in a 2-quart saucepan.",
+    "Add soy sauce, shredded meat, mushrooms and garlic chili sauce. Simmer for 5 minutes.",
+    "Add black pepper, white vinegar, bamboo shoots, tofu. Simmer for 5 minutes.",
+    "Combine 3 tablespoons of cornstarch with 2 tablespoons of cold water in a cup. Stir until mixture is smooth. Add cornstarch mixture to soup and stir well.",
+    "Simmer for 5 minutes until soup is thickened.",
+    "Beat egg in a cup until yolk and white are combined. Pour beaten egg slowly, in a fine stream into soup. Stir soup several times, then wait 30 seconds.",
+    "Add green onions and sesame oil to soup. Stir well and remove from heat.",
+    "Serve hot."
+   ],
+   "notes": [
+    "Adjust vinegar, ground black pepper, garlic chili sauce and soy sauce to taste. American vinegar is much more acidic than its Chinese counterpart, so start with very little and add slowly.",
+    "Add or remove mushrooms, bamboo shoots, or tofu as needed. These three ingredients don't add much to the taste, mostly they add to the texture of the soup."
+   ]
+  },
+  {
+   "id": "wb-huevos-rancheros",
+   "page": "Cookbook:Huevos Rancheros",
+   "title": "Huevos Rancheros",
+   "cuisine": "기타",
+   "country": "멕시코",
+   "category": "Category:Mexican recipes",
+   "revid": 4511733,
+   "revisionTime": "2025-06-17T15:23:15Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Huevos_Rancheros&oldid=4511733",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Huevos_Rancheros&action=history",
+   "servings": 2,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "3 tablespoons (45 ml) vegetable oil"
+    },
+    {
+     "text": "1 medium onion, chopped"
+    },
+    {
+     "text": "1 clove garlic (optional), minced"
+    },
+    {
+     "text": "Chopped chile peppers, to taste"
+    },
+    {
+     "text": "1 pinch chili powder"
+    },
+    {
+     "text": "4 plum tomatoes, peeled, seeded and chopped"
+    },
+    {
+     "text": "2 corn tortillas"
+    },
+    {
+     "text": "2 eggs"
+    },
+    {
+     "text": "½ teaspoon sugar"
+    },
+    {
+     "text": "Salt to taste"
+    },
+    {
+     "text": "Pepper to taste"
+    },
+    {
+     "text": "1 tablespoon cilantro or parsley (optional), finely chopped"
+    }
+   ],
+   "steps": [
+    "To prepare the ranchero sauce, in a skillet, heat 1 tablespoon oil over medium-high heat. Add the onion and optional garlic, and sauté until softened but not brown (4–5 minutes).",
+    "Add the tomatoes, peppers, chili powder, salt and a few grinds of black pepper and reduce to a simmer. Simmer for about 10 minutes, until the sauce begins to thicken up.",
+    "Add the cilantro or parsley, turn off the heat and cover the pan to keep the sauce warm.",
+    "In another skillet, lightly fry the tortillas in 1 tablespoon of oil. Remove and drain.",
+    "If necessary, add additional oil to the second skillet, and fry the eggs until they are \"sunny-side up\". Transfer the eggs to the tortillas, and cover with the ranchero sauce."
+   ],
+   "notes": [
+    "Add sliced avocado, shredded Monterey Jack cheese, refried beans, or fried potatoes.",
+    "Scramble the eggs instead of frying them.",
+    "Quick and simple method is to scramble eggs and add salsa to taste."
+   ]
+  },
+  {
+   "id": "wb-indian-butter-chicken-i",
+   "page": "Cookbook:Indian Butter Chicken I",
+   "title": "Indian Butter Chicken I",
+   "cuisine": "기타",
+   "country": "인도",
+   "category": "Category:Indian recipes",
+   "revid": 4510142,
+   "revisionTime": "2025-06-16T02:00:31Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Indian_Butter_Chicken_I&oldid=4510142",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Indian_Butter_Chicken_I&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "400–500 g of skinless, boneless chicken thighs or breasts (with the bone, this will probably be 800 g)"
+    },
+    {
+     "text": "50 g tandoori masala powder"
+    },
+    {
+     "text": "½ cup of unsweetened yoghurt"
+    },
+    {
+     "text": "1 small lemon or lime, juiced"
+    },
+    {
+     "text": "2 tablespoons of butter"
+    },
+    {
+     "text": "1 large onion, sliced finely"
+    },
+    {
+     "text": "¼ teaspoon of cinnamon (optional)"
+    },
+    {
+     "text": "2–3 cloves of crushed garlic"
+    },
+    {
+     "text": "2 teaspoons of grated ginger"
+    },
+    {
+     "text": "1 teaspoon of ground turmeric"
+    },
+    {
+     "text": "1 tablespoon of ground coriander"
+    },
+    {
+     "text": "2–3 teaspoons of chile powder"
+    },
+    {
+     "text": "100–200 g tomato paste"
+    },
+    {
+     "text": "100 g full cream"
+    }
+   ],
+   "steps": [
+    "Trim and cut the chicken into small cubes. If you prefer chicken on the bone, cut long thin slices laterally into the chicken.",
+    "In a big bowl combine the tandoori powder, yogurt, lemon juice, and chicken. Massage this well with your hands so that all the chicken is evenly covered in the Tandoori powder. Cover and put aside for at least ½ an hour.",
+    "Heat a large saucepan or frying pan until evenly hot.",
+    "In the pan melt 2 tablespoons of butter until it is frothy. Add the onions and the cinnamon to the pan and fry lightly. When the onions are soft and starting to brown, stir in the crushed garlic and ginger. Then add the turmeric, chili, and coriander, and sauté over a medium heat.",
+    "Add the chicken and sauté, stirring constantly until the chicken has turned white. This doesn't take long, so make sure you don't overcook the chicken.",
+    "Mix in the tomato paste. Add the cream and heat through. After adding the cream and stirring, you may add additional tandoori masala. About 3–5 tablespoons is generally sufficient.",
+    "Cover and simmer for just over 10 minutes."
+   ],
+   "notes": []
+  },
+  {
    "id": "wb-korean-shortribs",
    "page": "Cookbook:Korean Shortribs",
    "title": "Korean Shortribs",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4507073,
    "revisionTime": "2025-06-11T18:19:02Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Korean_Shortribs&oldid=4507073",
@@ -479,9 +1197,972 @@
    "notes": []
   },
   {
+   "id": "wb-kung-pao-chicken",
+   "page": "Cookbook:Kung Pao Chicken",
+   "title": "Kung Pao Chicken",
+   "cuisine": "중식",
+   "country": "중국",
+   "category": "Category:Chinese recipes",
+   "revid": 4518961,
+   "revisionTime": "2025-06-21T17:19:26Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Kung_Pao_Chicken&oldid=4518961",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Kung_Pao_Chicken&action=history",
+   "servings": 4,
+   "time": "Prep: ~10 minutes, Marinating: ~30 minutes, Cooking: ~10 minutes",
+   "ingredients": [
+    {
+     "text": "1 lb boneless, skinless chicken meat, cut into 1-inch cubes",
+     "group": "Chicken/Marinade"
+    },
+    {
+     "text": "2 tbsp oyster sauce",
+     "group": "Chicken/Marinade"
+    },
+    {
+     "text": "2 tbsp sherry or rice wine",
+     "group": "Chicken/Marinade"
+    },
+    {
+     "text": "1 tsp cornstarch",
+     "group": "Chicken/Marinade"
+    },
+    {
+     "text": "4 tbsp cooking oil",
+     "group": "Spices"
+    },
+    {
+     "text": "½ cup shelled peanuts",
+     "group": "Spices"
+    },
+    {
+     "text": "5–10 small dried red chile peppers",
+     "group": "Spices"
+    },
+    {
+     "text": "¼ tsp crushed red pepper flakes",
+     "group": "Spices"
+    },
+    {
+     "text": "1 tsp crushed garlic",
+     "group": "Spices"
+    },
+    {
+     "text": "1 green bell pepper, cut into ½-inch dice",
+     "group": "Vegetables"
+    },
+    {
+     "text": "1 red bell pepper, cut into ½-inch dice",
+     "group": "Vegetables"
+    },
+    {
+     "text": "1 can (5 oz) sliced bamboo shoots (optional), drained",
+     "group": "Vegetables"
+    },
+    {
+     "text": "3 stalks celery, chopped",
+     "group": "Vegetables"
+    },
+    {
+     "text": "4 green onions, cut into ½-inch pieces, including green tops",
+     "group": "Vegetables"
+    },
+    {
+     "text": "2 tbsp soy sauce",
+     "group": "Sauce"
+    },
+    {
+     "text": "2 tbsp rice vinegar",
+     "group": "Sauce"
+    },
+    {
+     "text": "4 tbsp chicken broth",
+     "group": "Sauce"
+    },
+    {
+     "text": "1 tsp garlic powder",
+     "group": "Sauce"
+    },
+    {
+     "text": "1 tsp sugar",
+     "group": "Sauce"
+    },
+    {
+     "text": "1 tsp cornstarch",
+     "group": "Sauce"
+    },
+    {
+     "text": "1 tsp sesame oil",
+     "group": "Sauce"
+    },
+    {
+     "text": "2 tsp Hoisin sauce",
+     "group": "Sauce"
+    }
+   ],
+   "steps": [
+    "Measure and prepare all ingredients before cooking.",
+    "Mix all chicken/marinade ingredients in a bowl, stir well, and allow to marinate for ½ hour.",
+    "Mix sauce ingredients in another bowl and set aside until needed. Stir out any lumps.",
+    "Heat wok or large frying pan until water drops bead up and dance on the hot surface.",
+    "Add cooking oil to wok. Wait a few seconds for oil to heat up.",
+    "Add remaining spice ingredients to wok and stir fry for 30 seconds.",
+    "Add chicken mixture to wok and stir fry for about 4 minutes (until chicken is cooked through).",
+    "Add vegetables to wok and stir fry for about 2–3 minutes.",
+    "Stir sauce and add to wok. After the sauce comes to a boil, cook for about 1 minute (until sauce thickens).",
+    "Stir to coat other ingredients with thickened sauce.",
+    "Pour onto large platter and serve immediately."
+   ],
+   "notes": [
+    "Serve with steamed or fried rice.",
+    "Don't eat the dried, small red chili peppers unless you like spicy-hot foods. They are mainly used to season the pot and are not usually eaten.",
+    "Use care in handling the raw chicken. Wash hands and utensils that come into contact with raw chicken. Don't allow raw chicken or its juices to come into contact with other foods, unless they are to be cooked afterwards."
+   ]
+  },
+  {
+   "id": "wb-lumpiang-shanghai-filipino-pork-spring-rolls",
+   "page": "Cookbook:Lumpiang Shanghai (Filipino Pork Spring Rolls)",
+   "title": "Lumpiang Shanghai (Filipino Pork Spring Rolls)",
+   "cuisine": "동남아",
+   "country": "필리핀",
+   "category": "Category:Filipino recipes",
+   "revid": 4615010,
+   "revisionTime": "2026-02-02T12:34:05Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Lumpiang_Shanghai_(Filipino_Pork_Spring_Rolls)&oldid=4615010",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Lumpiang_Shanghai_(Filipino_Pork_Spring_Rolls)&action=history",
+   "servings": null,
+   "time": "1 hour",
+   "ingredients": [
+    {
+     "text": "½ kg ground pork"
+    },
+    {
+     "text": "1 medium-sized clove of garlic, minced"
+    },
+    {
+     "text": "1 carrot, shredded"
+    },
+    {
+     "text": "1 egg, beaten"
+    },
+    {
+     "text": "Water"
+    },
+    {
+     "text": "1 pack lumpia or spring roll wrappers"
+    },
+    {
+     "text": "Vegetable oil"
+    },
+    {
+     "text": "1 cup banana ketchup"
+    }
+   ],
+   "steps": [
+    "Combine the pork, garlic, and carrot in a mixing bowl.",
+    "Add the egg, and mix well to combine.",
+    "Lay one wrapper flat on your work surface. Place a small amount of the filling mixture on it, shaped like a log.",
+    "Fold two opposite sides of the wrapper over the filling to enclose the two ends of the filling. Then, use the rest of the of wrapper to roll everything up length-wise.",
+    "Moisten the edge of the wrapper and press it against the roll to seal and prevent it from unwrapping.",
+    "Repeat the filling and rolling steps with the remaining filling and wrappers.",
+    "Deep fry the rolls in the oil until golden brown all over and cooked through.",
+    "Serve with the banana ketchup."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-mapo-tofu",
+   "page": "Cookbook:Mapo Tofu",
+   "title": "Mapo Tofu",
+   "cuisine": "중식",
+   "country": "중국",
+   "category": "Category:Chinese recipes",
+   "revid": 4610542,
+   "revisionTime": "2026-01-05T00:14:33Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Mapo_Tofu&oldid=4610542",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Mapo_Tofu&action=history",
+   "servings": 2,
+   "time": "30 minutes",
+   "ingredients": [
+    {
+     "text": "1 onion, sliced"
+    },
+    {
+     "text": "1 small piece of ginger, minced (about 2 tsp)"
+    },
+    {
+     "text": "1–2 tsp crushed dried chile pepper"
+    },
+    {
+     "text": "200 g (7 oz) minced beef, or pork"
+    },
+    {
+     "text": "4 cloves of garlic, minced"
+    },
+    {
+     "text": "500 g (1 lb) silken tofu, cubed"
+    },
+    {
+     "text": "2 tbsp chili bean paste (la doubanjiang)"
+    },
+    {
+     "text": "1 tbsp Szechuan pepper, roasted and ground"
+    },
+    {
+     "text": "1 tbsp soy sauce"
+    },
+    {
+     "text": "1 tbsp rice wine"
+    },
+    {
+     "text": "3–4 green onions, cut into 2 cm (1 inch) pieces"
+    },
+    {
+     "text": "2–3 mushrooms (tree ears preferred; optional)"
+    }
+   ],
+   "steps": [
+    "If using dried mushrooms, soak them in hot water for 10 minutes while preparing the rest of the ingredients, then slice before adding later.",
+    "Sauté onion with ginger and crushed chili.",
+    "Add minced meat and garlic, and fry until brown.",
+    "Mix in other ingredients (including sliced mushrooms), lower heat, and simmer for 5–10 minutes.",
+    "Serve over steamed jasmine rice."
+   ],
+   "notes": [
+    "Some extra chili pepper can be substituted for Szechuan pepper, but the taste and feeling will be different. Szechuan pepper has a numbing sensation, not heat.",
+    "A little ground coriander and cumin is very nice in this dish, especially if you cannot find Szechuan pepper easily.",
+    "A red bell pepper, a tomato, and fresh coriander leaves are all welcome additions, though not traditional.",
+    "The meal is just as good with whole beans instead of tofu.",
+    "A vegan/vegetarian version of this meal can be made by substituting the meat with textured vegetable protein (TVP) or ground tofu (e.g. Shiok Food's Vegetarian Ma Po Tofu)"
+   ]
+  },
+  {
+   "id": "wb-meat-and-potatoes-in-broth-niku-jaga",
+   "page": "Cookbook:Meat and Potatoes in Broth (Niku Jaga)",
+   "title": "Meat and Potatoes in Broth (Niku Jaga)",
+   "cuisine": "일식",
+   "country": "일본",
+   "category": "Category:Japanese recipes",
+   "revid": 4536307,
+   "revisionTime": "2025-09-04T23:59:35Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Meat_and_Potatoes_in_Broth_(Niku_Jaga)&oldid=4536307",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Meat_and_Potatoes_in_Broth_(Niku_Jaga)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "200 g (7.1 oz) sliced beef"
+    },
+    {
+     "text": "4 small potatoes (red potatoes recommended)"
+    },
+    {
+     "text": "1 white onion, sliced"
+    },
+    {
+     "text": "1½ cups water"
+    },
+    {
+     "text": "2 tbsp mirin"
+    },
+    {
+     "text": "3 tbsp soy sauce"
+    },
+    {
+     "text": "2 tbsp sugar"
+    },
+    {
+     "text": "1 slice of ginger"
+    },
+    {
+     "text": "100 g (3.53 oz) shirataki noodles"
+    }
+   ],
+   "steps": [
+    "Cut potatoes into bite-sized pieces. Set aside to soak in cold water.",
+    "Combine mirin, soy sauce, sugar, ginger, and beef in a saucepan. Boil lightly for 2–3 minutes.",
+    "Remove beef from pan. Add potatoes, sliced onion, and water. Bring to a boil.",
+    "Simmer uncovered until the broth reduces to about ⅓ by volume.",
+    "Replace beef in pan, add shirataki noodles, and simmer for roughly 5 minutes.",
+    "Remove from heat and serve."
+   ],
+   "notes": [
+    "Pork can be substituted for the beef. Vary the amount of potatoes to taste.",
+    "The level of liquid does not need to, and in fact should not, completely cover the potatoes at the start of boiling. They will cook via steam, and the comparatively small volume of the liquid helps to concentrate the flavor.",
+    "Real mirin is important for preventing the potatoes from crumbling apart, especially when using Russets—it contains certain special sugars that prevent over-softening."
+   ]
+  },
+  {
+   "id": "wb-naan",
+   "page": "Cookbook:Naan",
+   "title": "Naan",
+   "cuisine": "기타",
+   "country": "인도",
+   "category": "Category:Indian recipes",
+   "revid": 4512549,
+   "revisionTime": "2025-06-18T14:01:08Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Naan&oldid=4512549",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Naan&action=history",
+   "servings": 4,
+   "time": "2 hours",
+   "ingredients": [
+    {
+     "text": "3 cups (450 g) plain flour"
+    },
+    {
+     "text": "1 cup (240 ml) yogurt"
+    },
+    {
+     "text": "1 teaspoon baking soda"
+    },
+    {
+     "text": "2 teaspoons salt"
+    },
+    {
+     "text": "¾ cup (180 ml) water"
+    }
+   ],
+   "steps": [
+    "Make the dough by kneading together all the ingredients and sufficient water (this will be approximately ¾ cup but some judgement is required).",
+    "Wrap the dough in a damp muslin cloth and leave it to rise for 2–3 hours.",
+    "Divide the dough into small balls.",
+    "Roll out the balls in oblong or round shapes with a rolling pin or by slapping and stretching with your hands.",
+    "Smear the surface with water and bake in a tandoor or preheated oven (as hot as your oven will go).",
+    "The naans should puff up a little, and be ready to remove from the oven in 4–5 minutes.",
+    "Brush the naan with butter. Serve hot."
+   ],
+   "notes": [
+    "To add an extra crispy finish, pop the baked naans under a preheated grill for 30 seconds before brushing with butter and serving.",
+    "To add extra flavour, consider adding finely-chopped garlic and coriander to the butter you brush over your cooked naan breads. Then return them to the oven (or place under a grill) for a short time to cook the garlic."
+   ]
+  },
+  {
+   "id": "wb-nasi-goreng-indonesian-fried-rice",
+   "page": "Cookbook:Nasi Goreng (Indonesian Fried Rice)",
+   "title": "Nasi Goreng (Indonesian Fried Rice)",
+   "cuisine": "동남아",
+   "country": "인도네시아",
+   "category": "Category:Indonesian recipes",
+   "revid": 4675785,
+   "revisionTime": "2026-10-13T05:46:44Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Nasi_Goreng_(Indonesian_Fried_Rice)&oldid=4675785",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Nasi_Goreng_(Indonesian_Fried_Rice)&action=history",
+   "servings": 2,
+   "time": "20 minutes",
+   "ingredients": [
+    {
+     "text": "2 servings of steamed rice"
+    },
+    {
+     "text": "2 eggs"
+    },
+    {
+     "text": "1 clove garlic"
+    },
+    {
+     "text": "2 shallots"
+    },
+    {
+     "text": "1 red chile pepper"
+    },
+    {
+     "text": "1 Tbsp fish oil"
+    },
+    {
+     "text": "10 ml coconut oil"
+    },
+    {
+     "text": "Sweet soy sauce"
+    },
+    {
+     "text": "Salty soy sauce or salt"
+    },
+    {
+     "text": "Ground pepper"
+    },
+    {
+     "text": "20 stink beans or green beans",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "100 g chicken fillet, cut into small pieces",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "100 g small prawns",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "4 fish meatballs",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "2 spoons of tinned corned beef",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "1 cucumber",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "Sliced hot dogs or sausages",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "Sliced chicken liver",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "Cauliflower",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "Sliced salted dried fish",
+     "group": "Optional ingredients"
+    },
+    {
+     "text": "Spring onion",
+     "group": "Optional ingredients"
+    }
+   ],
+   "steps": [
+    "Slice shallots and red pepper into thin slices.",
+    "Crush garlic, peel of the skin, and mince well.",
+    "Slice stinky beans in half, or as desired.",
+    "Heat oil in wok, add the chicken or prawn, and stir fry until done.",
+    "Add shallot, pepper, garlic and stink beans. Stir until garlic turns golden.",
+    "Crack in the eggs, and stir fry until half done.",
+    "Add the steamed rice, and stir until all mixed.",
+    "Add soy sauces, salt, and ground pepper as desired.",
+    "Serve on plates, adding fresh cucumber slices or tomatoes as garnish."
+   ],
+   "notes": [
+    "Use cold rice, preferably leftover from a day before. Unsticky rice is easier to cook and preferred by some.",
+    "Some prefer not to use stinky beans and use green peas or green beans as a substitute. This will give a nice shade of green.",
+    "If you are cooking with corned beef, leave the sweet soy sauce out. This is a variation of nasi goreng called nasi goreng kornet or corned beef fried rice.",
+    "Try including a sunny side up egg as accompaniment on the side.",
+    "Some also prefer adding vegetables such as cucumber and tomatoes.",
+    "You can use salted fish as a variation to make nasi goreng ikan asin, or salted fish fried rice. In this case, leave out the sweet soy sauce.",
+    "Substitute green peas with sliced spring onions, adding them after the rice has been added to the wok. Spring onions will give nice aroma and color to the fried rice.",
+    "Prawn cracker/chips are a nice condiment on the side."
+   ]
+  },
+  {
+   "id": "wb-okonomiyaki-japanese-savory-pancake",
+   "page": "Cookbook:Okonomiyaki (Japanese Savory Pancake)",
+   "title": "Okonomiyaki (Japanese Savory Pancake)",
+   "cuisine": "일식",
+   "country": "일본",
+   "category": "Category:Japanese recipes",
+   "revid": 4605252,
+   "revisionTime": "2025-12-03T22:03:04Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Okonomiyaki_(Japanese_Savory_Pancake)&oldid=4605252",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Okonomiyaki_(Japanese_Savory_Pancake)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "1 cup all-purpose flour (or yam flour if you can get it)",
+     "group": "Base"
+    },
+    {
+     "text": "1 cup water (or stock)",
+     "group": "Base"
+    },
+    {
+     "text": "2 eggs",
+     "group": "Base"
+    },
+    {
+     "text": "¾ cup finely sliced cabbage (about 2 inches long by ¼ inch wide)",
+     "group": "Base"
+    },
+    {
+     "text": "2–3 green onions, chopped into ¼\" rounds (use white part and freshest bit of green part)",
+     "group": "Base"
+    },
+    {
+     "text": "¼ cup mozzarella cheese (optional; other cheese may be substituted)",
+     "group": "Base"
+    },
+    {
+     "text": "10 small slices of chicken, bacon or beef (your choice)",
+     "group": "Base"
+    },
+    {
+     "text": "Okonomiyaki sauce (sold at Japanese markets)",
+     "group": "Toppings"
+    },
+    {
+     "text": "Dried bonito flakes",
+     "group": "Toppings"
+    },
+    {
+     "text": "Powdered nori (seaweed)",
+     "group": "Toppings"
+    }
+   ],
+   "steps": [
+    "Mix flour, water and eggs until smooth (about 25–30 strokes with a spoon or whisk; do not overmix.)",
+    "Gently fold in cabbage, green onions and cheese.",
+    "Heat a griddle or non-stick frying pan over medium heat. When pan is hot, add 1 tablespoon oil.",
+    "Add ⅓ cup of batter and flatten slightly. Fry for 2–3 minutes.",
+    "When pancake is golden brown on bottom, add toppings (chicken, bacon or beef, or other topping of your choice), and press into the batter slightly. Turn the pancake and fry for five minutes or until golden brown on other side.",
+    "Turn once more and fry topping side up for another minute.",
+    "To serve, place the okonomiyaki on a plate, top with bottled sauce, nori, and/or bonito flakes. Enjoy!"
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-pad-kra-pao-gai-thai-basil-chicken-stir-fry",
+   "page": "Cookbook:Pad Kra Pao Gai (Thai Basil Chicken Stir Fry)",
+   "title": "Pad Kra Pao Gai (Thai Basil Chicken Stir Fry)",
+   "cuisine": "동남아",
+   "country": "태국",
+   "category": "Category:Thai recipes",
+   "revid": 4535146,
+   "revisionTime": "2025-09-01T23:40:13Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pad_Kra_Pao_Gai_(Thai_Basil_Chicken_Stir_Fry)&oldid=4535146",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pad_Kra_Pao_Gai_(Thai_Basil_Chicken_Stir_Fry)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "1½ tablespoons cooking oil"
+    },
+    {
+     "text": "5–10 Thai chillis"
+    },
+    {
+     "text": "5 cloves garlic, finely chopped"
+    },
+    {
+     "text": "500 g lean minced chicken"
+    },
+    {
+     "text": "125 g green beans, finely chopped"
+    },
+    {
+     "text": "2 tablespoons fish sauce"
+    },
+    {
+     "text": "3 tablespoons oyster sauce"
+    },
+    {
+     "text": "1 pinch of sugar"
+    },
+    {
+     "text": "15–20 Thai or sweet basil leaves"
+    }
+   ],
+   "steps": [
+    "Add the oil to a pan over high heat. Wait until the oil has heated up.",
+    "One the oil is hot, add the chillis and garlic to the pan and stir fry for roughly 10 seconds.",
+    "Add the minced chicken, and stir fry with a spatula.",
+    "When the chicken is nearly done add the green beans.",
+    "Add the fish sauce, oyster sauce, and sugar. Stir fry for 2 minutes.",
+    "Turn the heat off, add basil, and stir for 5 seconds.",
+    "Serve with rice and a fried egg on top."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-pad-thai",
+   "page": "Cookbook:Pad Thai",
+   "title": "Pad Thai",
+   "cuisine": "동남아",
+   "country": "태국",
+   "category": "Category:Thai recipes",
+   "revid": 4581549,
+   "revisionTime": "2025-10-17T14:13:26Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pad_Thai&oldid=4581549",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pad_Thai&action=history",
+   "servings": null,
+   "time": "20 minutes",
+   "ingredients": [
+    {
+     "text": "½ pound (225 g) rice noodles"
+    },
+    {
+     "text": "¼ cup (60 ml) fish sauce"
+    },
+    {
+     "text": "3+ tablespoons (50 ml) white vinegar (or rice vinegar)"
+    },
+    {
+     "text": "¼ cup plus 1 tablespoon (75 ml) tamarind juice"
+    },
+    {
+     "text": "¼ cup and 1 tablespoon (75 ml) palm sugar (or granulated sugar)"
+    },
+    {
+     "text": "4 tablespoons (60 ml) vegetable oil"
+    },
+    {
+     "text": "2 cloves garlic, chopped"
+    },
+    {
+     "text": "2 tablespoons (30 ml) dried red chili pepper flakes (or to taste)"
+    },
+    {
+     "text": "½ pound (225 g) of shrimp, tofu, chicken, squid, or beef (or a combination thereof)"
+    },
+    {
+     "text": "Assorted vegetables (e.g., shredded carrots, white onions, red or green peppers)"
+    },
+    {
+     "text": "2 eggs"
+    },
+    {
+     "text": "4 chopped green onions"
+    },
+    {
+     "text": "¾ pound (340 g) bean sprouts"
+    },
+    {
+     "text": "¾ cup (175 ml) chopped unroasted peanuts"
+    },
+    {
+     "text": "Wedge of lime (garnish)",
+     "group": "Optional"
+    },
+    {
+     "text": "Cilantro (coriander) leaves (garnish)",
+     "group": "Optional"
+    }
+   ],
+   "steps": [
+    "Soak the noodles in warm water for about 20 minutes and strain. Alternatively, pour boiling water over the noodles and let them sit for 7 minutes.)",
+    "Mix the fish sauce with the vinegar, sugar and tamarind juice together in a small bowl.",
+    "Heat the vegetable oil in a wok on high, and brown the chopped garlic and chili peppers for a minute.",
+    "Cook the meats/tofu in oil, until they are browned (6–8 minutes).",
+    "Add assorted veggies and cook until tender.",
+    "Add noodles. Crack the eggs over the noodles, allow them to cook, and then mix them up.",
+    "Add the fish sauce mix into the wok, mix it all up and turn the heat down to medium.",
+    "Add the chopped green onions and bean sprouts, then stir fry for 2 more minutes.",
+    "Serve on a large plate or bowl. Garnish with chopped peanuts and, optionally, chopped cilantro or coriander and a wedge of lime."
+   ],
+   "notes": [
+    "A squirt of ketchup can be used instead of tamarind for a quick-and-easy variation.",
+    "If you can only find tamarind paste rather than tamarind juice, you can combine 25 ml (5 teaspoons) paste with 50 ml (3 tablespoons + 1 teaspoon) water (for unsweetened paste) or with 35 ml (2 tablespoons + 1 teaspoon) water + 15 ml (1 tablespoon) lime juice or lemon juice (for sweetened paste) to make \"reconstituted\" tamarind juice.",
+    "Chop cilantro/coriander and mix it with the noodles and other ingredients at the last minute. Take care not to overcook it, or it will become slimy."
+   ]
+  },
+  {
+   "id": "wb-paella-valenciana",
+   "page": "Cookbook:Paella Valenciana",
+   "title": "Paella Valenciana",
+   "cuisine": "양식",
+   "country": "스페인",
+   "category": "Category:Spanish recipes",
+   "revid": 4540448,
+   "revisionTime": "2025-09-30T23:20:23Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Paella_Valenciana&oldid=4540448",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Paella_Valenciana&action=history",
+   "servings": 6,
+   "time": "90 minutes",
+   "ingredients": [
+    {
+     "text": "500 g (17.5 ounces) chicken"
+    },
+    {
+     "text": "500 g (17.5 ounces) rabbit or duck"
+    },
+    {
+     "text": "20 g (0.75 ounce) salt"
+    },
+    {
+     "text": "8 tablespoons olive oil"
+    },
+    {
+     "text": "250 g (10 ounces) chopped green bell peppers (optional)"
+    },
+    {
+     "text": "1 clove garlic (optional)"
+    },
+    {
+     "text": "1 tablespoon sweet paprika"
+    },
+    {
+     "text": "500 g (17.5 ounces) diced or grated tomatoes"
+    },
+    {
+     "text": "2 liters (2 quarts) water (preferably hard water)"
+    },
+    {
+     "text": "24 boiled snails (optional)"
+    },
+    {
+     "text": "125 g (4.5 ounces) large haricot beans (canned or fresh)"
+    },
+    {
+     "text": "100 g (3.5 ounces) small haricot beans (canned or fresh)"
+    },
+    {
+     "text": "125 g (4.5 ounces) fresh runner beans or green beans"
+    },
+    {
+     "text": "8–10 threads of saffron and/or 1½ teaspoons yellow food coloring (see notes)"
+    },
+    {
+     "text": "400 g (14 ounces) calasparra rice, bomba rice, or pearl rice"
+    },
+    {
+     "text": "6–8 branches of fresh rosemary"
+    }
+   ],
+   "steps": [
+    "Clean the snails, poultry and rabbit thoroughly. Cut the poultry and rabbit into small pieces and salt them generously.",
+    "Pour olive oil in a paellera and, when hot, sauté the poultry and rabbit pieces until golden brown.",
+    "Add green peppers and sauté for 1 minute. Add the garlic and sauté until brown. Be careful; garlic burns easily.",
+    "Once the garlic is brown, add the paprika followed quickly by the tomatoes to prevent the paprika from burning. Sauté until the tomatoes become dark and pulpy and the mixture has reduced a bit.",
+    "Add the water and bring it to a rolling boil. Then add the snails, fresh haricot beans (if canned, continue reading to see when to add these), runner beans, and saffron (and/or food coloring). Allow the mixture to boil for 10 minutes over a high flame. Sweep a rosemary branch through the broth for no longer than 30 seconds and then remove it.",
+    "After 10 minutes have passed, you should have a flavorful broth. It's customary at this point to allow your dinner guests to taste it. The purpose is to determine if the broth needs more salt. If so, add more salt, a pinch at a time, until everybody is satisfied.",
+    "Add the rice and stir it using the rice skimmer. Then, once again with the skimmer, spread the rice over the bottom of the paellera. The coating of rice should be one centimeter thick. Let it cook over a high flame for 10 minutes.",
+    "Reduce the heat to medium and let it simmer for 4 minutes. Add the canned haricot beans, reduce the heat again to low, and let it simmer for another 4 minutes. Taste the rice frequently to determine when it's fully cooked. You'll know it's done when it's slightly firm to the bite. Italians use a similar approach when cooking pasta, which they refer to as al dente.",
+    "At this point, there should be some toasted rice sticking to the bottom of the pan. This is a delicacy in Valencia called socarrat. If no socarrat has developed, increase the flame to high and listen for the crackling sound of rice toasting at the bottom.",
+    "Remove the pan from the heat when the rice is almost dry, and place the unused rosemary branches on top. Cover with a clean, white towel (a white towel prevents dye from leeching onto the paella) and wait 5 minutes before serving to allow the rice to absorb the remaining broth."
+   ],
+   "notes": [
+    "Throughout history, saffron has been the natural ingredient used in Spain to color rice yellow. However, it's very expensive because it's labor-intensive to process, and each saffron crocus yields a minuscule amount of saffron. Consequently, supermarkets sell only a few grams per container. Cooks and chefs in Spain (and throughout Latin America) solve this problem by using yellow food coloring, sometimes mixed with seasoning, which is much more affordable."
+   ]
+  },
+  {
+   "id": "wb-pho-bo-vietnamese-beef-noodle-soup",
+   "page": "Cookbook:Phở Bò (Vietnamese Beef Noodle Soup)",
+   "title": "Phở Bò (Vietnamese Beef Noodle Soup)",
+   "cuisine": "동남아",
+   "country": "베트남",
+   "category": "Category:Vietnamese recipes",
+   "revid": 4518483,
+   "revisionTime": "2025-06-21T16:27:49Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Ph%E1%BB%9F_B%C3%B2_(Vietnamese_Beef_Noodle_Soup)&oldid=4518483",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Ph%E1%BB%9F_B%C3%B2_(Vietnamese_Beef_Noodle_Soup)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "2 large white onions, cut into quarters",
+     "group": "Broth"
+    },
+    {
+     "text": "1 tablespoon vegetable or peanut oil",
+     "group": "Broth"
+    },
+    {
+     "text": "5 lbs beef bones (choose ones with a bit of meat on them)",
+     "group": "Broth"
+    },
+    {
+     "text": "1 small knob of ginger, chopped",
+     "group": "Broth"
+    },
+    {
+     "text": "1 small cinnamon stick",
+     "group": "Broth"
+    },
+    {
+     "text": "2 whole cardamom pods",
+     "group": "Broth"
+    },
+    {
+     "text": "4 whole cloves",
+     "group": "Broth"
+    },
+    {
+     "text": "1 star anise pod",
+     "group": "Broth"
+    },
+    {
+     "text": "1 tablespoon whole black peppercorns",
+     "group": "Broth"
+    },
+    {
+     "text": "Phở noodles (thin, flat rice noodles), soaked in hot water until soft and drained",
+     "group": "Serving"
+    },
+    {
+     "text": "Finely sliced white onion",
+     "group": "Serving"
+    },
+    {
+     "text": "Finely sliced scallions",
+     "group": "Serving"
+    },
+    {
+     "text": "Chopped coriander leaf",
+     "group": "Serving"
+    },
+    {
+     "text": "Finely sliced beef sirloin (ask your butcher)",
+     "group": "Serving"
+    },
+    {
+     "text": "Whole chile peppers",
+     "group": "Condiments"
+    },
+    {
+     "text": "Bean sprouts",
+     "group": "Condiments"
+    },
+    {
+     "text": "Limes, cut into wedges",
+     "group": "Condiments"
+    },
+    {
+     "text": "Thai basil",
+     "group": "Condiments"
+    },
+    {
+     "text": "Nước mắm",
+     "group": "Condiments"
+    },
+    {
+     "text": "Hot sauce",
+     "group": "Condiments"
+    },
+    {
+     "text": "Hoisin sauce",
+     "group": "Condiments"
+    },
+    {
+     "text": "Black pepper",
+     "group": "Condiments"
+    }
+   ],
+   "steps": [
+    "Fry onions in oil until lightly browned. Remove and drain.",
+    "Rinse the beef bones, place in a stockpot, cover with cold water, and bring slowly to a boil. Reduce heat and simmer, uncovered, for 10–15 minutes. For a clear broth skim off foam.",
+    "After this initial cooking, add cooked onions, ginger, cinnamon, cardamom, star anise, cloves, garlic and peppercorns. Bring to a boil again and gently simmer the stock, partially covered, for a minimum of 6 hours but up to 12 hours if you can, skimming regularly. If necessary, add more water to keep the bones covered.",
+    "Strain stock to remove the vegetable and spices and discard them. Return the broth to the stove to keep it boiling hot.",
+    "In a large soup bowl, place a handful of cooked phở noodles, top with thinly sliced raw beef, and ladle on generous amounts of very hot broth, which will cook the raw beef. Garnish with sliced onions, scallions and coriander, and serve immediately."
+   ],
+   "notes": [
+    "Traditionally, the Vietnamese prefer fatty meat in their soup. Some other serving ingredients include beef tendon, beef shank, beef tripe and meatballs."
+   ]
+  },
+  {
+   "id": "wb-pico-de-gallo",
+   "page": "Cookbook:Pico de Gallo",
+   "title": "Pico de Gallo",
+   "cuisine": "기타",
+   "country": "멕시코",
+   "category": "Category:Mexican recipes",
+   "revid": 4518154,
+   "revisionTime": "2025-06-21T16:15:32Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pico_de_Gallo&oldid=4518154",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pico_de_Gallo&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "2 cups chopped fresh, seeded tomato"
+    },
+    {
+     "text": "½ cup chopped white or yellow onion"
+    },
+    {
+     "text": "2 tablespoons chopped cilantro"
+    },
+    {
+     "text": "½ teaspoon salt"
+    },
+    {
+     "text": "2 teaspoons freshly squeezed lime juice"
+    },
+    {
+     "text": "1 teaspoon ground black pepper"
+    },
+    {
+     "text": "1 ½ tablespoons stemmed, seeded, and minced jalapeño or other chiles"
+    },
+    {
+     "text": "1 small clove of garlic, minced"
+    },
+    {
+     "text": "Hot sauce, to taste"
+    }
+   ],
+   "steps": [
+    "Wash vegetables and cilantro.",
+    "Combine vegetables, mixing well.",
+    "Add salt, pepper, chiles, lime juice, and garlic.",
+    "Add hot sauce as desired.",
+    "Let stand 30 minutes to allow flavors to meld."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-pork-spare-rib-soup-bah-kut-teh",
+   "page": "Cookbook:Pork Spare Rib Soup (Bah Kut Teh)",
+   "title": "Pork Spare Rib Soup (Bah Kut Teh)",
+   "cuisine": "동남아",
+   "country": "말레이시아",
+   "category": "Category:Malaysian recipes",
+   "revid": 4610521,
+   "revisionTime": "2026-01-05T00:02:31Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pork_Spare_Rib_Soup_(Bah_Kut_Teh)&oldid=4610521",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Pork_Spare_Rib_Soup_(Bah_Kut_Teh)&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "6 dried shitake mushrooms"
+    },
+    {
+     "text": "1½ lb (680 g) pork spareribs, cut into 2-inch (5 cm) pieces"
+    },
+    {
+     "text": "1 whole bulb garlic, unpeeled and slightly crushed"
+    },
+    {
+     "text": "2 inches (5 cm) ginseng root, peeled and slightly crushed"
+    },
+    {
+     "text": "3 cinnamon sticks"
+    },
+    {
+     "text": "5 star anise pods"
+    },
+    {
+     "text": "1 tbsp white peppercorns"
+    },
+    {
+     "text": "1 tbsp black peppercorns"
+    },
+    {
+     "text": "2 tsp sugar"
+    },
+    {
+     "text": "1 tbsp dark soy sauce"
+    },
+    {
+     "text": "6 shallots, finely sliced and fried until golden brown (optional)"
+    },
+    {
+     "text": "Salt"
+    },
+    {
+     "text": "Pepper"
+    }
+   ],
+   "steps": [
+    "Soak dried shitake mushrooms in 240 ml boiling water to reconstitute. Slice into strips when soft; reserve liquid for cooking.",
+    "In a stockpot, cover spareribs with cold water, then parboil ribs until froth rises to the surface.",
+    "Drain, briefly rinse spareribs under cold running water, and drain again.",
+    "In a casserole pan add the parboiled spare ribs, garlic bulb, ginseng root, shitake mushrooms, reserved liquid and additional water (to cover the meat).",
+    "Wrap cinnamon, star anise, white and black peppercorns in cheesecloth, tie with string, and add to the pan.",
+    "Gradually bring to a boil, then cover and reduce heat to simmer until pork is very tender (about 45–60 minutes); occasionally skim off fat from the surface.",
+    "When the meat is almost falling off the bones; discard spice bag, season with salt and pepper and add dark soy sauce and sugar."
+   ],
+   "notes": []
+  },
+  {
    "id": "wb-quail-egg-and-chili-jangjorim",
    "page": "Cookbook:Quail Egg and Chili Jangjorim",
    "title": "Quail Egg and Chili Jangjorim",
+   "cuisine": "한식",
+   "country": "한국",
+   "category": "Category:Korean recipes",
    "revid": 4511553,
    "revisionTime": "2025-06-17T15:03:31Z",
    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Quail_Egg_and_Chili_Jangjorim&oldid=4511553",
@@ -526,6 +2207,705 @@
     "Adding 1 tablespoon each of salt and vinegar to the boiling water makes the eggs easier to peel.",
     "Don't overcook after adding the chili pepper—it will get too soft."
    ]
+  },
+  {
+   "id": "wb-ratatouille-i",
+   "page": "Cookbook:Ratatouille I",
+   "title": "Ratatouille I",
+   "cuisine": "양식",
+   "country": "프랑스",
+   "category": "Category:French recipes",
+   "revid": 4514115,
+   "revisionTime": "2025-06-19T01:43:04Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Ratatouille_I&oldid=4514115",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Ratatouille_I&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "Olive oil"
+    },
+    {
+     "text": "1 onion"
+    },
+    {
+     "text": "1 clove garlic, or to taste"
+    },
+    {
+     "text": "1 eggplant (aubergine)"
+    },
+    {
+     "text": "1 bell pepper (green, red, yellow or a combination)"
+    },
+    {
+     "text": "2 zucchini (courgettes)"
+    },
+    {
+     "text": "6 medium tomatoes, ripe (juicy), peeled and seeded"
+    },
+    {
+     "text": "salt and pepper to taste"
+    },
+    {
+     "text": "Herbes de Provence to taste or 1 small bunch basil (optional), chiffoned"
+    }
+   ],
+   "steps": [
+    "Put a large casserole on the stove on medium heat.",
+    "When the casserole is hot, add enough olive oil to just cover the bottom.",
+    "Cut the zucchini and eggplant into ½ inch slices. Then, cut these into rectangles of about 3x1 inches. Add to the casserole.",
+    "Sauté the slices until light brown; remove from pan and set aside temporarily.",
+    "Chop the onions and garlic. Cut the green pepper into strips or dice, as preferred.",
+    "Add some additional oil if needed, and cook the onions and peppers slowly for about 10 minutes until tender but not brown. Stir in the garlic.",
+    "Peel and seed the tomatoes. Dice them or cut them into quarters, add to the casserole. Add some salt to bring out their juices. Cover and lower the heat.",
+    "Five minutes later, check to see if the tomatoes have made enough juice to almost cover the vegetables—if so, perfect; if not, add water as needed (not too much).",
+    "Add salt, pepper and Herbes de Provence to taste. In general, 1 tsp of salt, ½ tsp of pepper, and 1 tbsp of the herbs will suffice.",
+    "Add the zucchini and eggplant back and blend gently with the tomato-onion-pepper mixture. Cover the casserole and let simmer on low heat until the vegetables are tender but still intact, 10–20 minutes, or to taste.",
+    "Remove the lid, raise the heat a little and cook uncovered for another 15 minutes, basting frequently until the liquids have mostly evaporated, leaving a small amount of juice and olive oil."
+   ],
+   "notes": [
+    "Increase quantities to serve more, and add different vegetables as desired for variation.",
+    "When ratatouille is used as a filling for savoury crêpes or to fill an omelette, the vegetables are sometimes cut into smaller pieces.",
+    "While most recipes do not brown the onions, if you like them browned, brown them. Food traditions have always been subject to individual interpretation.",
+    "N.B. It is important that each of the vegetables retain its own shape and character. Most authorities agree that ratatouille should not be a mush. Avoid overcooking. Sautéing the eggplant and courgettes initially helps retain their shape and improves their flavour, but is optional. Of course, if you personally prefer a more homogeneous dish, it may be cooked for 45 minutes to 1 hour, but this is unusual."
+   ]
+  },
+  {
+   "id": "wb-rendang-indonesian-beef-and-coconut-stew",
+   "page": "Cookbook:Rendang (Indonesian Beef and Coconut Stew)",
+   "title": "Rendang (Indonesian Beef and Coconut Stew)",
+   "cuisine": "동남아",
+   "country": "인도네시아",
+   "category": "Category:Indonesian recipes",
+   "revid": 4541096,
+   "revisionTime": "2025-10-04T23:07:37Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Rendang_(Indonesian_Beef_and_Coconut_Stew)&oldid=4541096",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Rendang_(Indonesian_Beef_and_Coconut_Stew)&action=history",
+   "servings": 10,
+   "time": "180 minutes",
+   "ingredients": [
+    {
+     "text": "2 cloves garlic",
+     "group": "Spice paste"
+    },
+    {
+     "text": "4 shallots",
+     "group": "Spice paste"
+    },
+    {
+     "text": "25 g ginger",
+     "group": "Spice paste"
+    },
+    {
+     "text": "15 g turmeric",
+     "group": "Spice paste"
+    },
+    {
+     "text": "75 g young galangal",
+     "group": "Spice paste"
+    },
+    {
+     "text": "1 tbsp ground fresh red chile pepper",
+     "group": "Spice paste"
+    },
+    {
+     "text": "1 tsp black pepper",
+     "group": "Spice paste"
+    },
+    {
+     "text": "½ pod dried nutmeg",
+     "group": "Spice paste"
+    },
+    {
+     "text": "2 candlenuts",
+     "group": "Spice paste"
+    },
+    {
+     "text": "½ tbsp salt",
+     "group": "Spice paste"
+    },
+    {
+     "text": "1 tbsp gula jawa (Indonesian palm sugar)",
+     "group": "Spice paste"
+    },
+    {
+     "text": "1 kg beef, cut into big cubes to make 20 pieces",
+     "group": "Stew"
+    },
+    {
+     "text": "4 lime leaves",
+     "group": "Stew"
+    },
+    {
+     "text": "1 stalk lemongrass",
+     "group": "Stew"
+    },
+    {
+     "text": "2 L ready-to-use coconut milk or coconut milk from 1 big fresh coconut",
+     "group": "Stew"
+    }
+   ],
+   "steps": [
+    "Using a food processor, grind together all the ingredients for the spice paste.",
+    "Marinate meat with the spice paste for at least 1 hour.",
+    "Heat the coconut milk over low heat until some oil rises to the surface (at least 20 minutes). Stir the coconut milk while it is cooking.",
+    "Transfer the meat and spice paste mixture to a large wok or pot. Cover with 300 ml of the hot coconut milk.",
+    "Stirring occasionally, cook over medium-low heat until half of the coconut milk has evaporated.",
+    "Add another 100 ml hot coconut milk, and stir until almost all of the coconut milk has evaporated.",
+    "Keep on adding coconut milk, 100 ml at a time, and cooking until the previous addition has evaporated.",
+    "Cook until the meat is tender (at least 1½ hours) and almost all the liquid from the coconut milk has reduced to a spicy sauce."
+   ],
+   "notes": [
+    "When cooled, the coconut oil in the rendang may solidify. Reheat in a pan before serving. A reheated rendang often has better flavor.",
+    "Fresh coconut milk produces a better sauce.",
+    "Chicken or mutton can be used in place of beef.",
+    "Beef liver may be used but produces a darker sauce."
+   ]
+  },
+  {
+   "id": "wb-risotto-ai-funghi",
+   "page": "Cookbook:Risotto ai Funghi",
+   "title": "Risotto ai Funghi",
+   "cuisine": "양식",
+   "country": "이탈리아",
+   "category": "Category:Italian recipes",
+   "revid": 4610401,
+   "revisionTime": "2026-01-04T00:33:58Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Risotto_ai_Funghi&oldid=4610401",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Risotto_ai_Funghi&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "250 g arborio, vialone nano, or carnaroli risotto rice"
+    },
+    {
+     "text": "25 g salted butter"
+    },
+    {
+     "text": "1 small (150 g) white onion, finely chopped"
+    },
+    {
+     "text": "1 large clove garlic, minced"
+    },
+    {
+     "text": "½ litre chicken stock"
+    },
+    {
+     "text": "200 g fresh porcini mushrooms,or about 50 g dried"
+    },
+    {
+     "text": "1 small bunch of flat-leaved parsley"
+    },
+    {
+     "text": "1 cup white, dry wine"
+    },
+    {
+     "text": "100 g freshly grated Parmesan Reggiano cheese"
+    }
+   ],
+   "steps": [
+    "If using dried mushrooms, soak them for at least 20 minutes in 200 ml warm water. Even if the instructions on the packet say they should be soaked for less time, ignore them and soak for at least 20 minutes. Once they have reconstituted properly, chop about ½ of them into small pieces and roughly chop the rest. There's no need to soak fresh mushrooms.",
+    "Melt half the butter in preferably a medium sized frying pan or saucepan, on a medium heat.",
+    "Sweat the onion and garlic in the butter until the onion is translucent. Under no circumstances should the onions and garlic burn. If they do burn, throw them away and start over.",
+    "Now add the rice and swirl it around in the pan until it is also coated in the butter. Leave for about 30 seconds. Again it should not even come close to burning.",
+    "Now splash in the wine—it should fizz and steam dramatically—and wait for it to evaporate.",
+    "Add about half the stock slowly, one ladle at a time. Some feel slowly adding the stock is nonsense because they are off doing something else risking the rice \"catching\" and burning. Some feel it makes no discernible difference to the taste. Most would agree that this doesn't affect the taste, but does change the texture.",
+    "Stir the rice about every 2 minutes to release the starch and add more stock if there is the slightest chance of the rice drying out.",
+    "After about 5 minutes of cooking add the mushrooms and their juice (or liquor as it is called). If using dried mushrooms, make sure to avoid adding the dirt that has sedimented at the bottom of the container in which they've dried.",
+    "The secret of risotto is that the rice should be cooked until al dente, which means the rice should have a bit of bite left, rather than be squashy and flaccid. This takes anywhere from 15–20 minutes, but be sure to start testing small spoonfuls after about 15 minutes of cooking. The rice should be fairly glutinous and not too runny. Ideally it should spread out on its own across the plate when served, not remaining in a lump in the middle.",
+    "When you feel the rice is cooked, take it off the heat and add the chopped parsley, the remaining butter and about 2 tbsp of the Parmesan cheese and mix it all in together. Adjust the seasoning as well.",
+    "Let it stand for about 2 minutes (the Italians call this the Mantecatura period) and serve."
+   ],
+   "notes": [
+    "A good indication is a large cupful of rice per person, although that makes two cupfuls of cooked rice, which is a lot of rice to eat without adding mushrooms, onion, cheese and a nibble of salad!",
+    "Dried porcini mushrooms are almost better than fresh, as they flavour the water they are being reconstituted in with a wonderful mushroom flavour which adds to the taste!",
+    "People have differing views on adding garlic. Mushrooms and garlic are a nice combination, but the garlic should never overpower the taste of the mushrooms.",
+    "A common alternative is to add the mushrooms between sautéeing the onion and toasting the rice.",
+    "Traditionally Italian risotto, and for that matter pasta, is served al dente, but for some people this will seem to be undercooked, in which case use more stock."
+   ]
+  },
+  {
+   "id": "wb-spaghetti-alla-carbonara",
+   "page": "Cookbook:Spaghetti alla Carbonara",
+   "title": "Spaghetti alla Carbonara",
+   "cuisine": "양식",
+   "country": "이탈리아",
+   "category": "Category:Italian recipes",
+   "revid": 4684601,
+   "revisionTime": "2026-12-02T05:36:38Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Spaghetti_alla_Carbonara&oldid=4684601",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Spaghetti_alla_Carbonara&action=history",
+   "servings": 6,
+   "time": "1 hour",
+   "ingredients": [
+    {
+     "text": "450 g (1 pound) spaghetti"
+    },
+    {
+     "text": "225–500 g (½–1 pound) guanciale or pancetta"
+    },
+    {
+     "text": "5 egg yolks"
+    },
+    {
+     "text": "178 ml (¾ cup) grated Pecorino Romano cheese"
+    },
+    {
+     "text": "178 ml (¾ cup) grated Parmigiano-Reggiano cheese"
+    },
+    {
+     "text": "3–4 tablespoons extra-virgin olive oil"
+    },
+    {
+     "text": "½ tablespoon freshly-ground pepper"
+    },
+    {
+     "text": "Salt"
+    },
+    {
+     "text": "Peas (optional)"
+    }
+   ],
+   "steps": [
+    "Dice the guanciale or pancetta into 2.5 cm (1-inch) pieces.",
+    "Bring a big pot of water to a boil and add salt to taste when it begins to simmer.",
+    "Cook the spaghetti until it is al dente and drain it, reserving 1 cup of water.",
+    "While spaghetti is cooking, heat the olive oil in a large skillet over a medium-high heat. When the oil is hot, add the pancetta and cook for about 10 minutes over a low flame until the pancetta has rendered most of its fat but is still chewy and barely browned.",
+    "In a bowl, slowly whisk about ½ cup of the pasta water into the egg yolks. Add the grated cheese and mix thoroughly with a fork.",
+    "Strain the spaghetti and transfer it immediately to the skillet with the pancetta. Toss it and turn off the heat.",
+    "Add the egg and cheese mixture to the pasta while stirring in the remaining pasta water to help thin the sauce and create an emulsion.",
+    "Add the pepper and toss all the ingredients to coat the pasta."
+   ],
+   "notes": [
+    "Ideally this dish is served with a red wine (Merlot, Chianti, Montepulciano d’Abruzzo), allowed to decant for several hours, and served at 65°F (18°C)."
+   ]
+  },
+  {
+   "id": "wb-spaghetti-alla-puttanesca",
+   "page": "Cookbook:Spaghetti alla Puttanesca",
+   "title": "Spaghetti alla Puttanesca",
+   "cuisine": "양식",
+   "country": "이탈리아",
+   "category": "Category:Italian recipes",
+   "revid": 4622379,
+   "revisionTime": "2026-03-11T13:19:53Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Spaghetti_alla_Puttanesca&oldid=4622379",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Spaghetti_alla_Puttanesca&action=history",
+   "servings": null,
+   "time": "20 minutes",
+   "ingredients": [
+    {
+     "text": "600 grams (21 ounces) uncooked spaghetti"
+    },
+    {
+     "text": "4 tablespoons extra-virgin olive oil"
+    },
+    {
+     "text": "115 grams (4 ounces) unsalted anchovy fillets, crushed into a paste (omit anchovies for Neapolitan version)"
+    },
+    {
+     "text": "5 cloves of garlic, finely chopped"
+    },
+    {
+     "text": "200 grams (7 ounces) black olives, pitted and chopped"
+    },
+    {
+     "text": "2 tablespoons salted capers, washed well and coarsely chopped"
+    },
+    {
+     "text": "1–3 small dried chile peppers, chopped (optional)"
+    },
+    {
+     "text": "900 grams (roughly 2 pounds) plum tomatoes, peeled and puréed"
+    },
+    {
+     "text": "2 tablespoons chopped parsley"
+    },
+    {
+     "text": "Salt to taste"
+    }
+   ],
+   "steps": [
+    "Put the olive oil, garlic, and anchovy paste in a skillet over medium heat.",
+    "Before the garlic browns, add the olives, capers, tomato sauce, and chile peppers.",
+    "Add 2–3 pinches of salt, mixing over high heat. Then lower the heat and allow to simmer for 15 to 20 minutes.",
+    "Meanwhile, cook the spaghetti in salted water (at least 4 quarts of water per pound of spaghetti being cooked). Strain it when it's al dente.",
+    "Place pasta in a large serving bowl, and coat it with sauce. Then, sprinkle it with chopped parsley.",
+    "Mix and serve hot."
+   ],
+   "notes": [
+    "Italians customarily do not top this dish with grated cheese.",
+    "This recipe calls for chile peppers. Choosing the right quantity and type of pepper depends on your personal taste and a bit of trial and error. For this dish, most chefs use peppers in the moderate range of the Scoville scale. Use one or one and a half small peppers the first time you make this recipe. Use one and a half or two small peppers if your first attempt at making sugo leaves you craving more pepper heat. Keep increasing the number of peppers until you get it right. Most chefs stop at three."
+   ]
+  },
+  {
+   "id": "wb-spanish-potato-omelette",
+   "page": "Cookbook:Spanish Potato Omelette",
+   "title": "Spanish Potato Omelette",
+   "cuisine": "양식",
+   "country": "스페인",
+   "category": "Category:Spanish recipes",
+   "revid": 4500599,
+   "revisionTime": "2025-06-08T13:36:36Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Spanish_Potato_Omelette&oldid=4500599",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Spanish_Potato_Omelette&action=history",
+   "servings": 4,
+   "time": "20 minutes",
+   "ingredients": [
+    {
+     "text": "8 eggs"
+    },
+    {
+     "text": "1 kg potatoes"
+    },
+    {
+     "text": "1 onion"
+    },
+    {
+     "text": "500 ml olive oil"
+    },
+    {
+     "text": "1 pinch salt"
+    }
+   ],
+   "steps": [
+    "Peel the potatoes, wash them, and dry them with a cloth. Cut them into 1 cm cubes or 2 mm slices. Wash and dry them again. Add some salt to your taste and mix them.",
+    "Heat the oil; when hot, fry the potatoes, but do not let them get brown. Once they're done, drain the oil and store the potatoes.",
+    "Dice or slice the onion; fry it until it is translucent.",
+    "Beat the 8 eggs in a bowl with a small amount of salt until the mix is homogenous. Then, mix in the potatoes and the onion.",
+    "Heat 3 tablespoons of olive oil in an empty pan – you can use the previous pan after removing most of the oil.",
+    "Once the pan is hot, add the egg with the onion and the potatoes.",
+    "After 7–8 minutes, the bottom part should be done. Put the dish over the pan and carefully turn it around so that the undone part rests on the dish. This is the most difficult step of the recipe. After that, put the pan on the fire again and slowly slide the mix into the pan to cook the other side.",
+    "After a couple of additional minutes, it should be done and ready to serve."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-tadka-dhal-spiced-lentil-curry-ii",
+   "page": "Cookbook:Tadka Dhal (Spiced Lentil Curry) II",
+   "title": "Tadka Dhal (Spiced Lentil Curry) II",
+   "cuisine": "기타",
+   "country": "인도",
+   "category": "Category:Indian recipes",
+   "revid": 4615201,
+   "revisionTime": "2026-02-03T02:38:04Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tadka_Dhal_(Spiced_Lentil_Curry)_II&oldid=4615201",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tadka_Dhal_(Spiced_Lentil_Curry)_II&action=history",
+   "servings": 2,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "½ cup moong dhal, washed",
+     "group": "Dhal"
+    },
+    {
+     "text": "2 cups water",
+     "group": "Dhal"
+    },
+    {
+     "text": "2–3 tablespoon cooking oil",
+     "group": "Seasoning"
+    },
+    {
+     "text": "3–4 tablespoon finely diced onion",
+     "group": "Seasoning"
+    },
+    {
+     "text": "2 cloves garlic, chopped",
+     "group": "Seasoning"
+    },
+    {
+     "text": "1 small sliver of ginger, chopped, or ¼ teaspoon ginger paste",
+     "group": "Seasoning"
+    },
+    {
+     "text": "4–5 curry leaves",
+     "group": "Seasoning"
+    },
+    {
+     "text": "¼ teaspoon mustard seed",
+     "group": "Seasoning"
+    },
+    {
+     "text": "¼ teaspoon cumin seed",
+     "group": "Seasoning"
+    },
+    {
+     "text": "¼ teaspoon fenugreek seed",
+     "group": "Seasoning"
+    },
+    {
+     "text": "¼ teaspoon of asafoetida (optional)",
+     "group": "Seasoning"
+    },
+    {
+     "text": "1–2 tomatoes, cut into eighths",
+     "group": "Seasoning"
+    },
+    {
+     "text": "1–2 green chillies, slit lengthwise",
+     "group": "Seasoning"
+    },
+    {
+     "text": "¼ teaspoon turmeric powder",
+     "group": "Seasoning"
+    },
+    {
+     "text": "¼ teaspoon red chilli (hot pepper) powder",
+     "group": "Seasoning"
+    },
+    {
+     "text": "1 pinch of salt (to taste)",
+     "group": "Seasoning"
+    }
+   ],
+   "steps": [
+    "Set the dhal and water in an open pot on moderate heat until quite mushy, adding water if it becomes dry and stirring occasionally. This may take 30 minutes to an hour. A pressure cooker may be used to speed up this part of the process; this should take about 10–12 minutes at 5 psi.",
+    "Heat the oil in a pan. Add mustard seed, standing well back (they tend to spatter).",
+    "Add cumin seed, fenugreek, curry leaves, green chillies and onions",
+    "Wait for the onions to turn translucent. Add garlic and ginger, turn the heat low until the garlic changes to a darker shade. Avoid caramelizing the garlic. Add turmeric, red chilli and asafoetida powder.",
+    "Throw in tomatoes, and wait for 2–3 minutes, letting the tomatoes fry in the hot oil. This lets the tomatoes pick up the flavors from the spices and also lets the oil-spice (tadka) mixture cool down, stopping the hot frying process that has chilli powder in it. Pour in the mushy dhal, addding salt to taste.",
+    "Simmer until the tomatoes become soft (5–10 minutes), stirring occasionally.",
+    "Serve with rice or chapatis."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-tiramisu",
+   "page": "Cookbook:Tiramisù",
+   "title": "Tiramisù",
+   "cuisine": "양식",
+   "country": "이탈리아",
+   "category": "Category:Italian recipes",
+   "revid": 4608624,
+   "revisionTime": "2025-12-23T08:52:47Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tiramis%C3%B9&oldid=4608624",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tiramis%C3%B9&action=history",
+   "servings": null,
+   "time": "15 minutes + 1 hour refrigeration",
+   "ingredients": [
+    {
+     "text": "4 egg whites"
+    },
+    {
+     "text": "2 egg yolks"
+    },
+    {
+     "text": "100 g (½ cup) white granulated sugar"
+    },
+    {
+     "text": "500 g (2 ½ cups) mascarpone cheese"
+    },
+    {
+     "text": "4 small coffee cups espresso coffee"
+    },
+    {
+     "text": "400 g of lady fingers (savoiardi) (or sponge cake)"
+    },
+    {
+     "text": "Unsweetened cocoa powder"
+    }
+   ],
+   "steps": [
+    "Make espresso coffee, and let it cool a bit.",
+    "Separate the egg yolks and the whites of two eggs in two bowls.",
+    "Beat sugar into the egg yolks.",
+    "Beat the mascarpone into the sweetened yolks.",
+    "Add two more egg whites to the other two and whip until they form stiff peaks.",
+    "Gently fold egg whites into mascarpone mixture.",
+    "Quickly dip both sides of the ladyfingers in the espresso.",
+    "Layer soaked ladyfingers and mascarpone in a large bowl or pan (start with fingers, finish with mascarpone).",
+    "Refrigerate for one hour or two.",
+    "Sprinkle unsweetened cocoa powder on top just before to serve."
+   ],
+   "notes": [
+    "Savoiardi are the traditional biscuits used with this recipe, rather than ladyfingers. Sponge cake can also be used.",
+    "It is common, but not in the original recipe, to use marsala wine (or brandy or cognac) or Amaretto di sarono with the coffee.",
+    "Cream can be used as an alternative to Mascarpone cheese. Whip 375–500 ml (¾–1 pint) of double cream (heavy cream) until stiff peaks form, then add the sugar and continue from step 2.",
+    "Full-fat cream cheese can be used as an alternative to mascarpone; add some cream to taste.",
+    "An Atkins friendly version of this recipe is also available.",
+    "The raw eggs in this recipe are not heated as part of the recipe. Using already pasteurized eggs, or pasteurizing the eggs while following the recipe, may help avoid health hazards like salmonella.",
+    "In this recipe the term \"ladyfingers\" refers to a kind of biscuit or cake, not to okra.",
+    "Whether thickening with egg whites or cream, ensure it is stiff before adding to the other ingredients; if it is not stiff, the tiramisu will not set properly."
+   ]
+  },
+  {
+   "id": "wb-tom-yum-gai",
+   "page": "Cookbook:Tom Yum Gai",
+   "title": "Tom Yum Gai",
+   "cuisine": "동남아",
+   "country": "태국",
+   "category": "Category:Thai recipes",
+   "revid": 4610516,
+   "revisionTime": "2026-01-04T23:51:32Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tom_Yum_Gai&oldid=4610516",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tom_Yum_Gai&action=history",
+   "servings": 4,
+   "time": "30 minutes",
+   "ingredients": [
+    {
+     "text": "400 grams (about 1 lb) boneless chicken meat, diced"
+    },
+    {
+     "text": "3 cups chicken stock"
+    },
+    {
+     "text": "100 grams (3.5 oz) straw mushrooms, halved"
+    },
+    {
+     "text": "6 cherry tomatoes"
+    },
+    {
+     "text": "1 fresh lemongrass stem, cut into short lengths"
+    },
+    {
+     "text": "2–3 kaffir lime leaves, torn"
+    },
+    {
+     "text": "3 tbsp Thai fish sauce"
+    },
+    {
+     "text": "4 tbsp fresh lime juice"
+    },
+    {
+     "text": "½ tsp sugar"
+    },
+    {
+     "text": "5–6 hot fresh Thai chilies, just broken with pestle"
+    }
+   ],
+   "steps": [
+    "Place the stock in a pot, add the lemongrass and kaffir lime leaves, and bring to boil over medium heat.",
+    "Add the chicken meat, mushroom, fish sauce, lime juice, and sugar; cook slowly and uncovered for 10 minutes. Do not stir.",
+    "Add the tomatoes and chilies and cook for 5 more minutes. Remove from heat.",
+    "Serve with steamed jasmine rice."
+   ],
+   "notes": []
+  },
+  {
+   "id": "wb-tonkatsu",
+   "page": "Cookbook:Tonkatsu",
+   "title": "Tonkatsu",
+   "cuisine": "일식",
+   "country": "일본",
+   "category": "Category:Japanese recipes",
+   "revid": 4633386,
+   "revisionTime": "2026-05-01T10:40:47Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tonkatsu&oldid=4633386",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tonkatsu&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "Soy sauce",
+     "group": "Sauce"
+    },
+    {
+     "text": "Sugar",
+     "group": "Sauce"
+    },
+    {
+     "text": "Worcestershire sauce",
+     "group": "Sauce"
+    },
+    {
+     "text": "Ketchup",
+     "group": "Sauce"
+    },
+    {
+     "text": "2 pork cutlets (boneless pork loin chop), about 1 cm thick",
+     "group": "Tonkatsu"
+    },
+    {
+     "text": "½ teaspoon kosher salt",
+     "group": "Tonkatsu"
+    },
+    {
+     "text": "⅛ teaspoon black pepper",
+     "group": "Tonkatsu"
+    },
+    {
+     "text": "1 egg (beaten)",
+     "group": "Tonkatsu"
+    },
+    {
+     "text": "2 tablespoons flour",
+     "group": "Tonkatsu"
+    },
+    {
+     "text": "½ cup panko (Japanese bread crumbs)",
+     "group": "Tonkatsu"
+    },
+    {
+     "text": "Vegetable oil for frying",
+     "group": "Tonkatsu"
+    }
+   ],
+   "steps": [
+    "Sauce: Combine the soy sauce, sugar, Worcestershire, and ketchup. Beat with fork until consistent.",
+    "Sauce: If desired, chill sauce for a half hour to thicken.",
+    "Tonkatsu: Pound pork with meat mallet until thin, perhaps ¼ inch (a little more than 0.5 cm) thick. To reduce splatter you should put the meat in an open ziplock bag.",
+    "Tonkatsu: Season pounded cutlets with salt and pepper on each side.",
+    "Tonkatsu: Put beaten egg, flour, and bread crumbs in separate shallow bowls.",
+    "Tonkatsu: Place pork in the flour, then egg, then crumbs (in that order) so that it is completely coated with each.",
+    "Tonkatsu: Heat oil in a frying pan to about ½ inch or 1.25 cm deep. Drop in crumbs to test when the oil is ready—the crumbs should float and sizzle.",
+    "Tonkatsu: Fry pork until deep golden or golden brown, most likely a for a few minutes on either side.",
+    "Tonkatsu: With a sharp knife cut pork into strips.",
+    "Tonkatsu: Serve with Japanese short grain rice and thinly shredded cabbage."
+   ],
+   "notes": [
+    "Pork can be substituted by chicken or beef.",
+    "Finished tonkatsu can be served as a topping to Japanese curry or simmered with egg and broth and served over rice as katsudon."
+   ]
+  },
+  {
+   "id": "wb-tzatziki",
+   "page": "Cookbook:Tzatziki",
+   "title": "Tzatziki",
+   "cuisine": "양식",
+   "country": "그리스",
+   "category": "Category:Greek recipes",
+   "revid": 4519035,
+   "revisionTime": "2025-06-21T17:20:31Z",
+   "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tzatziki&oldid=4519035",
+   "historyUrl": "https://en.wikibooks.org/w/index.php?title=Cookbook:Tzatziki&action=history",
+   "servings": null,
+   "time": "",
+   "ingredients": [
+    {
+     "text": "1½ cups yogurt"
+    },
+    {
+     "text": "4 cloves garlic, minced"
+    },
+    {
+     "text": "1 tablespoon dill (sub. ¼ tablespoon of tarragon if no dill is available)"
+    },
+    {
+     "text": "2 tablespoons olive oil"
+    },
+    {
+     "text": "4 tablespoons lemon juice (optional)"
+    },
+    {
+     "text": "2 small cucumbers, diced"
+    },
+    {
+     "text": "Salt"
+    },
+    {
+     "text": "White pepper, to taste (optional)"
+    }
+   ],
+   "steps": [
+    "Drain yogurt in a sieve or a cheesecloth for about 3 hours prior to using it.",
+    "Drain the cucumber and salt it to further remove moisture.",
+    "Combine yogurt, garlic, olive oil, and lemon juice in a bowl and cover and refrigerate for 1 hour or more.",
+    "After refrigerating, add dill and cucumber into bowl and mix with a whisk until smooth.",
+    "Add pepper and salt to taste."
+   ],
+   "notes": []
   }
  ]
 }

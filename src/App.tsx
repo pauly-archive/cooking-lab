@@ -202,7 +202,7 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
           </ul>
           {shown.length === 0 ? <p className="muted mt-3 text-sm">조건에 맞는 레시피가 없습니다.</p> : null}
           {pageCount>1?<div className="my-3 flex justify-center items-center gap-3"><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>이전</button><span className="text-sm">{currentPage+1} / {pageCount}</span><button className="btn btn-sm" disabled={currentPage===pageCount-1} onClick={()=>setPage(currentPage+1)}>다음</button></div>:null}
-          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피와 위키북스 레시피의 한국어 제목, 재료와 조리 순서의 한국어 번역, 검색용 분류는 이 사이트가 붙였습니다. 상세 화면에서 영문 원문을 함께 볼 수 있으며 사진은 사용하지 않습니다.</p><p className="faint text-xs">위키북스 레시피는 누구나 고칠 수 있는 문서라 옮긴 판 번호와 기여 기록을 함께 남기고, 한국어 번역도 원문과 같은 CC BY-SA 4.0 조건으로 공개합니다.</p></details>
+          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피와 위키북스 레시피의 한국어 제목, 재료와 조리 순서의 한국어 번역, 검색용 분류는 이 사이트가 붙였습니다. 상세 화면에서 영문 원문을 함께 볼 수 있으며 사진은 사용하지 않습니다.</p><p className="faint text-xs">위키북스 레시피는 누구나 고칠 수 있는 문서라 옮긴 판 번호와 기여 기록을 함께 남기고, 한국어 번역도 원문과 같은 CC BY-SA 4.0 조건으로 공개합니다. 한식은 위키북스 한식 분류의 레시피를 모두 옮겼고, 다른 나라 레시피는 재료와 순서가 온전한 것을 골랐습니다. 나라 태그는 위키북스 분류를 따릅니다.</p></details>
         </>
       )}
     </>
@@ -380,7 +380,7 @@ function RecipeDetailContent({
           </>
         }
       />
-      {r.id.startsWith('wb-')?<Note tone="warn">누구나 고칠 수 있는 위키북스 요리책의 레시피입니다. 이 사이트가 내용을 따로 검증하지 않았으니 재료 양과 익힘 정도는 직접 확인해 주세요. {r.translated?'영문 원문을 이 사이트가 한국어로 옮기면서 화씨 온도와 인치에는 미터법 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'원문이 바뀌어 번역을 다시 확인하는 동안 영문 원문을 보여 줍니다.'}</Note>:r.language==='en'?<Note>{r.translated?'영문 원자료를 이 사이트가 한국어로 옮겼습니다. 단위는 원자료의 미국식 컵과 술을 그대로 쓰고, 화씨 온도에는 섭씨 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.'}</Note>:null}
+      {r.id.startsWith('wb-')?<Note tone="warn">누구나 고칠 수 있는 위키북스 요리책의 레시피입니다. 이 사이트가 내용을 따로 검증하지 않았으니 재료 양과 익힘 정도는 직접 확인해 주세요. {r.translated?'영문 원문을 이 사이트가 한국어로 옮기면서 화씨 온도와 인치에는 미터법 어림값을 붙였습니다. 컵과 온스는 원문 단위 그대로이며 나라마다 크기가 다를 수 있습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'원문이 바뀌어 번역을 다시 확인하는 동안 영문 원문을 보여 줍니다.'}</Note>:r.language==='en'?<Note>{r.translated?'영문 원자료를 이 사이트가 한국어로 옮겼습니다. 단위는 원자료의 미국식 컵과 술을 그대로 쓰고, 화씨 온도에는 섭씨 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.'}</Note>:null}
       {r.prepTime||r.cookTime||r.totalTime||r.servingSize?<div className="flex flex-wrap gap-4 border-y border-[var(--border)] py-2 my-3 text-sm">{r.prepTime?<span>준비 {r.prepTime}</span>:null}{r.cookTime?<span>조리 {r.cookTime}</span>:null}{r.totalTime?<span>전체 {r.totalTime}</span>:null}{r.servingSize?<span>1회 제공량 {r.servingSize}</span>:null}</div>:null}
       <IngredientChips list={r.ingredients} cuisine={r.cuisine} />
       {r.dishId ? <p className="mt-1 text-xs"><Link className="link" to={`/dishes?id=${r.dishId}`}>요리 사전에서 이 요리 보기</Link></p> : null}

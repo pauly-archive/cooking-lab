@@ -52,7 +52,7 @@ const international: Recipe[] = nih.recipes.map(r=>({
 }));
 
 /** scripts/fetch-wikibooks-recipes.mjs 가 만든 원문 한 건 */
-type WikiSource = WikiRecipe & { id: string; page: string; title: string; revid: number; revisionTime: string; url: string; historyUrl: string };
+type WikiSource = WikiRecipe & { id: string; page: string; title: string; cuisine?: Cuisine; country?: string; category?: string; revid: number; revisionTime: string; url: string; historyUrl: string };
 export type WikiTranslation = { revid: number; title: string; dish?: string; time?: string; tags: string[]; g?: Record<string, string>; i: string[]; s: string[]; n: string[] };
 const wikiTranslations = wbKo.recipes as Record<string, WikiTranslation | undefined>;
 
@@ -71,7 +71,9 @@ export function wikibooksRecipe(r: WikiSource, t: WikiTranslation | undefined = 
   const ok = !!t && t.revid === r.revid && t.i.length === r.ingredients.length && t.s.length === r.steps.length && t.n.length === r.notes.length;
   const base = {
     id: r.id, title: t?.title ?? r.title, originalTitle: r.title, servings: r.servings ?? 0,
-    tags: t?.tags ?? [], memo: '', fav: false, createdAt: wb.source.fetchedAt, cuisine: '한식' as const,
+    // 나라 태그는 위키북스 분류에서 붙입니다. 한식은 요리 종류로 이미 구분되므로 붙이지 않습니다
+    tags: [...(r.country && r.country !== '한국' ? [r.country] : []), ...(t?.tags ?? [])],
+    memo: '', fav: false, createdAt: wb.source.fetchedAt, cuisine: r.cuisine ?? '한식',
     source: wb.source.name, sourceUrl: r.url, historyUrl: r.historyUrl, sourceLicense: wb.source.license, licenseUrl: wb.source.licenseUrl,
     language: 'en' as const,
     ...(t?.dish ? { dishId: t.dish } : {}),

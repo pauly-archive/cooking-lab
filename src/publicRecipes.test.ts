@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PUBLIC_RECIPES, PUBLIC_SOURCE, NIH_SOURCE, isPublicId } from './publicRecipes';
-import { isRecipe } from './recipes';
+import { isCuisine, isRecipe } from './recipes';
 
 describe('공개 레시피', () => {
   it('출처와 이용 조건이 붙어 있습니다', () => {
@@ -80,17 +80,16 @@ describe('첫 화면용 출처 정보', () => {
   });
 });
 
-describe('위키북스 한식 레시피', () => {
-  it('8개 모두 판 번호가 맞는 번역을 쓰고 출처 표시를 갖춥니다', async () => {
+describe('위키북스 레시피', () => {
+  it('모두 판 번호가 맞는 번역을 쓰고 출처 표시를 갖춥니다', async () => {
     const { PUBLIC_RECIPES } = await import('./publicRecipes');
     const wb = PUBLIC_RECIPES.filter((r) => r.id.startsWith('wb-'));
-    expect(wb).toHaveLength(8);
+    expect(wb).toHaveLength(42);
     for (const r of wb) {
       expect(isRecipe(r)).toBe(true);
       expect(isPublicId(r.id)).toBe(true);
       expect(r.translated).toBe(true);
       expect(r.title).toMatch(/[가-힣]/);
-      expect(r.cuisine).toBe('한식');
       expect(r.sourceLicense).toBe('CC BY-SA 4.0');
       expect(r.licenseUrl).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
       expect(r.sourceUrl).toMatch(/^https:\/\/en\.wikibooks\.org\/w\/index\.php\?title=Cookbook:.+&oldid=\d+$/);
@@ -98,9 +97,31 @@ describe('위키북스 한식 레시피', () => {
       expect(r.attribution).toContain('위키북스 기여자');
       expect(r.attribution).toContain(r.sourceUrl!.split('oldid=')[1] + '판');
       expect(r.ingredients.every((i) => /[가-힣]/.test(i.name) && !!i.original && !i.name.includes('|'))).toBe(true);
+      expect(r.ingredients.every((i) => !i.group || /[가-힣]/.test(i.group))).toBe(true);
       expect(r.originalSteps).toHaveLength(r.steps.length);
       expect(r.notes?.length ?? 0).toBe(r.originalNotes?.length ?? 0);
+      expect([r.title, ...r.steps, ...(r.notes ?? []), ...r.ingredients.map((i) => i.name)].join(' ')).not.toMatch(/[·・]/);
     }
+  });
+  it('요리 종류와 나라 태그는 위키북스 분류를 따릅니다', async () => {
+    const { PUBLIC_RECIPES } = await import('./publicRecipes');
+    const { default: data } = await import('./data/wikibooks-recipes.json');
+    const count: Record<string, number> = {};
+    for (const src of data.recipes) {
+      const r = PUBLIC_RECIPES.find((x) => x.id === src.id)!;
+      expect(isCuisine(src.cuisine)).toBe(true);
+      expect(data.source.categories).toContain(src.category);
+      expect(r.cuisine).toBe(src.cuisine);
+      if (src.country === '한국') expect(r.tags).not.toContain('한국');
+      else expect(r.tags[0]).toBe(src.country);
+      count[r.cuisine!] = (count[r.cuisine!] ?? 0) + 1;
+    }
+    expect(count).toEqual({ 한식: 8, 일식: 4, 중식: 4, 동남아: 8, 양식: 13, 기타: 5 });
+  });
+  it('이미 있는 NIH 레시피와 같은 요리는 넣지 않습니다', async () => {
+    const { default: data } = await import('./data/wikibooks-recipes.json');
+    const pages = data.recipes.map((r) => r.page).join(' ');
+    expect(pages).not.toMatch(/Summer Rolls|Adobo|Minestrone/);
   });
   it('양이 숫자와 단위뿐이면 인분에 맞춰 바꾸고, 범위는 글로 둡니다', async () => {
     const { PUBLIC_RECIPES } = await import('./publicRecipes');
