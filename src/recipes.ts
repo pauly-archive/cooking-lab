@@ -12,6 +12,8 @@ export interface Ingredient {
   /** 원문에 함께 적힌 어림 양. 예: 3/4모 */
   note?: string;
   group?: string;
+  /** 번역한 공개 레시피의 영문 원문 재료명 */
+  original?: string;
 }
 
 /** 요리 종류. 재료 태그 색을 정합니다 */
@@ -46,6 +48,9 @@ export interface Recipe {
   sourceBook?: string;
   originalTitle?: string;
   language?: 'en';
+  /** 영문 원자료를 이 사이트가 한국어로 옮겼으면 true. 원문 단계는 originalSteps 에 둡니다 */
+  translated?: boolean;
+  originalSteps?: string[];
   prepTime?: string;
   cookTime?: string;
   servingSize?: string;
@@ -134,8 +139,21 @@ const ingredientAliases: [string, RegExp][] = [
 export const koreanIngredientKeywords = (name: string) => ingredientAliases.filter(([,re])=>re.test(name)).map(([k])=>k);
 const queryWords = (query: string) => [...new Set(query.toLowerCase().split(/[,\s]+/).map(w=>w.trim()).filter(Boolean))];
 export function matchesIngredient(i: Ingredient, word: string): boolean {
-  return i.name.toLowerCase().includes(word.toLowerCase()) || koreanIngredientKeywords(i.name).includes(word);
+  const w = word.toLowerCase();
+  return i.name.toLowerCase().includes(w) || (i.original ?? '').toLowerCase().includes(w) || koreanIngredientKeywords(i.original ?? i.name).includes(word);
 }
+
+/** 원자료의 미국식 단위 약어를 한국어로 보여 줍니다. 양은 바꾸지 않습니다 */
+const UNIT_KO: Record<string, string> = { C: '컵', c: '컵', cup: '컵', cups: '컵', Tbsp: '큰술', tbsp: '큰술', T: '큰술', tsp: '작은술', t: '작은술', oz: '온스', lb: '파운드', lbs: '파운드' };
+export const unitLabel = (unit: string) => UNIT_KO[unit] ?? unit;
+
+/** 글 속 화씨 온도 뒤에 섭씨 어림값을 붙입니다. 예: 350 °F → 350 °F, 약 177 °C */
+export function withCelsius(text: string): string {
+  return text.replace(/(\d+)\s*[°º]\s*F\b/g, (_, f: string) => `${f} °F, 약 ${Math.round(((Number(f) - 32) * 5) / 9)} °C`);
+}
+
+/** 재료 태그에는 쉼표 앞의 짧은 이름만 씁니다 */
+export const shortName = (name: string) => name.split(/[,:]/)[0].trim();
 export function ingredientMatches(r: Recipe, query: string) {
   const words=queryWords(query);
   return { matched: words.filter(w=>r.ingredients.some(i=>matchesIngredient(i,w))).length, total:words.length };

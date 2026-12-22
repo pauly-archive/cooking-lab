@@ -69,3 +69,15 @@ it('영어 원문 재료를 한국어로 검색하고 일부 일치를 수치로
   expect(ingredientMatches(recipe,'마늘, 감자')).toEqual({matched:1,total:2});
   expect(koreanIngredientKeywords('fresh salmon')).toContain('연어');
 });
+
+describe('영문 원자료 표시 도우미', () => {
+  it('단위와 온도와 짧은 이름을 바꿉니다', async () => {
+    const { unitLabel, withCelsius, shortName, matchesIngredient } = await import('./recipes');
+    expect(unitLabel('C')).toBe('컵'); expect(unitLabel('Tbsp')).toBe('큰술'); expect(unitLabel('tsp')).toBe('작은술'); expect(unitLabel('개')).toBe('개');
+    expect(withCelsius('오븐을 350 °F로 예열합니다.')).toBe('오븐을 350 °F, 약 177 °C로 예열합니다.');
+    expect(withCelsius('최소 165 °F가')).toBe('최소 165 °F, 약 74 °C가');
+    expect(shortName('양파, 다진 것')).toBe('양파');
+    expect(matchesIngredient({ name: '닭가슴살, 채 썬 것', amount: 1, unit: '', original: 'chicken breast' }, 'chicken')).toBe(true);
+    expect(matchesIngredient({ name: '닭가슴살, 채 썬 것', amount: 1, unit: '', original: 'chicken breast' }, '닭고기')).toBe(true);
+  });
+});

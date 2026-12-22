@@ -22,7 +22,10 @@ import {
   matchesText,
   parseIngredientLine,
   scaleIngredients,
+  shortName,
   toMl,
+  unitLabel,
+  withCelsius,
   US_LABEL_ML,
   type CookLog,
   type Recipe,
@@ -184,7 +187,7 @@ function RecipeList({ recipes, logs, toggleFav }: { recipes: Recipe[]; logs: Coo
           </ul>
           {shown.length === 0 ? <p className="muted mt-3 text-sm">조건에 맞는 레시피가 없습니다.</p> : null}
           {pageCount>1?<div className="my-3 flex justify-center items-center gap-3"><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>이전</button><span className="text-sm">{currentPage+1} / {pageCount}</span><button className="btn btn-sm" disabled={currentPage===pageCount-1} onClick={()=>setPage(currentPage+1)}>다음</button></div>:null}
-          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피의 한국어 제목과 검색용 분류는 이 사이트가 붙였습니다. 재료와 조리 방법은 영문 원자료이며 사진은 사용하지 않습니다.</p></details>
+          <details className="more mt-4"><summary>공개 자료 출처</summary>{PUBLIC_SOURCES.map(p=><p className="faint text-xs mt-2" key={p.name}><TextLink to={p.url}>{p.name}</TextLink>, {p.license}</p>)}<p className="faint text-xs">NIH 레시피의 한국어 제목, 재료와 조리 순서의 한국어 번역, 검색용 분류는 이 사이트가 붙였습니다. 상세 화면에서 영문 원문을 함께 볼 수 있으며 사진은 사용하지 않습니다.</p></details>
         </>
       )}
     </>
@@ -311,6 +314,7 @@ function RecipeDetailContent({
   const [note, setNote] = useState('');
   const [prepared,setPrepared]=useState<number[]>([]);
   const [completed,setCompleted]=useState<number[]>([]);
+  const [showOriginal,setShowOriginal]=useState(false);
   if (!r) return <NotFound />;
   const target = servings ?? r.servings;
   const scaled = scaleIngredients(r.ingredients, r.servings, target);
@@ -360,7 +364,7 @@ function RecipeDetailContent({
           </>
         }
       />
-      {r.language==='en'?<Note>제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.</Note>:null}
+      {r.language==='en'?<Note>{r.translated?'영문 원자료를 이 사이트가 한국어로 옮겼습니다. 단위는 원자료의 미국식 컵과 술을 그대로 쓰고, 화씨 온도에는 섭씨 어림값을 붙였습니다. 원문은 아래 버튼으로 볼 수 있습니다.':'제목은 한국어로 표시합니다. 조리 순서와 재료의 세부 내용은 원자료인 영문으로 제공합니다. 수량을 확인할 수 없는 항목은 원래 문구로 남깁니다.'}</Note>:null}
       {r.prepTime||r.cookTime||r.servingSize?<div className="flex flex-wrap gap-4 border-y border-[var(--border)] py-2 my-3 text-sm">{r.prepTime?<span>준비 {r.prepTime}</span>:null}{r.cookTime?<span>조리 {r.cookTime}</span>:null}{r.servingSize?<span>1회 제공량 {r.servingSize}</span>:null}</div>:null}
       <IngredientChips list={r.ingredients} cuisine={r.cuisine} />
       {r.tags.length ? (
@@ -396,18 +400,18 @@ function RecipeDetailContent({
               <li key={k} className="border-b border-[var(--border)] py-1">
                 {i.group && i.group!==scaled[k-1]?.group?<p className="h3 mb-1">{i.group}</p>:null}
                 <label className="flex items-start gap-2 cursor-pointer"><input type="checkbox" className="mt-1 shrink-0" checked={prepared.includes(k)} onChange={e=>setPrepared(v=>e.target.checked?[...v,k]:v.filter(x=>x!==k))}/>
-                  <span className="min-w-0 flex-1">{i.name}{r.language==='en'&&koreanIngredientKeywords(i.name).length?<span className="faint block text-xs">{koreanIngredientKeywords(i.name).join(', ')}</span>:null}</span>
-                  <span className="muted text-right shrink-0">{i.amount === null ? '' : `${formatAmount(i.amount)} ${i.unit}`}{i.note && target === r.servings ? ` (${i.note})` : ''}</span>
+                  <span className="min-w-0 flex-1">{i.name}{showOriginal&&i.original?<span className="faint block text-xs">{i.original}</span>:r.language==='en'&&!r.translated&&koreanIngredientKeywords(i.name).length?<span className="faint block text-xs">{koreanIngredientKeywords(i.name).join(', ')}</span>:null}</span>
+                  <span className="muted text-right shrink-0">{i.amount === null ? '' : `${formatAmount(i.amount)} ${unitLabel(i.unit)}`}{i.note && target === r.servings ? ` (${i.note})` : ''}</span>
                 </label>
               </li>
             ))}
           </ul>
         </Section>
         <Section title="순서">
-          <div className="mb-2 flex items-center justify-between gap-2"><p className="faint text-xs">완료한 단계 {completed.length}/{r.steps.length}개</p><button className="btn btn-sm" type="button" onClick={()=>{setPrepared([]);setCompleted([]);}}>체크 초기화</button></div>
+          <div className="mb-2 flex items-center justify-between gap-2"><p className="faint text-xs">완료한 단계 {completed.length}/{r.steps.length}개</p><div className="flex gap-1">{r.translated?<button className="btn btn-sm" type="button" aria-pressed={showOriginal} onClick={()=>setShowOriginal(v=>!v)}>{showOriginal?'원문 숨기기':'원문 보기'}</button>:null}<button className="btn btn-sm" type="button" onClick={()=>{setPrepared([]);setCompleted([]);}}>체크 초기화</button></div></div>
           <ol className="space-y-2 text-sm leading-6">
             {r.steps.map((s, k) => (
-              <li key={k} className="border-b border-[var(--border)] py-2"><label className="flex gap-2 items-start cursor-pointer"><input type="checkbox" className="mt-1.5 shrink-0" checked={completed.includes(k)} onChange={e=>setCompleted(v=>e.target.checked?[...v,k]:v.filter(x=>x!==k))}/><span>{k+1}. {s}</span></label></li>
+              <li key={k} className="border-b border-[var(--border)] py-2"><label className="flex gap-2 items-start cursor-pointer"><input type="checkbox" className="mt-1.5 shrink-0" checked={completed.includes(k)} onChange={e=>setCompleted(v=>e.target.checked?[...v,k]:v.filter(x=>x!==k))}/><span>{k+1}. {withCelsius(s)}{showOriginal&&r.originalSteps?.[k]?<span className="faint block text-xs">{r.originalSteps[k]}</span>:null}</span></label></li>
             ))}
           </ol><p className="faint mt-2 text-xs">조리 체크는 현재 화면에서만 유지합니다.</p>
           {r.tip ? <Note>{r.tip}</Note> : null}
@@ -552,7 +556,7 @@ function IngredientChips({ list, cuisine = '기타' }: { list: Ingredient[]; cui
       <span className={`ing ${CUISINE_CLASS[cuisine]} font-medium`}>{cuisine}</span>
       {list.map((i, k) => (
         <span key={k} className={`ing ${CUISINE_CLASS[cuisine]}`}>
-          {i.name}
+          {shortName(i.name)}
         </span>
       ))}
     </div>
