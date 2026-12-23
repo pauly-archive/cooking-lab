@@ -3,6 +3,8 @@ import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams 
 import { DishesPage } from './DishesPage';
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
+import { ShoppingPage } from './ShoppingPage';
+import { addItems, isShoppingItem, itemsFromRecipe, type ShoppingItem } from './shopping';
 import { startAutoSync } from './sync';
 import { isArrayOf, isStr, newId, useStored } from './store';
 import { PUBLIC_SOURCE, PUBLIC_SOURCES, isPublicId, sourceShort } from './publicSources';
@@ -37,6 +39,7 @@ const NAV = [
   { to: '/', label: '레시피' },
   { to: '/new', label: '새 레시피' },
   { to: '/log', label: '요리 기록' },
+  { to: '/shopping', label: '장보기' },
   { to: '/dishes', label: '요리 사전' },
   { to: '/units', label: '계량' },
   { to: '/login', label: '로그인' },
@@ -50,6 +53,7 @@ export function App() {
   const [recipes, setRecipes] = useStored<Recipe[]>('recipes', [], isArrayOf(isRecipe));
   const [logs, setLogs] = useStored<CookLog[]>('logs', [], isArrayOf(isLog));
   const [favPublic, setFavPublic] = useStored<string[]>('fav-public', [], isArrayOf(isStr));
+  const [shopping, setShopping] = useStored<ShoppingItem[]>('shopping', [], isArrayOf(isShoppingItem));
   // 공개 레시피는 읽기 전용이고 크기가 커서 첫 화면과 따로 불러옵니다. 즐겨찾기만 따로 저장합니다
   const [publicRecipes, setPublicRecipes] = useState<Recipe[] | null>(null);
   const [publicFailed, setPublicFailed] = useState(false);
@@ -71,6 +75,13 @@ export function App() {
       : setRecipes((list) => list.map((x) => (x.id === id ? { ...x, fav: !x.fav } : x)));
   const addLog = (l: CookLog) => setLogs((list) => [l, ...list]);
   const removeLog = (id: string) => setLogs((list) => list.filter((l) => l.id !== id));
+  /** 담은 개수를 돌려줍니다. 아직 사지 않은 같은 재료는 다시 담지 않습니다 */
+  const addShopping = (items: Omit<ShoppingItem, 'id'>[]) => {
+    const next = addItems(shopping, items, newId);
+    if (next.added) setShopping(next.list);
+    return next.added;
+  };
+  const recipeIds = useMemo(() => new Set(all.map((r) => r.id)), [all]);
 
   return (
     <Layout title="Cooking Lab" nav={NAV}>
@@ -78,9 +89,10 @@ export function App() {
       <Routes>
         <Route path="/" element={waiting ?? <RecipeList recipes={all} logs={logs} toggleFav={toggleFav} />} />
         <Route path="/new" element={<RecipeForm onSave={upsert} />} />
-        <Route path="/r/:id" element={waiting ?? <RecipeDetail recipes={all} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} copy={upsert} />} />
+        <Route path="/r/:id" element={waiting ?? <RecipeDetail recipes={all} logs={logs} toggleFav={toggleFav} remove={remove} addLog={addLog} copy={upsert} addShopping={addShopping} />} />
         <Route path="/r/:id/edit" element={<EditRoute recipes={recipes} onSave={upsert} />} />
         <Route path="/log" element={waiting ?? <LogPage recipes={all} logs={logs} removeLog={removeLog} />} />
+        <Route path="/shopping" element={<ShoppingPage items={shopping} setItems={setShopping} recipeIds={recipeIds} />} />
         <Route path="/dishes" element={<DishesPage recipes={all} />} />
         <Route path="/units" element={<UnitsPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -313,6 +325,7 @@ function RecipeDetailContent({
   remove,
   addLog,
   copy,
+  addShopping,
 }: {
   recipes: Recipe[];
   logs: CookLog[];
@@ -320,6 +333,7 @@ function RecipeDetailContent({
   remove: (id: string) => void;
   addLog: (l: CookLog) => void;
   copy: (r: Recipe) => void;
+  addShopping: (items: Omit<ShoppingItem, 'id'>[]) => number;
 }) {
   const { id } = useParams();
   const nav = useNavigate();
@@ -331,6 +345,7 @@ function RecipeDetailContent({
   const [prepared,setPrepared]=useState<number[]>([]);
   const [completed,setCompleted]=useState<number[]>([]);
   const [showOriginal,setShowOriginal]=useState(false);
+  const [shopMessage,setShopMessage]=useState('');
   if (!r) return <NotFound />;
   const target = servings ?? r.servings;
   const scaled = scaleIngredients(r.ingredients, r.servings, target);
@@ -412,7 +427,22 @@ function RecipeDetailContent({
           }
         >
           {target !== r.servings ? <p className="faint mb-2 text-xs">원래 {r.servings}인분 기준에서 바꾼 양입니다. 수량을 나누기 어려운 재료는 원문 그대로 표시합니다.</p> : null}
-          <p className="faint mb-2 text-xs">준비한 재료 {prepared.length}/{scaled.length}개</p>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="faint text-xs">준비한 재료 {prepared.length}/{scaled.length}개</p>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                const items = itemsFromRecipe(r, scaled, prepared, today());
+                if (!items.length) { setShopMessage('준비하지 않은 재료가 없습니다.'); return; }
+                const added = addShopping(items);
+                setShopMessage(added ? `장보기에 ${added}개를 담았습니다. 준비했다고 체크한 재료는 뺐습니다.` : '이미 장보기에 담긴 재료입니다.');
+              }}
+            >
+              장보기에 담기
+            </button>
+          </div>
+          {shopMessage ? <p className="faint mb-2 text-xs" role="status">{shopMessage} <Link className="link" to="/shopping">장보기 보기</Link></p> : null}
           <ul className="space-y-1 text-sm">
             {scaled.map((i, k) => (
               <li key={k} className="border-b border-[var(--border)] py-1">
@@ -565,6 +595,7 @@ function About() {
           <li>이름, 태그, 가진 재료로 찾기와 즐겨찾기</li>
           <li>인분에 맞춰 재료 양 바꾸기</li>
           <li>요리 기록과 평점</li>
+          <li>레시피 재료를 장보기 목록에 담고 산 것을 체크하기</li>
           <li>계량 단위 환산</li>
           <li>기록 파일로 내보내기와 불러오기</li>
           <li>공개 레시피 둘러보기. 식품의약품안전처, 미국 NHLBI, 위키북스 요리책 자료입니다</li>
