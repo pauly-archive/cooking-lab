@@ -19,12 +19,17 @@ describe('요리 사전 자료', () => {
       expect(d.image.author.trim()).not.toBe('');
     }
   });
-  it('항목마다 나라가 있고 서른다섯 나라에 고루 항목이 있습니다', () => {
+  it('항목마다 나라가 있고 예순아홉 나라에 고루 항목이 있습니다', () => {
     const names = data.source.countries.map((c) => c.name);
     expect(names).toEqual([
-      '한국', '일본', '중국', '대만', '태국', '베트남', '인도네시아', '필리핀', '말레이시아', '인도', '이란', '튀르키예', '아르메니아',
-      '이탈리아', '스페인', '포르투갈', '그리스', '프랑스', '독일', '오스트리아', '스위스', '영국', '스웨덴', '핀란드',
-      '폴란드', '헝가리', '우크라이나', '벨라루스', '러시아', '미국', '멕시코', '브라질', '페루', '칠레', '이집트',
+      '한국', '일본', '중국', '대만', '태국', '베트남', '인도네시아', '필리핀', '말레이시아', '싱가포르', '라오스', '미얀마',
+      '인도', '이란', '파키스탄', '아프가니스탄', '우즈베키스탄', '카자흐스탄', '키르기스스탄',
+      '튀르키예', '아르메니아', '조지아', '아제르바이잔', '레바논', '시리아', '팔레스타인', '키프로스',
+      '이탈리아', '스페인', '포르투갈', '그리스', '세르비아', '프랑스', '독일', '오스트리아', '스위스', '벨기에', '네덜란드',
+      '영국', '스웨덴', '핀란드', '노르웨이', '덴마크', '리투아니아', '에스토니아',
+      '폴란드', '헝가리', '우크라이나', '벨라루스', '러시아', '체코', '루마니아', '불가리아', '슬로바키아',
+      '미국', '캐나다', '멕시코', '브라질', '페루', '칠레', '아르헨티나', '콜롬비아', '베네수엘라',
+      '이집트', '모로코', '알제리', '튀니지', '나이지리아', '에티오피아',
     ]);
     for (const d of data.dishes) {
       expect(d.countries.length).toBeGreaterThan(0);
@@ -32,11 +37,11 @@ describe('요리 사전 자료', () => {
     }
     const count = (name: string) => data.dishes.filter((d) => d.countries.includes(name)).length;
     expect(count('한국')).toBeGreaterThanOrEqual(369);
-    for (const name of names) expect(count(name)).toBeGreaterThanOrEqual(20);
+    for (const name of names) expect(count(name)).toBeGreaterThanOrEqual(10);
   });
   it('나라마다 지역이 있고 같은 지역 나라는 붙어 있습니다', () => {
     const regions = data.source.countries.map((c) => c.region);
-    for (const r of regions) expect(r).toMatch(/^(동|동남|남|서)아시아$|^(남|서|북|동)유럽$|^북아메리카$|^라틴아메리카와 카리브$|^북아프리카$/);
+    for (const r of regions) expect(r).toMatch(/^(동|동남|남|중앙|서)아시아$|^(남|서|북|동)유럽$|^북아메리카$|^라틴아메리카와 카리브$|^(북|사하라 이남 )아프리카$/);
     const order = regions.filter((r, i) => r !== regions[i - 1]);
     expect(new Set(order).size).toBe(order.length);
     expect(countryGroups(data as DishData).map((g) => g.region)).toEqual(order);
@@ -46,8 +51,14 @@ describe('요리 사전 자료', () => {
     const ids = new Set(data.dishes.map((d) => d.id));
     for (const id of ['Q13577382', 'Q12599371', 'Q871311', 'Q525586']) expect(ids.has(id)).toBe(false);
     // 요리가 아니거나 한 나라 요리로 보기 어려워 뺀 항목
-    const excluded = ['Q15645384', 'Q7540', 'Q578307', 'Q10286140', 'Q28165', 'Q208021', 'Q83124', 'Q10261845', 'Q57271754', 'Q873761', 'Q231458', 'Q495857', 'Q743144', 'Q10357458', 'Q1329680', 'Q891922', 'Q11108995', 'Q3816761', 'Q185583', 'Q195', 'Q625825', 'Q97371416', 'Q217446', 'Q1255306', 'Q5254978', 'Q1788872', 'Q13266', 'Q856330', 'Q13317', 'Q173265'];
+    const excluded = ['Q15645384', 'Q7540', 'Q578307', 'Q10286140', 'Q28165', 'Q208021', 'Q83124', 'Q10261845', 'Q57271754', 'Q873761', 'Q231458', 'Q495857', 'Q743144', 'Q10357458', 'Q1329680', 'Q891922', 'Q11108995', 'Q3816761', 'Q185583', 'Q195', 'Q625825', 'Q97371416', 'Q217446', 'Q1255306', 'Q5254978', 'Q1788872', 'Q13266', 'Q856330', 'Q13317', 'Q173265', 'Q3215980', 'Q215348', 'Q348229'];
     for (const id of excluded) expect(ids.has(id)).toBe(false);
+  });
+  it('훼손된 위키데이터 설명은 싣지 않습니다', () => {
+    const d = data.dishes.find((x) => x.id === 'Q3359952');
+    expect(d?.countries).toEqual(['베네수엘라']);
+    expect(d?.desc).toBe('');
+    expect(d?.descEn ?? '').toBe('');
   });
   it('직접 적힌 나라를 앞세우고 넓은 상위 항목이나 뺀 항목의 나라는 물려받지 않습니다', () => {
     const countries = new Map(data.dishes.map((d) => [d.id, d.countries]));
@@ -58,6 +69,8 @@ describe('요리 사전 자료', () => {
     expect(countries.get('Q119496294')).not.toContain('프랑스');
     // 사전에서 뺀 사탕 아래의 옥춘당
     expect(countries.get('Q28701751')).toEqual(['한국']);
+    // 이탈리아 요리로 적힌 피자 아래에 있지만 원산지가 캐나다인 하와이안 피자
+    expect(countries.get('Q590076')).toEqual(['캐나다']);
   });
 });
 

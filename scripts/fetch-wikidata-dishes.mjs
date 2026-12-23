@@ -12,9 +12,10 @@ const FOOD = 'Q2095';
 const DISH = 'Q746549';
 /**
  * 나라마다 위키데이터의 그 나라 요리 항목과 원산지로 쓰는 나라 항목입니다. ID는 영어 이름과 나라 속성으로 확인했습니다.
- * 러시아 요리 항목은 나라 속성이 비어 있어 영어 이름 Russian cuisine 으로 확인했습니다. 영국은 잉글랜드, 스코틀랜드, 웨일스, 북아일랜드가 원산지인 요리도 받습니다.
+ * 러시아와 모로코 요리 항목은 나라 속성이 비어 있어 영어 이름 Russian cuisine, Moroccan cuisine 으로 확인했습니다. 영국은 잉글랜드, 스코틀랜드, 웨일스, 북아일랜드가 원산지인 요리도 받습니다.
+ * 팔레스타인은 팔레스타인국과 팔레스타인 지역이 원산지인 요리를 받습니다. 덴마크와 네덜란드는 그린란드나 아루바까지 아우르는 왕국 항목 Q756617, Q29999 가 아니라 나라 항목 Q35, Q55 를 원산지로 씁니다.
  * 원산지 질의는 한국만 음식 전체를 받고, 다른 나라는 와인, 올리브 품종, 농산물 같은 항목이 많아 요리 분류에 속하는 항목만 받습니다.
- * 나라는 한국어 이름이 한글로 적힌 요리가 20개 이상인 곳만 넣습니다. region 은 유엔 통계국 M49 지역 구분이고 대만은 M49 표에 따로 없어 중국과 같은 동아시아에 둡니다.
+ * 나라는 한국어 이름이 한글로 적힌 요리가 10개 이상인 곳만 넣습니다. region 은 유엔 통계국 M49 지역 구분이고 대만은 M49 표에 따로 없어 중국과 같은 동아시아에 둡니다.
  * min 은 질의가 잘못됐을 때 알아채려는 최소 후보 수입니다.
  */
 const COUNTRIES = [
@@ -27,32 +28,66 @@ const COUNTRIES = [
   { name: '인도네시아', region: '동남아시아', cuisine: 'Q787497', origin: ['Q252'], originClass: DISH, min: 50 },
   { name: '필리핀', region: '동남아시아', cuisine: 'Q1520796', origin: ['Q928'], originClass: DISH, min: 20 },
   { name: '말레이시아', region: '동남아시아', cuisine: 'Q772247', origin: ['Q833'], originClass: DISH, min: 20 },
+  { name: '싱가포르', region: '동남아시아', cuisine: 'Q136726', origin: ['Q334'], originClass: DISH, min: 10 },
+  { name: '라오스', region: '동남아시아', cuisine: 'Q1372774', origin: ['Q819'], originClass: DISH, min: 5 },
+  { name: '미얀마', region: '동남아시아', cuisine: 'Q1187275', origin: ['Q836'], originClass: DISH, min: 5 },
   { name: '인도', region: '남아시아', cuisine: 'Q192087', origin: ['Q668'], originClass: DISH, min: 30 },
   { name: '이란', region: '남아시아', cuisine: 'Q1342397', origin: ['Q794'], originClass: DISH, min: 30 },
+  { name: '파키스탄', region: '남아시아', cuisine: 'Q1089120', origin: ['Q843'], originClass: DISH, min: 10 },
+  { name: '아프가니스탄', region: '남아시아', cuisine: 'Q383096', origin: ['Q889'], originClass: DISH, min: 5 },
+  { name: '우즈베키스탄', region: '중앙아시아', cuisine: 'Q1640414', origin: ['Q265'], originClass: DISH, min: 10 },
+  { name: '카자흐스탄', region: '중앙아시아', cuisine: 'Q388672', origin: ['Q232'], originClass: DISH, min: 5 },
+  { name: '키르기스스탄', region: '중앙아시아', cuisine: 'Q5361328', origin: ['Q813'], originClass: DISH, min: 5 },
   { name: '튀르키예', region: '서아시아', cuisine: 'Q654493', origin: ['Q43'], originClass: DISH, min: 60 },
   { name: '아르메니아', region: '서아시아', cuisine: 'Q684343', origin: ['Q399'], originClass: DISH, min: 20 },
+  { name: '조지아', region: '서아시아', cuisine: 'Q1199026', origin: ['Q230'], originClass: DISH, min: 10 },
+  { name: '아제르바이잔', region: '서아시아', cuisine: 'Q1996684', origin: ['Q227'], originClass: DISH, min: 10 },
+  { name: '레바논', region: '서아시아', cuisine: 'Q929239', origin: ['Q822'], originClass: DISH, min: 5 },
+  { name: '시리아', region: '서아시아', cuisine: 'Q4119264', origin: ['Q858'], originClass: DISH, min: 5 },
+  { name: '팔레스타인', region: '서아시아', cuisine: 'Q1154594', origin: ['Q219060', 'Q23792'], originClass: DISH, min: 5 },
+  { name: '키프로스', region: '서아시아', cuisine: 'Q245932', origin: ['Q229'], originClass: DISH, min: 5 },
   { name: '이탈리아', region: '남유럽', cuisine: 'Q192786', origin: ['Q38'], originClass: DISH, min: 100 },
   { name: '스페인', region: '남유럽', cuisine: 'Q622512', origin: ['Q29'], originClass: DISH, min: 30 },
   { name: '포르투갈', region: '남유럽', cuisine: 'Q180817', origin: ['Q45'], originClass: DISH, min: 30 },
   { name: '그리스', region: '남유럽', cuisine: 'Q744027', origin: ['Q41'], originClass: DISH, min: 20 },
+  { name: '세르비아', region: '남유럽', cuisine: 'Q1199030', origin: ['Q403'], originClass: DISH, min: 5 },
   { name: '프랑스', region: '서유럽', cuisine: 'Q6661', origin: ['Q142'], originClass: DISH, min: 50 },
   { name: '독일', region: '서유럽', cuisine: 'Q47629', origin: ['Q183'], originClass: DISH, min: 30 },
   { name: '오스트리아', region: '서유럽', cuisine: 'Q42029', origin: ['Q40'], originClass: DISH, min: 40 },
   { name: '스위스', region: '서유럽', cuisine: 'Q13497', origin: ['Q39'], originClass: DISH, min: 15 },
+  { name: '벨기에', region: '서유럽', cuisine: 'Q792312', origin: ['Q31'], originClass: DISH, min: 10 },
+  { name: '네덜란드', region: '서유럽', cuisine: 'Q1988266', origin: ['Q55'], originClass: DISH, min: 10 },
   { name: '영국', region: '북유럽', cuisine: 'Q918277', origin: ['Q145', 'Q21', 'Q22', 'Q25', 'Q26'], originClass: DISH, min: 80 },
   { name: '스웨덴', region: '북유럽', cuisine: 'Q35623', origin: ['Q34'], originClass: DISH, min: 20 },
   { name: '핀란드', region: '북유럽', cuisine: 'Q40606', origin: ['Q33'], originClass: DISH, min: 15 },
+  { name: '노르웨이', region: '북유럽', cuisine: 'Q1196234', origin: ['Q20'], originClass: DISH, min: 5 },
+  { name: '덴마크', region: '북유럽', cuisine: 'Q1196267', origin: ['Q35'], originClass: DISH, min: 5 },
+  { name: '리투아니아', region: '북유럽', cuisine: 'Q19360432', origin: ['Q37'], originClass: DISH, min: 10 },
+  { name: '에스토니아', region: '북유럽', cuisine: 'Q1069518', origin: ['Q191'], originClass: DISH, min: 5 },
   { name: '폴란드', region: '동유럽', cuisine: 'Q756020', origin: ['Q36'], originClass: DISH, min: 60 },
   { name: '헝가리', region: '동유럽', cuisine: 'Q264327', origin: ['Q28'], originClass: DISH, min: 15 },
   { name: '우크라이나', region: '동유럽', cuisine: 'Q1503789', origin: ['Q212'], originClass: DISH, min: 60 },
   { name: '벨라루스', region: '동유럽', cuisine: 'Q1850480', origin: ['Q184'], originClass: DISH, min: 25 },
   { name: '러시아', region: '동유럽', cuisine: 'Q12505', origin: ['Q159'], originClass: DISH, min: 80 },
+  { name: '체코', region: '동유럽', cuisine: 'Q871595', origin: ['Q213'], originClass: DISH, min: 15 },
+  { name: '루마니아', region: '동유럽', cuisine: 'Q265309', origin: ['Q218'], originClass: DISH, min: 10 },
+  { name: '불가리아', region: '동유럽', cuisine: 'Q387580', origin: ['Q219'], originClass: DISH, min: 10 },
+  { name: '슬로바키아', region: '동유럽', cuisine: 'Q954489', origin: ['Q214'], originClass: DISH, min: 5 },
   { name: '미국', region: '북아메리카', cuisine: 'Q40578', origin: ['Q30'], originClass: DISH, min: 150 },
+  { name: '캐나다', region: '북아메리카', cuisine: 'Q1324207', origin: ['Q16'], originClass: DISH, min: 20 },
   { name: '멕시코', region: '라틴아메리카와 카리브', cuisine: 'Q207965', origin: ['Q96'], originClass: DISH, min: 30 },
   { name: '브라질', region: '라틴아메리카와 카리브', cuisine: 'Q614394', origin: ['Q155'], originClass: DISH, min: 80 },
   { name: '페루', region: '라틴아메리카와 카리브', cuisine: 'Q749847', origin: ['Q419'], originClass: DISH, min: 20 },
   { name: '칠레', region: '라틴아메리카와 카리브', cuisine: 'Q1145205', origin: ['Q298'], originClass: DISH, min: 15 },
+  { name: '아르헨티나', region: '라틴아메리카와 카리브', cuisine: 'Q579500', origin: ['Q414'], originClass: DISH, min: 10 },
+  { name: '콜롬비아', region: '라틴아메리카와 카리브', cuisine: 'Q909057', origin: ['Q739'], originClass: DISH, min: 5 },
+  { name: '베네수엘라', region: '라틴아메리카와 카리브', cuisine: 'Q1149423', origin: ['Q717'], originClass: DISH, min: 5 },
   { name: '이집트', region: '북아프리카', cuisine: 'Q1346230', origin: ['Q79'], originClass: DISH, min: 20 },
+  { name: '모로코', region: '북아프리카', cuisine: 'Q1150262', origin: ['Q1028'], originClass: DISH, min: 5 },
+  { name: '알제리', region: '북아프리카', cuisine: 'Q3006881', origin: ['Q262'], originClass: DISH, min: 5 },
+  { name: '튀니지', region: '북아프리카', cuisine: 'Q1328433', origin: ['Q948'], originClass: DISH, min: 5 },
+  { name: '나이지리아', region: '사하라 이남 아프리카', cuisine: 'Q7033037', origin: ['Q1033'], originClass: DISH, min: 5 },
+  { name: '에티오피아', region: '사하라 이남 아프리카', cuisine: 'Q257508', origin: ['Q115'], originClass: DISH, min: 5 },
 ];
 // 분류로 보여 줄 필요가 없는 넓은 분류와 나라 요리 항목. 나라는 따로 보여 줍니다
 // 여러 주제를 다루는 위키미디어 글 Q21484471 과 지리학적인 지역의 특성 Q74817647 은 문서 성격을 적는 관리용 분류라 보여 주지 않습니다
@@ -63,7 +98,7 @@ const NOT_DISH = new Set(['Q11707', 'Q41796336', 'Q431289', 'Q16323605', 'Q16727
 const PRODUCTS = new Set(['Q13577382', 'Q12599371', 'Q871311', 'Q525586']);
 // 위키데이터에 한 나라 요리로 적혀 있지만 요리가 아니거나 그 나라 요리로 보기 어려워 사람이 확인해 뺀 항목입니다
 const EXCLUDED = new Map([
-  // 요리가 아닌 곡물, 채소, 견과, 가루, 녹말, 기름, 설탕, 향신료 같은 재료
+  // 요리가 아닌 곡물, 채소, 견과, 가루, 녹말, 기름, 설탕, 향신료, 허브 같은 재료
   ['Q15645384', '밀'],
   ['Q7540', '가지'],
   ['Q578307', '헤이즐넛'],
@@ -79,6 +114,7 @@ const EXCLUDED = new Map([
   ['Q743144', '야자심'],
   ['Q10357458', '파넬라'],
   ['Q1329680', '초콜릿 칩'],
+  ['Q3215980', '백리향'],
   // 음식이 아닌 항목. 마테를 마시는 빨대와 분류에 치킨 너겟이 잘못 적힌 1963년 군사작전입니다
   ['Q891922', '봄비야'],
   ['Q11108995', '싸러이 사원 습격'],
@@ -97,7 +133,12 @@ const EXCLUDED = new Map([
   ['Q856330', '크래커'],
   ['Q13317', '요구르트'],
   ['Q173265', '감자칩'],
+  ['Q215348', '치즈케이크'],
+  // 한 가지 음료가 아니라 그 나라의 맥주를 두루 다루는 글
+  ['Q348229', '벨기에의 맥주'],
 ]);
+// 위키데이터 설명이 요리와 관계없는 글로 훼손돼 있어 사람이 확인하고 그 언어 설명을 싣지 않는 항목입니다. 위키데이터에서 고쳐지면 지웁니다
+const HIDDEN_DESC = new Map([['Q3359952', 'en']]);
 
 async function request(url, init = {}) {
   for (let attempt = 1; attempt <= 8; attempt++) {
@@ -170,7 +211,7 @@ const values = (e, p) =>
 //    한국어 이름이 없는 항목은 사전에 넣지 않으므로 질의에서 미리 거릅니다
 //    나라는 3단계에서 항목에 직접 적힌 요리 분류, 일부, 원산지로 정하고, 직접 적힌 나라가 없는 하위 항목만 상위 항목의 나라를 물려받습니다.
 //    상위 항목은 두 나라 이하의 요리로 적혀 있고 EXCLUDED에 없어야 합니다. 나라 수는 위키데이터의 국가 요리 항목과 이 사전의 나라 요리 항목으로 셉니다.
-//    팬케이크나 파이처럼 셋 이상의 나라 요리로 적힌 넓은 항목 아래의 도라야키나 치즈케이크에 그 나라들이 모두 붙지 않게 하려는 것입니다.
+//    팬케이크나 파이처럼 셋 이상의 나라 요리로 적힌 넓은 항목 아래의 도라야키에 그 나라들이 모두 붙지 않게 하려는 것입니다.
 //    직접 적힌 나라를 앞세우므로 러시아와 우크라이나 요리로 적힌 호박 죽 아래의 호박죽은 원산지대로 한국만, 스페인과 포르투갈 요리로 적힌 엠부티도 아래의 페퍼로니는 미국만 붙습니다.
 //    이 사전에 넣은 나라만 세지 않고 모든 국가 요리를 세므로 나라를 넣고 빼도 다른 나라 항목이 바뀌지 않습니다
 const KO = '?item rdfs:label ?kl . FILTER(LANG(?kl) = "ko")';
@@ -304,7 +345,8 @@ const list = dishes
     // 위키미디어 분류 항목을 분류로 잘못 적은 경우가 있어 분류: 로 시작하는 이름은 뺍니다
     const kinds = [...new Set([...values(e, 'P31'), ...values(e, 'P279')].filter((t) => !GENERIC.has(t)).map(name).filter((k) => k && !k.startsWith('분류:')))];
     const materials = [...new Set(values(e, 'P186').map((m) => tidy(korean(labels[m]?.ko) || labels[m]?.en || labels[m]?.ko)).filter(Boolean))];
-    const ko = META_DESC.test(e.descriptions?.ko?.value || '') ? '' : tidy(e.descriptions?.ko?.value);
+    const hidden = HIDDEN_DESC.get(e.id);
+    const ko = hidden === 'ko' || META_DESC.test(e.descriptions?.ko?.value || '') ? '' : tidy(e.descriptions?.ko?.value);
     const title = e.sitelinks?.kowiki?.title;
     return {
       id: e.id,
@@ -312,7 +354,7 @@ const list = dishes
       en: tidy(e.labels?.en?.value),
       countries: countryOf.get(e.id),
       desc: ko,
-      ...(ko ? {} : { descEn: tidy(e.descriptions?.en?.value) }),
+      ...(ko ? {} : { descEn: hidden === 'en' ? '' : tidy(e.descriptions?.en?.value) }),
       kinds,
       materials,
       ...(title ? { wiki: 'https://ko.wikipedia.org/wiki/' + encodeURIComponent(title.replaceAll(' ', '_')) } : {}),
@@ -335,7 +377,7 @@ const data = {
     url: 'https://www.wikidata.org/wiki/Wikidata:Licensing',
     license: 'CC0 1.0',
     fetchedAt: new Date().toISOString().slice(0, 10),
-    rule: '나라마다 요리 분류가 그 나라 요리이거나 그 요리의 일부인 음식, 그런 요리의 하위 항목, 원산지가 그 나라인 음식 가운데 한국어 이름이 한글로 적힌 항목. 나라는 항목에 직접 적힌 요리 분류, 일부, 원산지로 정하고, 직접 적힌 나라가 없는 하위 항목만 두 나라 이하의 요리로 적힌 상위 항목의 나라를 물려받습니다. 원산지로 고를 때 한국은 대한민국, 조선민주주의인민공화국, 한국이 원산지인 음식을 모두 받고, 다른 나라는 와인과 농산물 품종 같은 항목이 많아 요리 분류에 속하는 항목만 받습니다. 음식점, 상표, 제조사가 있는 상품과 사람이 확인해 요리가 아니거나 그 나라 요리로 보기 어려운 항목은 뺍니다. 나라는 한국어 이름이 한글로 적힌 요리가 20개 이상인 곳만 넣고, 나라 고르기의 지역 묶음은 유엔 통계국 M49 지역 구분을 따릅니다.',
+    rule: '나라마다 요리 분류가 그 나라 요리이거나 그 요리의 일부인 음식, 그런 요리의 하위 항목, 원산지가 그 나라인 음식 가운데 한국어 이름이 한글로 적힌 항목. 나라는 항목에 직접 적힌 요리 분류, 일부, 원산지로 정하고, 직접 적힌 나라가 없는 하위 항목만 두 나라 이하의 요리로 적힌 상위 항목의 나라를 물려받습니다. 원산지로 고를 때 한국은 대한민국, 조선민주주의인민공화국, 한국이 원산지인 음식을 모두 받고, 다른 나라는 와인과 농산물 품종 같은 항목이 많아 요리 분류에 속하는 항목만 받습니다. 음식점, 상표, 제조사가 있는 상품과 사람이 확인해 요리가 아니거나 그 나라 요리로 보기 어려운 항목은 뺍니다. 나라는 한국어 이름이 한글로 적힌 요리가 10개 이상인 곳만 넣고, 나라 고르기의 지역 묶음은 유엔 통계국 M49 지역 구분을 따릅니다.',
     countries: COUNTRIES.map((c) => ({ name: c.name, cuisine: c.cuisine, region: c.region })),
   },
   images: { name: '위키미디어 공용', url: 'https://commons.wikimedia.org/', note: '사진마다 지은이와 이용 조건을 따로 적습니다.' },
