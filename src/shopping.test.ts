@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItems, amountText, groupByRecipe, isShoppingItem, itemsFromRecipe, shoppingText, type ShoppingItem } from './shopping';
+import { addItems, amountText, groupByRecipe, isShoppingItem, itemsFromRecipe, mergeByName, mergedText, parseAmount, shoppingText, sumAmounts, type ShoppingItem } from './shopping';
 import { scaleIngredients, type Ingredient } from './recipes';
 
 const ingredients: Ingredient[] = [
@@ -83,5 +83,67 @@ describe('보여 주기와 복사', () => {
     expect(isShoppingItem({ id: '1', name: '파', amount: '', done: 'no', addedAt: '2026-12-23' })).toBe(false);
     expect(isShoppingItem({ id: '1', name: '파', done: false, addedAt: '2026-12-23' })).toBe(false);
     expect(isShoppingItem(null)).toBe(false);
+  });
+});
+
+describe('같은 재료 합쳐 보기', () => {
+  const item = (id: string, name: string, amount: string, recipeId?: string, recipeTitle?: string, done = false): ShoppingItem => ({ id, name, amount, recipeId, recipeTitle, done, addedAt: '2026-12-23' });
+
+  it('레시피 화면이 만든 양 글자와 직접 적은 양을 읽습니다', () => {
+    expect(parseAmount('1 개')).toEqual({ qty: 1, unit: '개' });
+    expect(parseAmount('1 1/2 큰술')).toEqual({ qty: 1.5, unit: '큰술' });
+    expect(parseAmount('3/4모')).toEqual({ qty: 0.75, unit: '모' });
+    expect(parseAmount('2개')).toEqual({ qty: 2, unit: '개' });
+    expect(parseAmount('0.5 kg')).toEqual({ qty: 0.5, unit: 'kg' });
+    expect(parseAmount('2')).toEqual({ qty: 2, unit: '' });
+  });
+
+  it('수가 하나로 정해지지 않거나 단위에 숫자가 섞인 양은 더하지 않습니다', () => {
+    for (const t of ['', '약간', '적당히', '2-3 개', '2~3개', '캔(400g)', '1/0 컵', '0 개', '약 200 g']) expect(parseAmount(t)).toBeNull();
+  });
+
+  it('단위가 같은 양만 더하고 다른 단위는 환산하지 않습니다', () => {
+    expect(sumAmounts(['1 개', '2 개'])).toEqual(['3 개']);
+    expect(sumAmounts(['1/2 컵', '1/4 컵'])).toEqual(['3/4 컵']);
+    expect(sumAmounts(['1 1/2 큰술', '1/2 큰술', '1 작은술'])).toEqual(['2 큰술', '1 작은술']);
+    expect(sumAmounts(['200 g', '1 컵', '100 g'])).toEqual(['300 g', '1 컵']);
+    expect(sumAmounts(['약간', '1 개', '약간', ''])).toEqual(['1 개', '약간']);
+  });
+
+  it('이름이 같은 재료를 한 줄로 합치고 담은 레시피를 모읍니다', () => {
+    const list = [
+      item('a', '양파', '1 개', 'r1', '두부조림'),
+      item('b', '간장', '1 1/2 큰술', 'r1', '두부조림'),
+      item('c', '양파', '2 개', 'r2', '카레'),
+      item('d', '양파', '100 g'),
+      item('e', '양파 ', '1 개', 'r3', '볶음밥'),
+    ];
+    const merged = mergeByName(list);
+    expect(merged.map((m) => [m.name, m.amounts, m.sources, m.ids])).toEqual([
+      ['양파', ['3 개', '100 g'], ['두부조림', '카레', '직접 적은 재료'], ['a', 'c', 'd']],
+      ['간장', ['1 1/2 큰술'], ['두부조림'], ['b']],
+      ['양파 ', ['1 개'], ['볶음밥'], ['e']],
+    ]);
+  });
+
+  it('산 항목은 남은 양에서 빼고 모두 샀으면 전체 양을 보여 줍니다', () => {
+    const some = mergeByName([item('a', '대파', '1 대', 'r1', '국', true), item('b', '대파', '2 대', 'r2', '찌개')]);
+    expect(some[0]).toMatchObject({ amounts: ['2 대'], done: false, bought: 1 });
+    const all = mergeByName([item('a', '대파', '1 대', 'r1', '국', true), item('b', '대파', '2 대', 'r2', '찌개', true)]);
+    expect(all[0]).toMatchObject({ amounts: ['3 대'], done: true, bought: 2 });
+  });
+
+  it('합친 목록 복사 글에는 아직 사지 않은 재료만 넣습니다', () => {
+    const list = [item('a', '양파', '1 개', 'r1', '두부조림'), item('b', '양파', '1 개', 'r2', '카레'), item('c', '소금', '약간'), item('d', '우유', '1 컵', 'r1', '두부조림', true)];
+    expect(mergedText(list)).toBe('- 양파 2 개\n- 소금 약간');
+  });
+
+  it('합쳐 보기는 저장된 목록을 바꾸지 않습니다', () => {
+    const list = [item('a', '양파', '1 개', 'r1', '두부조림'), item('b', '양파', '2 개', 'r2', '카레')];
+    const copy = structuredClone(list);
+    mergeByName(list);
+    mergedText(list);
+    expect(list).toEqual(copy);
+    expect(groupByRecipe(list).map((g) => g.items.length)).toEqual([1, 1]);
   });
 });
