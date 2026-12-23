@@ -26,7 +26,7 @@ npm run check
 | 워크플로 | 파일 | 언제 | 하는 일 |
 | --- | --- | --- | --- |
 | CI and Deploy | `deploy.yml` | main push 와 PR 과 수동 실행 | 강제 push 감지와 커밋 메시지 검사와 타입 검사와 린트와 테스트와 빌드 뒤 main 이면 배포 |
-| MFDS recipe preview | `mfds-recipes.yml` | 수동 실행만 | 식약처 전체 레시피를 검토용 아티팩트로 받음. 저장소에는 쓰지 않음 |
+| MFDS recipe preview | `mfds-recipes.yml` | 수동 실행만 | 식약처 전체 레시피를 검토용 아티팩트로 받음. 저장소에는 쓰지 않음. 인증키를 등록하지 않아 지금은 쓰지 않음 |
 
 ## 배포
 
