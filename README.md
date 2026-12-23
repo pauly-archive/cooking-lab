@@ -32,6 +32,7 @@
 ## 아직 안 되는 것
 
 - 이메일 회원가입과 로그인은 이메일 계정 서버가 연결된 뒤에 됩니다
+- 내 레시피 주소로 바로 들어오면 화면은 열리지만 응답 코드는 404 입니다. 브라우저에만 있는 레시피라 주소를 미리 만들 수 없습니다
 
 ## 자료와 출처
 
@@ -51,12 +52,14 @@
 - 스타일은 Tailwind CSS를 씁니다
 - 테스트는 Vitest로 합니다
 - main 브랜치에 올리면 GitHub Actions가 검사하고 GitHub Pages에 배포합니다
+- 빌드할 때 화면 주소와 공개 레시피 주소마다 같은 내용의 HTML 파일을 만들어 그 주소로 바로 들어와도 정상 응답을 받습니다
 
 ## 주요 파일
 
 - src/publicRecipes.ts 파일과 src/data/recipes.json 파일은 공개 레시피를 맡습니다
 - src/recipes.ts 파일은 레시피 자료 모양과 재료 읽기와 인분 계산과 단위 환산를 맡습니다
 - src/App.tsx 파일은 화면 전체를 맡습니다
+- src/staticPages.ts 파일은 빌드할 때 미리 만들 주소 목록을 맡습니다
 - src/store.ts 파일은 브라우저 저장과 내보내기와 불러오기를 맡습니다
 - src/shopping.ts 파일과 src/ShoppingPage.tsx 파일은 장보기 목록을 맡습니다
 - src/Layout.tsx 파일은 머리글과 바닥글과 테마를 맡습니다
