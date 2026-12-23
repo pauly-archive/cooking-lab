@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import data from '../public/data/dishes.json';
-import { commonKinds, dishCountries, dishMatches, isDishData, type Dish, type DishData } from './DishesPage';
+import { commonKinds, countryGroups, dishCountries, dishMatches, isDishData, type Dish, type DishData } from './DishesPage';
 
 describe('요리 사전 자료', () => {
   it('화면이 받는 모양에 맞고 항목이 겹치지 않습니다', () => {
@@ -19,9 +19,13 @@ describe('요리 사전 자료', () => {
       expect(d.image.author.trim()).not.toBe('');
     }
   });
-  it('항목마다 나라가 있고 열다섯 나라에 고루 항목이 있습니다', () => {
+  it('항목마다 나라가 있고 서른다섯 나라에 고루 항목이 있습니다', () => {
     const names = data.source.countries.map((c) => c.name);
-    expect(names).toEqual(['한국', '일본', '중국', '태국', '베트남', '인도네시아', '필리핀', '말레이시아', '이탈리아', '프랑스', '스페인', '그리스', '독일', '멕시코', '인도']);
+    expect(names).toEqual([
+      '한국', '일본', '중국', '대만', '태국', '베트남', '인도네시아', '필리핀', '말레이시아', '인도', '이란', '튀르키예', '아르메니아',
+      '이탈리아', '스페인', '포르투갈', '그리스', '프랑스', '독일', '오스트리아', '스위스', '영국', '스웨덴', '핀란드',
+      '폴란드', '헝가리', '우크라이나', '벨라루스', '러시아', '미국', '멕시코', '브라질', '페루', '칠레', '이집트',
+    ]);
     for (const d of data.dishes) {
       expect(d.countries.length).toBeGreaterThan(0);
       for (const c of d.countries) expect(names).toContain(c);
@@ -30,10 +34,30 @@ describe('요리 사전 자료', () => {
     expect(count('한국')).toBeGreaterThanOrEqual(369);
     for (const name of names) expect(count(name)).toBeGreaterThanOrEqual(20);
   });
-  it('가운데점과 사람이 뺀 상품 이름이 없습니다', () => {
+  it('나라마다 지역이 있고 같은 지역 나라는 붙어 있습니다', () => {
+    const regions = data.source.countries.map((c) => c.region);
+    for (const r of regions) expect(r).toMatch(/^(동|동남|남|서)아시아$|^(남|서|북|동)유럽$|^북아메리카$|^라틴아메리카와 카리브$|^북아프리카$/);
+    const order = regions.filter((r, i) => r !== regions[i - 1]);
+    expect(new Set(order).size).toBe(order.length);
+    expect(countryGroups(data as DishData).map((g) => g.region)).toEqual(order);
+  });
+  it('가운데점과 사람이 뺀 항목이 없습니다', () => {
     expect(JSON.stringify(data)).not.toMatch(/[·ㆍ・]/);
     const ids = new Set(data.dishes.map((d) => d.id));
-    for (const id of ['Q13577382', 'Q12599371', 'Q871311']) expect(ids.has(id)).toBe(false);
+    for (const id of ['Q13577382', 'Q12599371', 'Q871311', 'Q525586']) expect(ids.has(id)).toBe(false);
+    // 요리가 아니거나 한 나라 요리로 보기 어려워 뺀 항목
+    const excluded = ['Q15645384', 'Q7540', 'Q578307', 'Q10286140', 'Q28165', 'Q208021', 'Q83124', 'Q10261845', 'Q57271754', 'Q873761', 'Q231458', 'Q495857', 'Q743144', 'Q10357458', 'Q1329680', 'Q891922', 'Q11108995', 'Q3816761', 'Q185583', 'Q195', 'Q625825', 'Q97371416', 'Q217446', 'Q1255306', 'Q5254978', 'Q1788872', 'Q13266', 'Q856330', 'Q13317', 'Q173265'];
+    for (const id of excluded) expect(ids.has(id)).toBe(false);
+  });
+  it('직접 적힌 나라를 앞세우고 넓은 상위 항목이나 뺀 항목의 나라는 물려받지 않습니다', () => {
+    const countries = new Map(data.dishes.map((d) => [d.id, d.countries]));
+    // 러시아와 우크라이나 요리로 적힌 호박 죽 아래에 있지만 원산지가 한국인 호박죽
+    expect(countries.get('Q847245')).toEqual(['한국']);
+    // 프랑스를 비롯한 여러 나라 요리로 적힌 팬케이크 아래의 도라야키와 10원빵
+    expect(countries.get('Q1051482')).not.toContain('프랑스');
+    expect(countries.get('Q119496294')).not.toContain('프랑스');
+    // 사전에서 뺀 사탕 아래의 옥춘당
+    expect(countries.get('Q28701751')).toEqual(['한국']);
   });
 });
 
@@ -62,11 +86,35 @@ describe('요리 사전 찾기', () => {
     expect(dishCountries({ source, dishes: list })).toEqual(['일본', '한국']);
     expect(dishCountries({ source, dishes: [d] })).toEqual([]);
   });
+  it('나라 고르기는 지역별로 묶고 지역이 없는 나라는 맨 뒤에 둡니다', () => {
+    const source = { name: '', url: '', license: 'CC0 1.0', fetchedAt: 'x', rule: '' };
+    const list = [
+      { ...d, countries: ['한국', '프랑스'] },
+      { ...d, id: 'Q2', countries: ['일본', '모름'] },
+      { ...d, id: 'Q3', countries: ['독일'] },
+    ];
+    const countries = [
+      { name: '한국', cuisine: 'Q647500', region: '동아시아' },
+      { name: '프랑스', cuisine: 'Q6661', region: '서유럽' },
+      { name: '일본', cuisine: 'Q234138', region: '동아시아' },
+      { name: '독일', cuisine: 'Q47629', region: '서유럽' },
+      { name: '중국', cuisine: 'Q10876842', region: '동아시아' },
+    ];
+    expect(countryGroups({ source: { ...source, countries }, dishes: list })).toEqual([
+      { region: '동아시아', names: ['한국', '일본'] },
+      { region: '서유럽', names: ['프랑스', '독일'] },
+      { region: '', names: ['모름'] },
+    ]);
+    // 지역이 없는 예전 자료는 묶지 않습니다
+    expect(countryGroups({ source, dishes: list })).toEqual([{ region: '', names: ['독일', '모름', '일본', '프랑스', '한국'] }]);
+  });
   it('잘못된 자료는 받지 않습니다', () => {
     expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0' }, dishes: [{ ...d, id: 'x' }] })).toBe(false);
     expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0' }, dishes: [{ ...d, image: { url: 'http://a', page: 'https://b', author: 'a', license: 'CC0', licenseUrl: 'https://c' } }] })).toBe(false);
     expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0' }, dishes: [{ ...d, countries: '일본' }] })).toBe(false);
     expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0', countries: [{ name: '일본', cuisine: 'x' }] }, dishes: [d] })).toBe(false);
+    expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0', countries: [{ name: '일본', cuisine: 'Q234138', region: '' }] }, dishes: [d] })).toBe(false);
+    expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0', countries: [{ name: '일본', cuisine: 'Q234138', region: '동아시아' }] }, dishes: [d] })).toBe(true);
     // 나라가 없는 예전 자료도 받습니다
     expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0' }, dishes: [d] })).toBe(true);
   });

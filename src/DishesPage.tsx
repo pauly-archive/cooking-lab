@@ -31,8 +31,14 @@ export interface Dish {
   wiki?: string;
   image?: DishImage;
 }
+/** 자료에 적힌 나라. region 은 유엔 통계국 M49 지역 구분이며 예전 자료에는 없을 수 있습니다 */
+export interface DishCountry {
+  name: string;
+  cuisine: string;
+  region?: string;
+}
 export interface DishData {
-  source: { name: string; url: string; license: string; fetchedAt: string; rule: string; countries?: { name: string; cuisine: string }[] };
+  source: { name: string; url: string; license: string; fetchedAt: string; rule: string; countries?: DishCountry[] };
   dishes: Dish[];
 }
 
@@ -53,7 +59,8 @@ export const isDish = (x: unknown): x is Dish =>
   (x.countries === undefined || isArrayOf(isStr)(x.countries)) &&
   (x.wiki === undefined || https(x.wiki)) &&
   (x.image === undefined || isImage(x.image));
-const isCountry = (x: unknown): x is { name: string; cuisine: string } => isObj(x) && isStr(x.name) && !!x.name && isStr(x.cuisine) && /^Q\d+$/.test(x.cuisine);
+const isCountry = (x: unknown): x is DishCountry =>
+  isObj(x) && isStr(x.name) && !!x.name && isStr(x.cuisine) && /^Q\d+$/.test(x.cuisine) && (x.region === undefined || (isStr(x.region) && !!x.region));
 export const isDishData = (x: unknown): x is DishData =>
   isObj(x) &&
   isObj(x.source) &&
@@ -67,6 +74,19 @@ export function dishCountries(data: DishData): string[] {
   const used = new Set(data.dishes.flatMap((d) => d.countries ?? []));
   const listed = (data.source.countries ?? []).map((c) => c.name).filter((n) => used.has(n));
   return [...listed, ...[...used].filter((n) => !listed.includes(n)).sort((a, b) => a.localeCompare(b, 'ko'))];
+}
+
+/** 나라 고르기를 지역별로 묶습니다. 지역은 자료에 처음 나온 순서를 따르고, 지역이 적히지 않은 나라는 묶지 않고 맨 뒤에 둡니다 */
+export function countryGroups(data: DishData): { region: string; names: string[] }[] {
+  const regionOf = new Map((data.source.countries ?? []).map((c) => [c.name, c.region ?? '']));
+  const groups: { region: string; names: string[] }[] = [];
+  for (const name of dishCountries(data)) {
+    const region = regionOf.get(name) ?? '';
+    const group = groups.find((g) => g.region === region);
+    if (group) group.names.push(name);
+    else groups.push({ region, names: [name] });
+  }
+  return [...groups.filter((g) => g.region), ...groups.filter((g) => !g.region)];
 }
 
 /** 이름, 영어 이름, 설명, 분류, 재료 가운데 하나라도 검색어를 담으면 보여 줍니다 */
@@ -115,6 +135,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
     };
   }, []);
   const countries = useMemo(() => (data ? dishCountries(data) : []), [data]);
+  const groups = useMemo(() => (data ? countryGroups(data) : []), [data]);
   const inCountry = useMemo(() => (data ? data.dishes.filter((d) => !country || (d.countries ?? []).includes(country)) : []), [data, country]);
   // 분류 목록은 고른 나라 안에서 셉니다. 항목의 분류 단추로 고른 드문 분류도 목록에 보이게 둡니다
   const kinds = useMemo(() => {
@@ -167,9 +188,17 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                   }}
                 >
                   <option value="">전체</option>
-                  {countries.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
+                  {groups.map((g) =>
+                    g.region ? (
+                      <optgroup key={g.region} label={g.region}>
+                        {g.names.map((c) => (
+                          <option key={c}>{c}</option>
+                        ))}
+                      </optgroup>
+                    ) : (
+                      g.names.map((c) => <option key={c}>{c}</option>)
+                    ),
+                  )}
                 </select>
               </label>
             ) : null}
@@ -289,7 +318,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
               사진은 위키미디어 공용에서 파일마다 지은이와 이용 조건을 확인한 것만 씁니다. 위키백과 글은 옮기지 않고 주소만 연결합니다.
             </p>
             <p className="faint text-xs">위키데이터는 누구나 고칠 수 있는 자료라 설명이나 분류가 틀릴 수 있습니다. 한국어 설명이 없는 항목은 영어 설명을 그대로 보여 줍니다.</p>
-            <p className="faint text-xs">나라는 위키데이터의 요리 분류와 원산지를 따르며 여러 나라에 걸친 음식은 나라가 둘 이상 붙습니다. 한국어 이름이 한글로 적힌 항목만 넣으므로 나라마다 빠진 음식이 있을 수 있습니다.</p>
+            <p className="faint text-xs">나라는 위키데이터의 요리 분류와 원산지를 따르며 여러 나라에 걸친 음식은 나라가 둘 이상 붙습니다. 한국어 이름이 한글로 적힌 항목만 넣으므로 나라마다 빠진 음식이 있을 수 있습니다. 나라 고르기의 지역 묶음은 유엔 통계국 M49 지역 구분을 따릅니다.</p>
           </details>
         </>
       ) : null}
