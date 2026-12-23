@@ -13,8 +13,8 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -33,7 +33,7 @@ jobs:
           npm test
           node -e "const d=require('./src/data/recipes.json');console.log('전체',d.source.total,'건, 포함',d.source.included,'건');" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "결과는 검토용 파일입니다. 사전승낙 확인 전에는 커밋하지 않습니다." >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: mfds-recipes-preview
           path: src/data/recipes.json
