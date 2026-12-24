@@ -179,11 +179,18 @@ const EXCLUDED = new Map([
   ['Q10513511', '몽골의 유제품'],
 ]);
 // 위키데이터 설명이 요리와 관계없는 글로 훼손돼 있거나 요리와 다른 낱말로 잘못 적혀 있어 사람이 확인하고 그 언어 설명을 싣지 않는 항목입니다. 위키데이터에서 고쳐지면 지웁니다
-// 파베욘은 영어 설명이 훼손돼 있고 엔세보야도는 영어 설명이 다른 낱말인 Enrollado 로 적혀 있습니다
-const HIDDEN_DESC = new Map([['Q3359952', 'en'], ['Q3053734', 'en']]);
+// 파베욘과 하우카르들은 영어 설명이 훼손돼 있고 엔세보야도는 영어 설명이 다른 낱말인 Enrollado 로 적혀 있습니다
+const HIDDEN_DESC = new Map([['Q3359952', 'en'], ['Q3053734', 'en'], ['Q1703796', 'en']]);
 // 위키데이터 이름 자리에 요리 이름이 아닌 문장이 잘못 적혀 있어 사람이 확인하고 그 언어 이름을 싣지 않는 항목입니다. 위키데이터에서 고쳐지면 지웁니다
 // 엔세보야도는 영어 이름 자리에 과야킬에서 생겨났다는 스페인어 문장이 적혀 있습니다
 const HIDDEN_LABEL = new Map([['Q3053734', 'en']]);
+// 위키데이터 사진이 그 요리가 아닌 파일로 적혀 있어 사람이 확인하고 싣지 않는 사진입니다. 위키데이터에서 고쳐지면 지웁니다
+// 하우카르들은 2026-12-08 에 임시 계정이 사진을 64x32 크기의 관계없는 그림으로 바꾸고 영어 설명을 oi 로 바꿨습니다
+// 콘드레의 사진은 위키미디어 공용과 영어 위키백과에서 다른 카메룬 요리인 코키 사진으로 쓰는 파일입니다
+const HIDDEN_PHOTO = new Map([
+  ['Q1703796', 'File:Brazils cape 20260524 105118 899.png'],
+  ['Q56311538', 'File:Koki banane poyo.jpg'],
+]);
 
 async function request(url, init = {}) {
   for (let attempt = 1; attempt <= 8; attempt++) {
@@ -362,6 +369,7 @@ for (const e of dishes) {
   const f = values(e, 'P18')[0];
   if (typeof f !== 'string') continue;
   const title = 'File:' + f.replaceAll('_', ' ');
+  if (HIDDEN_PHOTO.get(e.id) === title) continue;
   // 처음 나온 사진은 이 항목에 두고, 이미 다른 항목에 둔 사진은 그 항목이 이전 자료의 주인이 아닐 때만 옮깁니다
   if (!files.has(title) || files.get(title) !== photoOwner.get(title)) files.set(title, e.id);
 }

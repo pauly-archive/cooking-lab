@@ -104,6 +104,25 @@ describe('요리 사전 자료', () => {
     // 새 나라 요리로 직접 적혀 나라가 바뀐 루누미리스
     expect(countries.get('Q6704473')).toEqual(['스리랑카']);
   });
+  it('그 요리가 아닌 위키데이터 사진과 훼손된 영어 설명은 싣지 않습니다', () => {
+    const dishes = data.dishes as Dish[];
+    // 임시 계정이 사진과 영어 설명을 바꿔 놓은 하우카르들
+    const hakarl = dishes.find((x) => x.id === 'Q1703796');
+    expect(hakarl?.countries).toEqual(['아이슬란드']);
+    expect(hakarl?.image).toBeUndefined();
+    expect(hakarl?.descEn ?? '').toBe('');
+    // 다른 카메룬 요리인 코키 사진이 적힌 콘드레
+    const kondreh = dishes.find((x) => x.id === 'Q56311538');
+    expect(kondreh?.countries).toEqual(['카메룬']);
+    expect(kondreh?.image).toBeUndefined();
+  });
+  it('언어 표시가 붙은 CC0 사진과 한국판 사진도 씁니다', () => {
+    const image = (id: string) => (data.dishes as Dish[]).find((x) => x.id === id)?.image;
+    // 김밥과 떡국
+    expect(image('Q495360')?.license).toBe('CC0');
+    expect(image('Q495360')?.licenseUrl).toMatch(/\/deed\.en$/);
+    expect(image('Q685352')?.license).toBe('CC BY-SA 2.0 kr');
+  });
   it('동음이의어 문서 분류와 훼손된 영어 이름은 싣지 않습니다', () => {
     const vaho = data.dishes.find((x) => x.id === 'Q7908657');
     expect(vaho?.countries).toEqual(['니카라과']);
