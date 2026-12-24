@@ -287,7 +287,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                     </p>
                     {image ? (
                       <p className="faint mt-1 text-xs">
-                        사진: {image.author}, <TextLink to={image.licenseUrl}>{image.license}</TextLink>, <TextLink to={image.page}>위키미디어 공용</TextLink>
+                        사진: {image.author}, <TextLink to={image.licenseUrl}>{image.license === 'CC BY-SA 2.0 kr' ? 'CC BY-SA 2.0 한국판' : image.license}</TextLink>, <TextLink to={image.page}>위키미디어 공용</TextLink>
                       </p>
                     ) : null}
                   </div>
