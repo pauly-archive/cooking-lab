@@ -1,3 +1,4 @@
+import { acceptedCC } from '../scripts/photo-license.mjs';
 import { describe, expect, it } from 'vitest';
 import data from '../public/data/dishes.json';
 import { commonKinds, countryGroups, dishCountries, dishMatches, isDishData, type Dish, type DishData } from './DishesPage';
@@ -10,12 +11,12 @@ describe('요리 사전 자료', () => {
     expect(data.source.license).toBe('CC0 1.0');
   });
   it('사진은 위키미디어 공용 파일이고 이용 조건과 지은이가 있습니다', () => {
-    const allowed = /^(CC BY(-SA)? [234]\.\d|CC0|Public domain)$/;
+
     for (const d of data.dishes as Dish[]) {
       if (!d.image) continue;
       expect(d.image.url).toMatch(/^https:\/\/upload\.wikimedia\.org\/[^?]+$/);
       expect(d.image.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-      expect(d.image.license).toMatch(allowed);
+      if (d.image.license !== 'Public domain') expect(acceptedCC(d.image.license, d.image.licenseUrl)).toBe(true);
       expect(d.image.author.trim()).not.toBe('');
     }
     // 사진 하나는 한 항목에만 쓰고 여러 항목이 같은 사진을 쓰면 이전 자료에서 쓰던 항목에 그대로 둡니다
@@ -172,4 +173,14 @@ describe('요리 사전 찾기', () => {
     // 나라가 없는 예전 자료도 받습니다
     expect(isDishData({ source: { fetchedAt: 'x', license: 'CC0 1.0' }, dishes: [d] })).toBe(true);
   });
+});
+
+it('언어 표시는 허용하지만 조건과 주소가 다르면 거릅니다', () => {
+  const kr = 'https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en';
+  expect(acceptedCC('CC BY-SA 2.0 kr', kr)).toBe(true);
+  expect(acceptedCC('CC BY 2.0', kr)).toBe(false);
+  expect(acceptedCC('CC0', kr)).toBe(false);
+  expect(acceptedCC('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/deed.en')).toBe(true);
+  expect(acceptedCC('CC0', 'https://creativecommons.org.example/publicdomain/zero/1.0/')).toBe(false);
+  expect(acceptedCC('CC BY-NC 4.0', 'https://creativecommons.org/licenses/by-nc/4.0/')).toBe(false);
 });

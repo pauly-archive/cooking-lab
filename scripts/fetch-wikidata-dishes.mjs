@@ -1,3 +1,4 @@
+import { acceptedCC } from './photo-license.mjs';
 // 요리 사전 자료를 위키데이터에서 받아 public/data/dishes.json 으로 정리합니다.
 // 항목 이름, 설명, 분류, 재료는 위키데이터 CC0 자료입니다. 위키백과 본문은 가져오지 않고 주소만 남깁니다.
 // 사진은 위키미디어 공용에서 파일마다 이용 조건과 지은이가 확인될 때만 씁니다.
@@ -378,10 +379,9 @@ for (const titles of chunks([...files.keys()], 50)) {
     const author = plain(meta.Artist?.value);
     const licenseUrl = (meta.LicenseUrl?.value || '').replace(/^http:/, 'https:');
     if (!author || !license || meta.Restrictions?.value) continue;
-    const cc = /^CC BY(?:-SA)? [234]\.\d$/i.test(license) && /^https:\/\/creativecommons\.org\/licenses\/by(?:-sa)?\/[234]\.\d\/?$/i.test(licenseUrl);
+    const cc = acceptedCC(license, licenseUrl);
     const pd = license === 'Public domain' && meta.Copyrighted?.value === 'False';
-    const cc0 = license === 'CC0' && /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/?$/i.test(licenseUrl);
-    if (!cc && !pd && !cc0) continue;
+    if (!cc && !pd) continue;
     // 추적용 꼬리표를 떼고 위키미디어의 기본 파일 주소로 씁니다
     const url = info.thumburl.split('?')[0].replace(/^https:\/\/thumb\.wikimedia\.org\//, 'https://upload.wikimedia.org/');
     if (!/^https:\/\/upload\.wikimedia\.org\//.test(url)) continue;
