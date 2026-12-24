@@ -18,6 +18,14 @@ describe('요리 사전 자료', () => {
       expect(d.image.license).toMatch(allowed);
       expect(d.image.author.trim()).not.toBe('');
     }
+    // 사진 하나는 한 항목에만 쓰고 여러 항목이 같은 사진을 쓰면 이전 자료에서 쓰던 항목에 그대로 둡니다
+    const pages = data.dishes.flatMap((d) => (d.image ? [d.image.page] : []));
+    expect(new Set(pages).size).toBe(pages.length);
+    const page = (id: string) => data.dishes.find((d) => d.id === id)?.image?.page ?? '';
+    expect(page('Q60375100')).toMatch(/Jinju_bibimbap/);
+    expect(page('Q16180568')).toMatch(/Samhap/);
+    // 이전 자료에 없던 항목의 사진도 받습니다
+    expect(page('Q1338822')).toMatch(/Samgyeopsal/);
   });
   it('항목마다 나라가 있고 예순아홉 나라에 고루 항목이 있습니다', () => {
     const names = data.source.countries.map((c) => c.name);
@@ -36,7 +44,7 @@ describe('요리 사전 자료', () => {
       for (const c of d.countries) expect(names).toContain(c);
     }
     const count = (name: string) => data.dishes.filter((d) => d.countries.includes(name)).length;
-    expect(count('한국')).toBeGreaterThanOrEqual(369);
+    expect(count('한국')).toBeGreaterThanOrEqual(378);
     for (const name of names) expect(count(name)).toBeGreaterThanOrEqual(10);
   });
   it('나라마다 지역이 있고 같은 지역 나라는 붙어 있습니다', () => {
@@ -49,9 +57,9 @@ describe('요리 사전 자료', () => {
   it('가운데점과 사람이 뺀 항목이 없습니다', () => {
     expect(JSON.stringify(data)).not.toMatch(/[·ㆍ・]/);
     const ids = new Set(data.dishes.map((d) => d.id));
-    for (const id of ['Q13577382', 'Q12599371', 'Q871311', 'Q525586']) expect(ids.has(id)).toBe(false);
+    for (const id of ['Q13577382', 'Q12599371', 'Q871311', 'Q525586', 'Q16162787', 'Q16726459']) expect(ids.has(id)).toBe(false);
     // 요리가 아니거나 한 나라 요리로 보기 어려워 뺀 항목
-    const excluded = ['Q15645384', 'Q7540', 'Q578307', 'Q10286140', 'Q28165', 'Q208021', 'Q83124', 'Q10261845', 'Q57271754', 'Q873761', 'Q231458', 'Q495857', 'Q743144', 'Q10357458', 'Q1329680', 'Q891922', 'Q11108995', 'Q3816761', 'Q185583', 'Q195', 'Q625825', 'Q97371416', 'Q217446', 'Q1255306', 'Q5254978', 'Q1788872', 'Q13266', 'Q856330', 'Q13317', 'Q173265', 'Q3215980', 'Q215348', 'Q348229'];
+    const excluded = ['Q15645384', 'Q7540', 'Q578307', 'Q10286140', 'Q28165', 'Q208021', 'Q83124', 'Q10261845', 'Q57271754', 'Q873761', 'Q231458', 'Q495857', 'Q743144', 'Q10357458', 'Q1329680', 'Q891922', 'Q11108995', 'Q3816761', 'Q185583', 'Q195', 'Q625825', 'Q97371416', 'Q217446', 'Q1255306', 'Q5254978', 'Q1788872', 'Q13266', 'Q856330', 'Q13317', 'Q173265', 'Q3215980', 'Q215348', 'Q348229', 'Q129590051'];
     for (const id of excluded) expect(ids.has(id)).toBe(false);
   });
   it('훼손된 위키데이터 설명은 싣지 않습니다', () => {
@@ -71,6 +79,15 @@ describe('요리 사전 자료', () => {
     expect(countries.get('Q28701751')).toEqual(['한국']);
     // 이탈리아 요리로 적힌 피자 아래에 있지만 원산지가 캐나다인 하와이안 피자
     expect(countries.get('Q590076')).toEqual(['캐나다']);
+  });
+  it('한국 요리의 하위 분류인 대한민국 요리와 조선민주주의인민공화국 요리로 적힌 항목도 한국으로 받습니다', () => {
+    const countries = new Map(data.dishes.map((d) => [d.id, d.countries]));
+    // 대한민국 요리로 적힌 황남빵, 치즈닭갈비와 그 일부로 적힌 삼겹살구이, 치킨마요덮밥, 쫀득이, 조선민주주의인민공화국 요리로 적힌 혼돈, 닭곰
+    for (const id of ['Q484528', 'Q99198023', 'Q1338822', 'Q122808444', 'Q124333670', 'Q55736051', 'Q140164594']) expect(countries.get(id)).toEqual(['한국']);
+    // 대한민국 요리로 적힌 라면 아래의 볶음라면
+    expect(countries.get('Q138528332')).toEqual(['한국']);
+    // 대한민국 요리와 미국 요리로 함께 적힌 크로플
+    expect(countries.get('Q109558070')).toEqual(['한국', '미국']);
   });
 });
 

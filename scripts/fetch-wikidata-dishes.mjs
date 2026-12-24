@@ -15,11 +15,12 @@ const DISH = 'Q746549';
  * 러시아와 모로코 요리 항목은 나라 속성이 비어 있어 영어 이름 Russian cuisine, Moroccan cuisine 으로 확인했습니다. 영국은 잉글랜드, 스코틀랜드, 웨일스, 북아일랜드가 원산지인 요리도 받습니다.
  * 팔레스타인은 팔레스타인국과 팔레스타인 지역이 원산지인 요리를 받습니다. 덴마크와 네덜란드는 그린란드나 아루바까지 아우르는 왕국 항목 Q756617, Q29999 가 아니라 나라 항목 Q35, Q55 를 원산지로 씁니다.
  * 원산지 질의는 한국만 음식 전체를 받고, 다른 나라는 와인, 올리브 품종, 농산물 같은 항목이 많아 요리 분류에 속하는 항목만 받습니다.
+ * also 는 그 나라 요리의 하위 분류로 적힌 요리 항목입니다. 한국은 한국 요리 Q647500 의 하위 분류로 적힌 대한민국 요리 Q104414130 과 조선민주주의인민공화국 요리 Q30681835 도 받습니다. 원산지로 대한민국과 조선민주주의인민공화국을 모두 받는 것과 같은 기준입니다.
  * 나라는 한국어 이름이 한글로 적힌 요리가 10개 이상인 곳만 넣습니다. region 은 유엔 통계국 M49 지역 구분이고 대만은 M49 표에 따로 없어 중국과 같은 동아시아에 둡니다.
  * min 은 질의가 잘못됐을 때 알아채려는 최소 후보 수입니다.
  */
 const COUNTRIES = [
-  { name: '한국', region: '동아시아', cuisine: 'Q647500', origin: ['Q884', 'Q423', 'Q18097'], originClass: FOOD, min: 300 },
+  { name: '한국', region: '동아시아', cuisine: 'Q647500', also: ['Q104414130', 'Q30681835'], origin: ['Q884', 'Q423', 'Q18097'], originClass: FOOD, min: 300 },
   { name: '일본', region: '동아시아', cuisine: 'Q234138', origin: ['Q17'], originClass: DISH, min: 100 },
   { name: '중국', region: '동아시아', cuisine: 'Q10876842', origin: ['Q148', 'Q29520'], originClass: DISH, min: 100 },
   { name: '대만', region: '동아시아', cuisine: 'Q707908', origin: ['Q865'], originClass: DISH, min: 30 },
@@ -89,13 +90,17 @@ const COUNTRIES = [
   { name: '나이지리아', region: '사하라 이남 아프리카', cuisine: 'Q7033037', origin: ['Q1033'], originClass: DISH, min: 5 },
   { name: '에티오피아', region: '사하라 이남 아프리카', cuisine: 'Q257508', origin: ['Q115'], originClass: DISH, min: 5 },
 ];
+const cuisinesOf = (c) => [c.cuisine, ...(c.also ?? [])];
+// 요리 항목마다 이 사전의 나라 이름입니다
+const byCuisine = new Map(COUNTRIES.flatMap((c) => cuisinesOf(c).map((x) => [x, c.name])));
 // 분류로 보여 줄 필요가 없는 넓은 분류와 나라 요리 항목. 나라는 따로 보여 줍니다
 // 여러 주제를 다루는 위키미디어 글 Q21484471 과 지리학적인 지역의 특성 Q74817647 은 문서 성격을 적는 관리용 분류라 보여 주지 않습니다
-const GENERIC = new Set(['Q2095', 'Q746549', 'Q19861951', 'Q8195619', 'Q21484471', 'Q74817647', ...COUNTRIES.map((c) => c.cuisine)]);
+const GENERIC = new Set(['Q2095', 'Q746549', 'Q19861951', 'Q8195619', 'Q21484471', 'Q74817647', ...byCuisine.keys()]);
 // 음식점, 상표는 사전에 넣지 않습니다
 const NOT_DISH = new Set(['Q11707', 'Q41796336', 'Q431289', 'Q16323605', 'Q167270', 'Q2519914']);
 // 제조사나 상표 정보가 비어 있어 걸러지지 않는 상품 이름입니다. 사람이 확인해 뺐습니다
-const PRODUCTS = new Set(['Q13577382', 'Q12599371', 'Q871311', 'Q525586']);
+// 뉴면 Q16162787 은 빙그레가 팔던 라면, 불낙볶음면 Q16726459 는 팔도가 만들던 라면입니다
+const PRODUCTS = new Set(['Q13577382', 'Q12599371', 'Q871311', 'Q525586', 'Q16162787', 'Q16726459']);
 // 위키데이터에 한 나라 요리로 적혀 있지만 요리가 아니거나 그 나라 요리로 보기 어려워 사람이 확인해 뺀 항목입니다
 const EXCLUDED = new Map([
   // 요리가 아닌 곡물, 채소, 견과, 가루, 녹말, 기름, 설탕, 향신료, 허브 같은 재료
@@ -134,8 +139,9 @@ const EXCLUDED = new Map([
   ['Q13317', '요구르트'],
   ['Q173265', '감자칩'],
   ['Q215348', '치즈케이크'],
-  // 한 가지 음료가 아니라 그 나라의 맥주를 두루 다루는 글
+  // 한 가지 음식이나 음료가 아니라 그 나라의 맥주나 피자를 두루 다루는 글
   ['Q348229', '벨기에의 맥주'],
+  ['Q129590051', '북한의 피자'],
 ]);
 // 위키데이터 설명이 요리와 관계없는 글로 훼손돼 있어 사람이 확인하고 그 언어 설명을 싣지 않는 항목입니다. 위키데이터에서 고쳐지면 지웁니다
 const HIDDEN_DESC = new Map([['Q3359952', 'en']]);
@@ -210,7 +216,7 @@ const values = (e, p) =>
 // 1. 나라마다 후보를 모읍니다: 요리 분류가 그 나라 요리이거나 그 일부인 항목, 원산지가 그 나라인 음식이나 요리, 그 나라 요리 항목의 하위 항목
 //    한국어 이름이 없는 항목은 사전에 넣지 않으므로 질의에서 미리 거릅니다
 //    나라는 3단계에서 항목에 직접 적힌 요리 분류, 일부, 원산지로 정하고, 직접 적힌 나라가 없는 하위 항목만 상위 항목의 나라를 물려받습니다.
-//    상위 항목은 두 나라 이하의 요리로 적혀 있고 EXCLUDED에 없어야 합니다. 나라 수는 위키데이터의 국가 요리 항목과 이 사전의 나라 요리 항목으로 셉니다.
+//    상위 항목은 두 나라 이하의 요리로 적혀 있고 EXCLUDED에 없어야 합니다. 나라 수는 위키데이터의 국가 요리 항목과 이 사전의 나라 요리 항목으로 세고, 한국 요리와 대한민국 요리처럼 이 사전의 한 나라에 묶인 요리 항목은 한 나라로 셉니다.
 //    팬케이크나 파이처럼 셋 이상의 나라 요리로 적힌 넓은 항목 아래의 도라야키에 그 나라들이 모두 붙지 않게 하려는 것입니다.
 //    직접 적힌 나라를 앞세우므로 러시아와 우크라이나 요리로 적힌 호박 죽 아래의 호박죽은 원산지대로 한국만, 스페인과 포르투갈 요리로 적힌 엠부티도 아래의 페퍼로니는 미국만 붙습니다.
 //    이 사전에 넣은 나라만 세지 않고 모든 국가 요리를 세므로 나라를 넣고 빼도 다른 나라 항목이 바뀌지 않습니다
@@ -219,16 +225,17 @@ const qid = (b, key = 'item') => b[key].value.split('/').pop();
 const queried = new Set();
 const children = [];
 for (const c of COUNTRIES) {
+  const cs = cuisinesOf(c).map((x) => 'wd:' + x).join(' ');
   const direct = new Set([
-    ...(await sparql(`SELECT DISTINCT ?item WHERE { ?item wdt:P2012 wd:${c.cuisine} . ${KO} }`)),
-    ...(await sparql(`SELECT DISTINCT ?item WHERE { ?item wdt:P361 wd:${c.cuisine} . ${KO} }`)),
+    ...(await sparql(`SELECT DISTINCT ?item WHERE { VALUES ?c { ${cs} } ?item wdt:P2012 ?c . ${KO} }`)),
+    ...(await sparql(`SELECT DISTINCT ?item WHERE { VALUES ?c { ${cs} } ?item wdt:P361 ?c . ${KO} }`)),
     ...(await sparql(`SELECT DISTINCT ?item WHERE {
       VALUES ?country { ${c.origin.map((x) => 'wd:' + x).join(' ')} }
       ?item wdt:P495 ?country . ?item wdt:P31|wdt:P279 ?cls . ?cls wdt:P279* wd:${c.originClass} .
       hint:Prior hint:gearing "forward" . ${KO}
     }`)),
   ]);
-  const sub = (await sparqlRows(`SELECT DISTINCT ?x ?item WHERE { ?x wdt:P2012 wd:${c.cuisine} . ?item wdt:P279|wdt:P31 ?x . ${KO} }`)).map((b) => [qid(b), qid(b, 'x'), c.name]);
+  const sub = (await sparqlRows(`SELECT DISTINCT ?x ?item WHERE { VALUES ?c { ${cs} } ?x wdt:P2012 ?c . ?item wdt:P279|wdt:P31 ?x . ${KO} }`)).map((b) => [qid(b), qid(b, 'x'), c.name]);
   children.push(...sub);
   const total = new Set([...direct, ...sub.map(([id]) => id)]).size;
   console.log(c.name, '후보', total);
@@ -236,7 +243,6 @@ for (const c of COUNTRIES) {
   for (const id of direct) queried.add(id);
 }
 const NATIONAL = 'Q1968435';
-const ourCuisines = new Set(COUNTRIES.map((c) => c.cuisine));
 const parentCuisines = new Map();
 for (const ids of chunks([...new Set(children.map(([, parent]) => parent))], 300)) {
   const rows = await sparqlRows(`SELECT ?x ?c ?national WHERE {
@@ -245,7 +251,7 @@ for (const ids of chunks([...new Set(children.map(([, parent]) => parent))], 300
   for (const b of rows) {
     const x = qid(b, 'x');
     const c = qid(b, 'c');
-    if (b.national.value === 'true' || ourCuisines.has(c)) parentCuisines.set(x, new Set([...(parentCuisines.get(x) ?? []), c]));
+    if (b.national.value === 'true' || byCuisine.has(c)) parentCuisines.set(x, new Set([...(parentCuisines.get(x) ?? []), byCuisine.get(c) ?? c]));
   }
 }
 const BROAD = 3;
@@ -272,7 +278,6 @@ for (const ids of chunks([...food], 50)) {
   Object.assign(entities, j.entities);
 }
 // 나라를 정합니다. 질의 서비스가 늦게 반영돼 직접 적힌 나라가 그 사이 지워진 항목은 나라가 비므로 넣지 않습니다
-const byCuisine = new Map(COUNTRIES.map((c) => [c.cuisine, c.name]));
 const byOrigin = new Map(COUNTRIES.flatMap((c) => c.origin.map((o) => [o, c.name])));
 const countryOf = new Map();
 for (const e of Object.values(entities)) {
@@ -308,10 +313,18 @@ for (const ids of chunks([...refIds], 400)) {
 }
 
 // 5. 사진의 이용 조건을 파일마다 확인합니다
+//    사진 하나는 한 항목에만 씁니다. 여러 항목이 같은 사진을 쓰면 이전 자료에서 그 사진을 쓰던 항목에 그대로 두고, 그런 항목이 없으면 마지막 항목에 둡니다.
+//    질의 결과의 순서는 실행마다 달라지므로 이전 자료를 앞세워 진주비빔밥과 육회비빔밥처럼 같은 사진을 쓰는 항목 사이를 사진이 오가지 않게 합니다
+const old = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : null;
+const fileTitle = (page) => decodeURIComponent(page.split('/wiki/')[1] ?? '').replaceAll('_', ' ');
+const photoOwner = new Map((old?.dishes || []).filter((d) => d.image).map((d) => [fileTitle(d.image.page), d.id]));
 const files = new Map();
 for (const e of dishes) {
   const f = values(e, 'P18')[0];
-  if (typeof f === 'string') files.set('File:' + f.replaceAll('_', ' '), e.id);
+  if (typeof f !== 'string') continue;
+  const title = 'File:' + f.replaceAll('_', ' ');
+  // 처음 나온 사진은 이 항목에 두고, 이미 다른 항목에 둔 사진은 그 항목이 이전 자료의 주인이 아닐 때만 옮깁니다
+  if (!files.has(title) || files.get(title) !== photoOwner.get(title)) files.set(title, e.id);
 }
 const images = {};
 for (const titles of chunks([...files.keys()], 50)) {
@@ -364,7 +377,6 @@ const list = dishes
   .sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.id.localeCompare(b.id));
 
 if (new Set(list.map((d) => d.id)).size !== list.length) throw Error('항목 ID가 겹칩니다');
-const old = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : null;
 const missing = (old?.dishes || []).filter((d) => !list.some((x) => x.id === d.id));
 if (missing.length) throw Error('이전 자료에 있던 항목이 빠졌습니다. 위키데이터에서 합쳐졌는지 확인한 뒤 직접 지워 주세요: ' + missing.map((d) => d.id + ' ' + d.name).join(', '));
 if (old && JSON.stringify(old.dishes) === JSON.stringify(list)) {
@@ -377,7 +389,7 @@ const data = {
     url: 'https://www.wikidata.org/wiki/Wikidata:Licensing',
     license: 'CC0 1.0',
     fetchedAt: new Date().toISOString().slice(0, 10),
-    rule: '나라마다 요리 분류가 그 나라 요리이거나 그 요리의 일부인 음식, 그런 요리의 하위 항목, 원산지가 그 나라인 음식 가운데 한국어 이름이 한글로 적힌 항목. 나라는 항목에 직접 적힌 요리 분류, 일부, 원산지로 정하고, 직접 적힌 나라가 없는 하위 항목만 두 나라 이하의 요리로 적힌 상위 항목의 나라를 물려받습니다. 원산지로 고를 때 한국은 대한민국, 조선민주주의인민공화국, 한국이 원산지인 음식을 모두 받고, 다른 나라는 와인과 농산물 품종 같은 항목이 많아 요리 분류에 속하는 항목만 받습니다. 음식점, 상표, 제조사가 있는 상품과 사람이 확인해 요리가 아니거나 그 나라 요리로 보기 어려운 항목은 뺍니다. 나라는 한국어 이름이 한글로 적힌 요리가 10개 이상인 곳만 넣고, 나라 고르기의 지역 묶음은 유엔 통계국 M49 지역 구분을 따릅니다.',
+    rule: '나라마다 요리 분류가 그 나라 요리이거나 그 요리의 일부인 음식, 그런 요리의 하위 항목, 원산지가 그 나라인 음식 가운데 한국어 이름이 한글로 적힌 항목. 한국은 한국 요리와 그 하위 분류인 대한민국 요리, 조선민주주의인민공화국 요리를 모두 한국 요리로 봅니다. 나라는 항목에 직접 적힌 요리 분류, 일부, 원산지로 정하고, 직접 적힌 나라가 없는 하위 항목만 두 나라 이하의 요리로 적힌 상위 항목의 나라를 물려받습니다. 원산지로 고를 때 한국은 대한민국, 조선민주주의인민공화국, 한국이 원산지인 음식을 모두 받고, 다른 나라는 와인과 농산물 품종 같은 항목이 많아 요리 분류에 속하는 항목만 받습니다. 음식점, 상표, 제조사가 있는 상품과 사람이 확인해 요리가 아니거나 그 나라 요리로 보기 어려운 항목은 뺍니다. 나라는 한국어 이름이 한글로 적힌 요리가 10개 이상인 곳만 넣고, 나라 고르기의 지역 묶음은 유엔 통계국 M49 지역 구분을 따릅니다.',
     countries: COUNTRIES.map((c) => ({ name: c.name, cuisine: c.cuisine, region: c.region })),
   },
   images: { name: '위키미디어 공용', url: 'https://commons.wikimedia.org/', note: '사진마다 지은이와 이용 조건을 따로 적습니다.' },
