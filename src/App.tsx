@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { DishesPage } from './DishesPage';
+import { FridgePage } from './FridgePage';
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { ShoppingPage } from './ShoppingPage';
@@ -40,6 +41,7 @@ const NAV = [
   { to: '/', label: '레시피' },
   { to: '/new', label: '새 레시피' },
   { to: '/log', label: '요리 기록' },
+  { to: '/fridge', label: '재료로 찾기' },
   { to: '/shopping', label: '장보기' },
   { to: '/dishes', label: '요리 사전' },
   { to: '/units', label: '계량' },
@@ -95,6 +97,7 @@ export function App() {
         <Route path="/log" element={waiting ?? <LogPage recipes={all} logs={logs} removeLog={removeLog} />} />
         <Route path="/shopping" element={<ShoppingPage items={shopping} setItems={setShopping} recipeIds={recipeIds} />} />
         <Route path="/dishes" element={<DishesPage recipes={all} />} />
+        <Route path="/fridge" element={waiting ?? <FridgePage recipes={all} />} />
         <Route path="/units" element={<UnitsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/status" element={<StatusPage />} />

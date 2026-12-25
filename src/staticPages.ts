@@ -17,6 +17,7 @@ export function routePages(): Record<string, string[]> {
     '/shopping': ['shopping'],
     '/dishes': ['dishes'],
     '/units': ['units'],
+    '/fridge': ['fridge'],
     '/login': ['login'],
     '/status': ['status'],
     '/sync': ['sync'],

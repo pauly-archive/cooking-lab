@@ -35,6 +35,8 @@ flowchart LR
 | --- | --- |
 | `src/main.tsx` | 앱 시작과 라우터 연결 |
 | `src/App.tsx` | 경로와 레시피 목록과 상세와 입력과 요리 기록과 계량과 안내 화면 |
+| `src/FridgePage.tsx` | 냉장고 재료로 찾기 화면 |
+| `src/fridge.ts` | 재료 이름 정리와 기본 양념 목록과 가진 재료 비율로 레시피 고르기 |
 | `src/ShoppingPage.tsx` | 장보기 화면 |
 | `src/shopping.ts` | 장보기 항목 만들기와 중복 막기와 레시피별 묶기와 같은 재료 합쳐 보기와 복사 글 |
 | `src/DishesPage.tsx` | 요리 사전 화면과 나라 지역 묶음 |
@@ -95,7 +97,7 @@ flowchart LR
 
 - Vite 의 base 와 라우터 기준 경로는 `/cooking-lab/` 입니다
 - GitHub Pages 는 단일 페이지 앱 경로를 모르므로 빌드할 때 `index.html` 을 `404.html` 로 복사합니다. 목록에 없는 주소로 바로 들어오면 HTTP 상태는 404 이지만 화면은 정상으로 열립니다
-- 빌드할 때 `src/staticPages.ts` 가 고른 주소마다 `index.html` 과 같은 내용의 html 도 만듭니다. 화면 주소 아홉 개와 공개 레시피마다 있는 `/r/<ID>` 주소는 바로 들어와도 HTTP 상태가 200 입니다. 예를 들어 `/cooking-lab/dishes` 는 `dishes.html` 이 받습니다
+- 빌드할 때 `src/staticPages.ts` 가 고른 주소마다 `index.html` 과 같은 내용의 html 도 만듭니다. 화면 주소 열 개와 공개 레시피마다 있는 `/r/<ID>` 주소는 바로 들어와도 HTTP 상태가 200 입니다. 예를 들어 `/cooking-lab/dishes` 는 `dishes.html` 이 받습니다
 - 내 레시피와 고치기 화면 주소는 브라우저에만 있는 자료라 미리 만들 수 없어 지금도 404 상태로 열립니다
 - `src/staticPages.test.ts` 가 `App.tsx` 의 경로를 빠짐없이 다루는지 확인합니다
 - 빌드할 때 `dist/routes.json` 도 만듭니다. 모양은 `{ "app": "cooking-lab", "routes": ["", "about", "dishes", ...] }` 이고 실제 서버에서 200 이어야 하는 첫 화면 `""` 과 위의 주소별 html 주소를 모두 담습니다. 생성 시각처럼 빌드마다 바뀌는 값은 넣지 않습니다
