@@ -133,6 +133,18 @@ describe('요리 사전 자료', () => {
     expect(encebollado?.en).toBe('');
     expect(encebollado?.descEn ?? '').toBe('');
   });
+
+  it('다른 요리 이름으로 잘못 적힌 한국어 이름은 확인한 이름으로 싣고 이름 순서를 지킵니다', () => {
+    // 위키데이터 한국어 이름은 피로슈키지만 영어 pierogi, 폴란드어 pierogi gotowane 이고 한국어 위키백과 문서 제목은 피에로기입니다
+    const pierogi = data.dishes.find((x) => x.id === 'Q697800');
+    expect(pierogi?.name).toBe('피에로기');
+    expect(pierogi?.en).toBe('pierogi');
+    expect(pierogi?.wiki).toBe('https://ko.wikipedia.org/wiki/' + encodeURIComponent('피에로기'));
+    expect(data.dishes.find((x) => x.id === 'Q11838743')?.name).toBe('피로조크');
+    expect(data.dishes.some((x) => x.name === '피로슈키')).toBe(false);
+    const names = data.dishes.map((x) => x.name);
+    for (let i = 1; i < names.length; i++) expect(names[i - 1].localeCompare(names[i], 'ko')).toBeLessThanOrEqual(0);
+  });
 });
 
 describe('요리 사전 찾기', () => {

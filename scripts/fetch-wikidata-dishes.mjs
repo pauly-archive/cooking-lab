@@ -184,6 +184,11 @@ const HIDDEN_DESC = new Map([['Q3359952', 'en'], ['Q3053734', 'en'], ['Q1703796'
 // 위키데이터 이름 자리에 요리 이름이 아닌 문장이 잘못 적혀 있어 사람이 확인하고 그 언어 이름을 싣지 않는 항목입니다. 위키데이터에서 고쳐지면 지웁니다
 // 엔세보야도는 영어 이름 자리에 과야킬에서 생겨났다는 스페인어 문장이 적혀 있습니다
 const HIDDEN_LABEL = new Map([['Q3053734', 'en']]);
+// 위키데이터 한국어 이름이 다른 요리의 이름으로 잘못 적혀 있어 사람이 확인하고 바꿔 싣는 한국어 이름입니다. 위키데이터에서 고쳐지면 지웁니다
+// Q697800 은 영어 이름 pierogi, 폴란드어 이름 pierogi gotowane 인 동유럽식 만두인데 한국어 이름이 러시아 빵 피로시키의 다른 표기인 피로슈키로 적혀 있습니다.
+// 이 항목에 이어진 한국어 위키백과 문서 제목 피에로기를 씁니다. 그 문서 첫 문장은 "피에로기(pierogi)는 동유럽식 덤플링이다." 입니다.
+// 2026-12-25 에 위키데이터 API wbgetentities(ids=Q697800, 언어 en ko pl ru)와 한국어 위키백과 문서로 확인했습니다. 피로시키는 이 사전에 Q11838743 피로조크로 따로 있습니다
+const FIXED_LABEL = new Map([['Q697800', '피에로기']]);
 // 위키데이터 사진이 그 요리가 아닌 파일로 적혀 있어 사람이 확인하고 싣지 않는 사진입니다. 위키데이터에서 고쳐지면 지웁니다
 // 하우카르들은 2026-12-08 에 임시 계정이 사진을 64x32 크기의 관계없는 그림으로 바꾸고 영어 설명을 oi 로 바꿨습니다
 // 콘드레의 사진은 위키미디어 공용과 영어 위키백과에서 다른 카메룬 요리인 코키 사진으로 쓰는 파일입니다
@@ -409,7 +414,7 @@ const list = dishes
     const title = e.sitelinks?.kowiki?.title;
     return {
       id: e.id,
-      name: tidy(e.labels.ko.value),
+      name: FIXED_LABEL.get(e.id) ?? tidy(e.labels.ko.value),
       en: HIDDEN_LABEL.get(e.id) === 'en' ? '' : tidy(e.labels?.en?.value),
       countries: countryOf.get(e.id),
       desc: ko,
