@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Note, PageHeader, Section, Segmented } from './ui';
 import { checkEmail, checkPassword, PASSWORD_MIN } from './policy';
-import { API_BASE, connect, disconnect, renderGoogleButton, syncNow, useCloud, withdraw, guestRecords, importGuest, resolveConflict, conflictBackup } from './sync';
+import { conflictBackup, conflictFile, saveFile } from './backup';
+import { API_BASE, connect, disconnect, renderGoogleButton, syncNow, useCloud, withdraw, guestRecords, importGuest, resolveConflict } from './sync';
 
 /** Music Lab 의 로그인 화면과 같은 구성: 구글 계정, 이메일 계정, 회원 탈퇴 */
 export function LoginPage() {
@@ -75,13 +76,7 @@ function GoogleBox() {
         </div>
       ) : null}
       {enabled && conflictBackup() ? (
-        <button type="button" className="btn btn-sm mt-2" onClick={() => {
-          const data = conflictBackup();
-          if (!data) return;
-          const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-          const a = document.createElement('a');
-          a.href = url; a.download = 'sync-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }}>충돌 백업 내보내기</button>
+        <button type="button" className="btn btn-sm mt-2" onClick={() => { const f = conflictFile(); if (f) saveFile(f); }}>충돌 사본 내려받기</button>
       ) : null}
       {needButton ? <div ref={btn} className={enabled ? 'mt-3' : ''} /> : null}
       {!enabled ? (

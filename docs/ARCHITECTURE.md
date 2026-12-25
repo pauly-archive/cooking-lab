@@ -42,7 +42,10 @@ flowchart LR
 | `src/publicRecipes.ts` | 공개 레시피 세 가지 자료를 합치고 번역을 붙이는 묶음 |
 | `src/publicSources.ts` | 공개 레시피 출처 이름과 ID 규칙 |
 | `src/wikitext.ts` | 위키북스 위키 문법 해석 |
-| `src/store.ts` | 브라우저 저장과 계정별 공간과 내보내기와 불러오기 |
+| `src/store.ts` | 브라우저 저장과 계정별 공간과 불러온 기록 합치기 |
+| `src/common.ts` | pauly-archive 앱 공통 백업 형식과 저장 공간 계산과 최근 문제 기록 |
+| `src/backup.ts` | 기록 내보내기와 불러오기와 충돌 사본 |
+| `src/BackupButtons.tsx` | 기록 내보내기, 불러오기, 충돌 사본 내려받기 버튼 |
 | `src/sync.ts` | Google 로그인과 pauly-api 동기화와 탈퇴 |
 | `src/LoginPage.tsx` | 로그인 화면 |
 | `src/policy.ts` | 이메일 가입 입력 규칙 |
@@ -71,13 +74,17 @@ flowchart LR
 | `shopping` | 장보기 목록 | 예 |
 | `theme` | 테마 | 아니요 |
 | `cloud` | 동기화 연결 상태와 마지막 버전 | 아니요 |
-| `conflict-backup` | 충돌 해결 때 남긴 반대쪽 기록 | 아니요 |
+| `conflict-backup` | 충돌을 풀거나 파일을 불러오기 전에 남긴 사본. 공통 백업 형식이고 하나만 둡니다 | 아니요 |
 | `active-owner` | 지금 로그인한 계정의 내부 ID | 아니요 |
 
 - 로그인하지 않으면 `cooking-lab:` 바로 아래 키를 씁니다
 - 로그인하면 `cooking-lab:account:<내부 ID>:` 아래 키를 씁니다. 계정마다 공간이 나뉘고 비로그인 기록은 사용자가 가져오기를 누를 때만 복사합니다
 - `useStored` 훅이 키마다 형식 검사 함수를 받습니다. 형식이 맞지 않는 값은 쓰지 않고 기본값을 보여 줍니다
-- 내보내기 파일은 `{ app, exportedAt, data }` 모양이고 다른 앱의 파일은 불러오지 않습니다
+- 내보내기 파일과 충돌 사본은 pauly-archive 공통 백업 형식 `{ format: "pauly-archive-backup", version: 1, app: "cooking-lab", kind: "export" | "conflict-backup", exportedAt, data }` 입니다. 형식은 `src/common.ts` 에 있고 다른 앱과 같습니다
+- `data` 는 동기화가 서버에 올리는 것과 같은 기록이고 키는 `cooking-lab:` 과 계정 접두사를 뺀 이름입니다. 지금 보고 있는 저장 공간만 담습니다
+- 파일 이름은 `cooking-lab-backup-YYYY-MM-DD.json` 과 `cooking-lab-conflict-backup-YYYY-MM-DD.json` 입니다. 충돌 사본 파일의 날짜는 사본을 남긴 날입니다
+- 불러오기는 공통 형식과 예전 형식 `{ app, exportedAt, data }` 를 읽고 다른 앱 파일과 다른 버전과 깨진 JSON 은 이유를 보여 주며 거절합니다. 값은 키마다 기존 검사 함수(`isRecipe`, `isLog`, `isShoppingItem`, 글자 목록)로 항목마다 확인하고 맞지 않는 항목과 이 앱이 쓰지 않는 키는 버린 뒤 그 수를 알려 줍니다
+- 확인 창을 거친 뒤 지금 기록을 `conflict-backup` 에 남기고 파일 기록을 키 단위로 합칩니다. 같은 키는 파일이 이기고 나머지 키는 그대로 둡니다. 로그인 중이면 평소 자동 동기화가 올립니다
 
 ## 경로와 배포 주소
 

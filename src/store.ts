@@ -109,16 +109,13 @@ export function useStored<T>(key: string, fallback: T, isValid: (x: unknown) => 
   return [entry.scope === recordPrefix() ? entry.value : load(key, fallback, isValid), setValue] as const;
 }
 export const newId = () => crypto.randomUUID();
-export function exportAll(): string {
-  return JSON.stringify({ app: APP, exportedAt: new Date().toISOString(), data: records() }, null, 2);
-}
-export function importAll(text: string): number {
-  const parsed = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
-  if (parsed.app !== APP || !isObj(parsed.data)) throw new Error('다른 앱의 파일입니다.');
-  const valid = Object.entries(parsed.data).filter(([k]) => !reserved(k));
-  replaceLocal({ ...records(), ...Object.fromEntries(valid) });
+/**
+ * 가져온 기록을 지금 저장 공간에 키 단위로 합칩니다. 같은 키는 새 값이 이기고 나머지 키는 그대로 둡니다.
+ * 파일 읽기와 검사, 충돌 사본 남기기는 backup.ts 가 맡습니다. 로그인 중이면 평소 자동 동기화가 올립니다.
+ */
+export function mergeLocal(data: Record<string, unknown>) {
+  replaceLocal({ ...records(), ...Object.fromEntries(Object.entries(data).filter(([k]) => !reserved(k))) });
   window.dispatchEvent(new CustomEvent(CHANGED, { detail: 'import' }));
-  return valid.length;
 }
 
 export const isArrayOf =
