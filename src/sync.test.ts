@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyBackup, exportFile, readBackup } from './backup';
 import { APP, PREFIX, recordPrefix, save, selectOwner } from './store';
-import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, startAutoSync, syncNow, withdraw, writeRemote } from './sync';
+import { statusLog } from './statusLog';
+import { connect, disconnect, getCloud, guestRecords, LOCAL_ONLY, planSync, readClaims, reloadAccount, snapshot, startAutoSync, syncNow, withdraw, writeRemote } from './sync';
 
 const b64 = (o: unknown) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const jwt = (id: string, exp = Math.floor(Date.now() / 1000) + 3600) => `h.${b64({ exp, email: id + '@example.com', name: id, sub: id })}.s`;
@@ -237,5 +238,42 @@ describe('로그인은 탭 세션 동안만 이어집니다', () => {
     await connect(jwt('a'), s.f);
     expect(getCloud().status).toBe('synced');
     expect(recordPrefix()).toBe(PREFIX + 'account:a:');
+  });
+});
+
+describe('최근 문제 기록', () => {
+  beforeEach(() => { disconnect(); localStorage.clear(); sessionStorage.clear(); statusLog.clear(); });
+  afterEach(() => { vi.unstubAllGlobals(); });
+  const kinds = () => statusLog.list().map((e) => e.kind);
+
+  it('동기화 오류와 충돌과 로그인 만료와 저장 공간 부족을 남기고 기록과 동기화에는 넣지 않습니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    save('list', [1]);
+    await syncNow((() => Promise.reject(new Error('offline'))) as typeof fetch);
+    expect(kinds()[0]).toBe('sync');
+    await syncNow(s.f);
+    s.set('a', 9, { list: [2] }); save('list', [3]); await syncNow(s.f);
+    expect(kinds()[0]).toBe('conflict');
+    sessionStorage.setItem(APP + ':id-token', JSON.stringify({ token: jwt('a'), owner: 'a' }));
+    await syncNow((async () => new Response('{}', { status: 401 })) as typeof fetch);
+    expect(kinds()[0]).toBe('auth');
+    vi.stubGlobal('fetch', s.f);
+    const stop = startAutoSync(10);
+    window.dispatchEvent(new Event(APP + ':storage-error'));
+    stop();
+    expect(kinds()[0]).toBe('storage');
+    // 앱 전체에 하나만 두고 계정 공간이나 비로그인 기록으로 읽히지 않습니다
+    expect(localStorage.getItem(APP + ':status-log')).toContain('conflict');
+    expect(snapshot()).not.toHaveProperty('status-log');
+    expect(guestRecords()).toEqual({});
+    expect(LOCAL_ONLY.has('status-log')).toBe(true);
+    expect(JSON.stringify(s.get('a')?.value.data)).not.toContain('status-log');
+  });
+
+  it('탭을 열어 둔 채 토큰이 만료되면 로그인 만료를 한 번 남깁니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    sessionStorage.setItem(APP + ':id-token', JSON.stringify({ token: jwt('a', 1), owner: 'a' }));
+    await syncNow(s.f); await syncNow(s.f);
+    expect(kinds()).toEqual(['auth']);
   });
 });

@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
 import { applyBackup, conflictBackup, conflictFile, exportFile, importQuestion, planSummary, readBackup, saveFile } from './backup';
+import { statusLog } from './statusLog';
 
 /**
  * 기록 내보내기, 불러오기, 충돌 사본 내려받기 버튼입니다. 파일은 pauly-archive 공통 백업 형식입니다.
@@ -9,6 +10,11 @@ export function BackupButtons({ conflict = true }: { conflict?: boolean }) {
   const [msg, setMsg] = useState('');
   // 불러오기 뒤 충돌 사본 버튼을 다시 그리려고 둡니다
   const [, setVersion] = useState(0);
+  /** 실패는 알림과 함께 최근 문제에도 남깁니다 */
+  const fail = (message: string) => {
+    setMsg(message);
+    statusLog.add('import', message);
+  };
 
   const upload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -18,12 +24,12 @@ export function BackupButtons({ conflict = true }: { conflict?: boolean }) {
     try {
       text = await file.text();
     } catch {
-      setMsg('파일을 읽지 못했습니다.');
+      fail('기록 파일을 읽지 못했습니다.');
       return;
     }
     const r = readBackup(text);
     if (!r.ok) {
-      setMsg(`불러오지 못했습니다. ${r.error}`);
+      fail(`기록 파일을 불러오지 못했습니다. ${r.error}`);
       return;
     }
     if (!window.confirm(importQuestion(r.plan))) {
@@ -34,7 +40,7 @@ export function BackupButtons({ conflict = true }: { conflict?: boolean }) {
     try {
       kept = applyBackup(r.plan);
     } catch {
-      setMsg('브라우저 저장 공간이 부족해 불러오지 못했습니다. 지금 기록은 그대로 남아 있습니다.');
+      fail('브라우저 저장 공간이 부족해 기록 파일을 불러오지 못했습니다. 지금 기록은 그대로 남아 있습니다.');
       return;
     }
     setVersion((v) => v + 1);

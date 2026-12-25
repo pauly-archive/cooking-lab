@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { cn } from './ui';
 import { BackupButtons } from './BackupButtons';
 
@@ -65,6 +65,12 @@ export function Layout({ title, nav, children, footer }: { title: string; nav: N
           {footer}
           <p>기록은 이 브라우저에 저장됩니다. 로그인하면 서버와 자동으로 맞추고, 로그인하지 않아도 파일로 내보내 백업할 수 있습니다.</p>
           <BackupButtons />
+          <p>
+            <Link className="link" to="/status">
+              저장 상태
+            </Link>
+            에서 브라우저 저장 공간과 동기화 상태와 최근 문제를 봅니다.
+          </p>
           <p>
             개인 학습용 비영리 프로젝트입니다. <a className="link" href="https://github.com/pauly-archive/cooking-lab">소스 코드</a>
           </p>

@@ -4,6 +4,7 @@ import { DishesPage } from './DishesPage';
 import { Layout } from './Layout';
 import { LoginPage } from './LoginPage';
 import { ShoppingPage } from './ShoppingPage';
+import { StatusPage } from './StatusPage';
 import { addItems, isShoppingItem, itemsFromRecipe, type ShoppingItem } from './shopping';
 import { startAutoSync } from './sync';
 import { isArrayOf, isStr, newId, useStored } from './store';
@@ -96,6 +97,7 @@ export function App() {
         <Route path="/dishes" element={<DishesPage recipes={all} />} />
         <Route path="/units" element={<UnitsPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/status" element={<StatusPage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/">레시피로 돌아가기</TextLink></p>} />
@@ -597,7 +599,7 @@ function About() {
           <li>요리 기록과 평점</li>
           <li>레시피 재료를 장보기 목록에 담고 산 것을 체크하기</li>
           <li>계량 단위 환산</li>
-          <li>기록 파일로 내보내기와 불러오기</li>
+          <li>기록 파일로 내보내기와 불러오기, 저장 공간과 동기화 상태와 최근 문제를 보는 저장 상태 화면</li>
           <li>공개 레시피 둘러보기. 식품의약품안전처, 미국 NHLBI, 위키북스 요리책 자료입니다</li>
           <li>위키데이터의 여러 나라 요리 항목을 이름, 분류, 재료, 나라로 찾는 요리 사전</li>
           <li>구글 로그인과 자동 동기화, 회원 탈퇴. 로그인하지 않아도 모든 기능이 동작합니다</li>

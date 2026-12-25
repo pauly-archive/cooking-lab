@@ -48,6 +48,8 @@ flowchart LR
 | `src/BackupButtons.tsx` | 기록 내보내기, 불러오기, 충돌 사본 내려받기 버튼 |
 | `src/sync.ts` | Google 로그인과 pauly-api 동기화와 탈퇴 |
 | `src/LoginPage.tsx` | 로그인 화면 |
+| `src/StatusPage.tsx` | 저장 상태 화면 |
+| `src/statusLog.ts` | 최근 문제 기록 |
 | `src/policy.ts` | 이메일 가입 입력 규칙 |
 | `src/Layout.tsx` | 머리글과 메뉴와 바닥글과 테마 |
 | `src/ui.tsx` | 공통 화면 부품 |
@@ -76,8 +78,11 @@ flowchart LR
 | `cloud` | 동기화 연결 상태와 마지막 버전 | 아니요 |
 | `conflict-backup` | 충돌을 풀거나 파일을 불러오기 전에 남긴 사본. 공통 백업 형식이고 하나만 둡니다 | 아니요 |
 | `active-owner` | 지금 로그인한 계정의 내부 ID | 아니요 |
+| `status-log` | 최근 문제 20개. 계정 공간 밖에 하나만 둡니다 | 아니요 |
 
 - 로그인하지 않으면 `cooking-lab:` 바로 아래 키를 씁니다
+- `theme` 과 `cloud` 와 `conflict-backup` 과 `active-owner` 와 `status-log` 는 기록이 아니라서 내보내기와 동기화와 비로그인 기록 가져오기에 넣지 않습니다
+- 같은 주소의 앱들은 브라우저 저장 공간을 함께 씁니다. MDN 의 Storage quotas and eviction criteria 문서(https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria#web_storage)에 "Browsers can store up to 5 MiB of local storage, and 5 MiB of session storage per origin." 라고 적혀 있습니다(2026-12-25 확인). 저장 상태 화면의 약 5 MiB 는 이 문장을 따른 어림값입니다
 - 로그인하면 `cooking-lab:account:<내부 ID>:` 아래 키를 씁니다. 계정마다 공간이 나뉘고 비로그인 기록은 사용자가 가져오기를 누를 때만 복사합니다
 - `useStored` 훅이 키마다 형식 검사 함수를 받습니다. 형식이 맞지 않는 값은 쓰지 않고 기본값을 보여 줍니다
 - 내보내기 파일과 충돌 사본은 pauly-archive 공통 백업 형식 `{ format: "pauly-archive-backup", version: 1, app: "cooking-lab", kind: "export" | "conflict-backup", exportedAt, data }` 입니다. 형식은 `src/common.ts` 에 있고 다른 앱과 같습니다
@@ -90,7 +95,7 @@ flowchart LR
 
 - Vite 의 base 와 라우터 기준 경로는 `/cooking-lab/` 입니다
 - GitHub Pages 는 단일 페이지 앱 경로를 모르므로 빌드할 때 `index.html` 을 `404.html` 로 복사합니다. 목록에 없는 주소로 바로 들어오면 HTTP 상태는 404 이지만 화면은 정상으로 열립니다
-- 빌드할 때 `src/staticPages.ts` 가 고른 주소마다 `index.html` 과 같은 내용의 html 도 만듭니다. 화면 주소 여덟 개와 공개 레시피마다 있는 `/r/<ID>` 주소는 바로 들어와도 HTTP 상태가 200 입니다. 예를 들어 `/cooking-lab/dishes` 는 `dishes.html` 이 받습니다
+- 빌드할 때 `src/staticPages.ts` 가 고른 주소마다 `index.html` 과 같은 내용의 html 도 만듭니다. 화면 주소 아홉 개와 공개 레시피마다 있는 `/r/<ID>` 주소는 바로 들어와도 HTTP 상태가 200 입니다. 예를 들어 `/cooking-lab/dishes` 는 `dishes.html` 이 받습니다
 - 내 레시피와 고치기 화면 주소는 브라우저에만 있는 자료라 미리 만들 수 없어 지금도 404 상태로 열립니다
 - `src/staticPages.test.ts` 가 `App.tsx` 의 경로를 빠짐없이 다루는지 확인합니다
 

@@ -27,7 +27,9 @@ export function owner(): string | null {
   } catch { return null; }
 }
 export const recordPrefix = (id: string | null = owner()) => id ? PREFIX + 'account:' + encodeURIComponent(id) + ':' : PREFIX;
-const reserved = (key: string) => key.includes(':') || ['theme', 'cloud', 'sync-meta', 'conflict-backup', '__proto__', 'constructor', 'prototype'].includes(key);
+// 기록이 아니라 이 브라우저의 설정과 상태라서 내보내기와 동기화에 넣지 않는 키입니다.
+// active-owner 와 status-log 는 계정 공간 밖의 cooking-lab: 바로 아래에 있어 비로그인 기록으로 읽히지 않게 여기에 둡니다
+const reserved = (key: string) => key.includes(':') || ['theme', 'cloud', 'sync-meta', 'conflict-backup', 'active-owner', 'status-log', '__proto__', 'constructor', 'prototype'].includes(key);
 export function selectOwner(id: string | null) {
   sessionStorage.removeItem(OWNER_KEY);
   if (id) localStorage.setItem(OWNER_KEY, id);

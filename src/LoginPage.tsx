@@ -1,22 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Note, PageHeader, Section, Segmented } from './ui';
+import { Note, PageHeader, Section, Segmented, TextLink } from './ui';
 import { checkEmail, checkPassword, PASSWORD_MIN } from './policy';
 import { conflictBackup, conflictFile, saveFile } from './backup';
+import { statusLog } from './statusLog';
 import { API_BASE, connect, disconnect, renderGoogleButton, syncNow, useCloud, withdraw, guestRecords, importGuest, resolveConflict } from './sync';
 
 /** Music Lab 의 로그인 화면과 같은 구성: 구글 계정, 이메일 계정, 회원 탈퇴 */
-export function LoginPage() {
-  return (
-    <div className="max-w-xl">
-      <PageHeader title="로그인" desc="로그인하면 기록을 다른 기기에서도 이어서 볼 수 있습니다. 로그인하지 않아도 모든 기능을 쓸 수 있습니다." />
-      <GoogleBox />
-      <EmailBox />
-      <WithdrawSection />
-    </div>
-  );
-}
-
-const STATUS: Record<string, string> = {
+export const STATUS: Record<string, string> = {
+  off: '로그인하지 않았습니다. 기록은 이 브라우저에만 있습니다.',
   syncing: '동기화 중입니다.',
   pending: '이 브라우저에 저장했습니다. 서버 동기화를 기다립니다.',
   synced: '동기화되어 있습니다. 기록이 바뀌면 몇 초 뒤 자동으로 올립니다.',
@@ -24,6 +15,25 @@ const STATUS: Record<string, string> = {
   error: '동기화하지 못했습니다.',
   conflict: '기록 충돌을 확인해 주세요.',
 };
+
+export function LoginPage() {
+  return (
+    <div className="max-w-xl">
+      <PageHeader
+        title="로그인"
+        desc={
+          <>
+            로그인하면 기록을 다른 기기에서도 이어서 볼 수 있습니다. 로그인하지 않아도 모든 기능을 쓸 수 있습니다. 저장 공간과 동기화 상태와 최근 문제는{' '}
+            <TextLink to="/status">저장 상태</TextLink>에서 봅니다.
+          </>
+        }
+      />
+      <GoogleBox />
+      <EmailBox />
+      <WithdrawSection />
+    </div>
+  );
+}
 
 function GoogleBox() {
   const { enabled, email, name, status, error, lastSyncedAt } = useCloud();
@@ -33,9 +43,11 @@ function GoogleBox() {
 
   useEffect(() => {
     if (!needButton || !btn.current) return;
-    renderGoogleButton(btn.current, (t) => void connect(t), email || undefined).catch((e: unknown) =>
-      setLoadErr(e instanceof Error ? e.message : '구글 로그인 도구를 불러오지 못했습니다.'),
-    );
+    renderGoogleButton(btn.current, (t) => void connect(t), email || undefined).catch((e: unknown) => {
+      const message = e instanceof Error ? e.message : '구글 로그인 도구를 불러오지 못했습니다.';
+      setLoadErr(message);
+      statusLog.add('auth', message);
+    });
   }, [needButton, email]);
 
   return (
