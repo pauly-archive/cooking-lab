@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { APP, PREFIX, recordPrefix, save, selectOwner, exportAll, importAll } from './store';
-import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, syncNow, withdraw, writeRemote } from './sync';
+import { connect, disconnect, getCloud, planSync, readClaims, reloadAccount, snapshot, startAutoSync, syncNow, withdraw, writeRemote } from './sync';
 
 const b64 = (o: unknown) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const jwt = (id: string, exp = Math.floor(Date.now() / 1000) + 3600) => `h.${b64({ exp, email: id + '@example.com', name: id, sub: id })}.s`;
@@ -162,12 +162,77 @@ describe('계정별 동기화', () => {
     expect(snapshot()).toEqual({ list: ['b'] });
     expect(server.get('a')?.value.data).toEqual({ list: ['a'] });
   });
-  it('자동 재인증은 이전과 다른 계정을 활성화하지 않습니다', async () => {
-    const server = fakeServer();
-    await connect(jwt('a'), server.f);
-    await connect(jwt('b'), server.f, 'a');
-    expect(recordPrefix()).toBe(PREFIX + 'account:a:');
-    expect(server.get('b')).toBeUndefined();
+});
+
+describe('로그인은 탭 세션 동안만 이어집니다', () => {
+  beforeEach(() => { disconnect(); localStorage.clear(); sessionStorage.clear(); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); delete window.google; document.querySelectorAll('script').forEach((s) => s.remove()); });
+
+  /** Google 로그인 도구를 부르면 기록이 남는 가짜 도구 */
+  const fakeGsi = () => {
+    const id = { initialize: vi.fn(), renderButton: vi.fn(), prompt: vi.fn(), disableAutoSelect: vi.fn() };
+    window.google = { accounts: { id } };
+    return id;
+  };
+
+  it('토큰이 없을 때 탭으로 돌아오거나 포커스가 와도 Google 로그인을 부르지 않습니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    save('list', [1]); await syncNow(s.f);
+    sessionStorage.clear(); reloadAccount();
+    expect(getCloud().status).toBe('reconnect');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    const network = vi.fn(s.f); vi.stubGlobal('fetch', network);
+    const stop = startAutoSync(10);
+    expect(document.visibilityState).toBe('visible');
+    for (let i = 0; i < 3; i++) {
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('focus'));
+      await vi.advanceTimersByTimeAsync(11 * 60_000);
+    }
+    // 로그인 도구 스크립트도 불러오지 않습니다
+    expect(document.querySelector('script[src*="accounts.google.com"]')).toBeNull();
+    const gsi = fakeGsi();
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(11 * 60_000);
+    stop();
+    expect(gsi.initialize).not.toHaveBeenCalled();
+    expect(gsi.prompt).not.toHaveBeenCalled();
+    expect(gsi.renderButton).not.toHaveBeenCalled();
+    expect(network).not.toHaveBeenCalled();
+    expect(getCloud().status).toBe('reconnect');
+    expect(document.cookie).toBe('');
   });
 
+  it('탭을 열어 둔 채 토큰이 만료되면 다시 연결 상태로 바뀌고 저절로 다시 로그인하지 않습니다', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
+    const s = fakeServer(); vi.stubGlobal('fetch', s.f);
+    await connect(jwt('a', Math.floor(Date.now() / 1000) + 120), s.f);
+    expect(getCloud().status).toBe('synced');
+    const gsi = fakeGsi();
+    const stop = startAutoSync(10);
+    // 시작할 때 도는 동기화는 실제 해시 계산을 기다리므로 가짜 타이머를 앞당기기 전에 끝을 기다립니다
+    await syncNow(s.f);
+    expect(getCloud().status).toBe('synced');
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(getCloud().status).toBe('synced');
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(getCloud().status).toBe('reconnect');
+    expect(sessionStorage.getItem(APP + ':id-token')).toBeNull();
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(11 * 60_000);
+    stop();
+    expect(gsi.initialize).not.toHaveBeenCalled();
+    expect(gsi.prompt).not.toHaveBeenCalled();
+    // 계정 공간과 기록은 그대로 두고 다시 연결을 기다립니다
+    expect(recordPrefix()).toBe(PREFIX + 'account:a:');
+  });
+
+  it('다시 연결은 사용자가 Google 버튼으로 받은 토큰으로만 합니다', async () => {
+    const s = fakeServer(); await connect(jwt('a'), s.f);
+    sessionStorage.clear(); reloadAccount();
+    expect(getCloud().status).toBe('reconnect');
+    await connect(jwt('a'), s.f);
+    expect(getCloud().status).toBe('synced');
+    expect(recordPrefix()).toBe(PREFIX + 'account:a:');
+  });
 });
