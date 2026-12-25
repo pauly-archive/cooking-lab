@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type SetStateAction } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { newId } from './store';
-import { addItems, groupByRecipe, mergeByName, mergedText, shoppingText, type ShoppingItem } from './shopping';
+import { addItems, groupByRecipe, mergeByName, shareText, type ShoppingItem } from './shopping';
 import { Field, Note, PageHeader, Section, Segmented, TextLink } from './ui';
 
 /** recipe: 레시피별로 묶어 보기, name: 이름이 같은 재료를 합쳐 보기. 주소의 ?view=name 에 둡니다 */
@@ -23,6 +23,8 @@ export function ShoppingPage({
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
   const [message, setMessage] = useState('');
+  /** 휴대폰 브라우저처럼 공유 창을 지원할 때만 공유 버튼을 보입니다 */
+  const canShare = typeof navigator.share === 'function';
   const [params, setParams] = useSearchParams();
   const view: View = params.get('view') === 'name' ? 'name' : 'recipe';
   const setView = (v: View) => {
@@ -54,12 +56,22 @@ export function ShoppingPage({
     setName('');
     setAmount('');
   };
+  // 글 복사와 공유는 보기와 상관없이 아직 사지 않은 재료를 합친 같은 글을 씁니다
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(view === 'name' ? mergedText(items) : shoppingText(items));
-      setMessage(view === 'name' ? '아직 사지 않은 재료를 합쳐서 복사했습니다.' : '아직 사지 않은 재료를 복사했습니다.');
+      await navigator.clipboard.writeText(shareText(items, new Date()));
+      setMessage('아직 사지 않은 재료를 합쳐서 복사했습니다.');
     } catch {
       setMessage('복사하지 못했습니다. 브라우저의 클립보드 권한을 확인해 주세요.');
+    }
+  };
+  const share = async () => {
+    try {
+      await navigator.share({ title: '장보기 목록', text: shareText(items, new Date()) });
+    } catch (e) {
+      // 공유 창을 닫은 것은 문제가 아니라서 알리지 않습니다
+      if (e instanceof DOMException && e.name === 'AbortError') return;
+      setMessage('공유하지 못했습니다. 글 복사를 써 주세요.');
     }
   };
 
@@ -72,8 +84,13 @@ export function ShoppingPage({
           items.length ? (
             <>
               <button type="button" className="btn" disabled={done === items.length} onClick={() => void copy()}>
-                목록 복사
+                글 복사
               </button>
+              {canShare ? (
+                <button type="button" className="btn" disabled={done === items.length} onClick={() => void share()}>
+                  공유
+                </button>
+              ) : null}
               <button type="button" className="btn" disabled={!done} onClick={() => setItems((list) => list.filter((x) => !x.done))}>
                 산 것 지우기
               </button>
@@ -95,7 +112,9 @@ export function ShoppingPage({
           추가
         </button>
       </form>
-      {message ? <Note>{message}</Note> : null}
+      <div role="status" aria-live="polite">
+        {message ? <Note>{message}</Note> : null}
+      </div>
       {items.length === 0 ? (
         <p className="muted mt-4 text-sm">담은 재료가 없습니다. 레시피 화면의 재료 칸에서 장보기에 담기를 누르면 여기에 모입니다.</p>
       ) : (

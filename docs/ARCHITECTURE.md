@@ -38,7 +38,7 @@ flowchart LR
 | `src/FridgePage.tsx` | 냉장고 재료로 찾기 화면 |
 | `src/fridge.ts` | 재료 이름 정리와 기본 양념 목록과 가진 재료 비율로 레시피 고르기 |
 | `src/ShoppingPage.tsx` | 장보기 화면 |
-| `src/shopping.ts` | 장보기 항목 만들기와 중복 막기와 레시피별 묶기와 같은 재료 합쳐 보기와 복사 글 |
+| `src/shopping.ts` | 장보기 항목 만들기와 중복 막기와 레시피별 묶기와 같은 재료 합쳐 보기와 공유 글(`shareText`) |
 | `src/DishesPage.tsx` | 요리 사전 화면과 나라 지역 묶음 |
 | `src/recipes.ts` | 레시피 자료 모양과 재료 읽기와 인분 계산과 단위 표시와 검색 |
 | `src/publicRecipes.ts` | 공개 레시피 세 가지 자료를 합치고 번역을 붙이는 묶음 |

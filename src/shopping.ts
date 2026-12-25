@@ -88,13 +88,6 @@ export function groupByRecipe(list: ShoppingItem[]): ShoppingGroup[] {
   return [...groups.values()].sort((a, b) => (a.key === '' ? 1 : 0) - (b.key === '' ? 1 : 0));
 }
 
-/** 아직 사지 않은 항목을 메모장에 붙여 넣기 좋은 글로 만듭니다 */
-export function shoppingText(list: ShoppingItem[]): string {
-  return groupByRecipe(list.filter((x) => !x.done))
-    .map((g) => [g.title, ...g.items.map((x) => `- ${x.name}${x.amount ? ' ' + x.amount : ''}`)].join('\n'))
-    .join('\n\n');
-}
-
 /**
  * 양 글자를 수와 단위로 나눕니다. 레시피 화면이 만든 '1 1/2 큰술', '300 g', '3/4모' 와 직접 적은 '2개' 를 읽습니다.
  * '약간', '2-3 개', '캔(400g)' 처럼 수가 하나로 정해지지 않거나 단위에 숫자가 섞인 글은 null 을 돌려줍니다.
@@ -170,9 +163,21 @@ export function mergeByName(list: ShoppingItem[]): MergedItem[] {
   });
 }
 
-/** 아직 사지 않은 재료를 합친 목록으로 복사할 글을 만듭니다 */
+/** 아직 사지 않은 재료를 이름이 같은 것끼리 합쳐 "- 재료 양" 줄로 씁니다 */
 export function mergedText(list: ShoppingItem[]): string {
   return mergeByName(list.filter((x) => !x.done))
     .map((m) => `- ${m.name}${m.amounts.length ? ' ' + m.amounts.join(', ') : ''}`)
     .join('\n');
+}
+
+/** 이 기기의 지역 시각으로 YYYY-MM-DD 를 씁니다 */
+export const localDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/**
+ * 메신저나 메모장으로 보낼 장보기 글입니다. 글 복사와 공유 버튼이 같은 글을 씁니다.
+ * 첫 줄은 제목, 둘째 줄은 날짜, 빈 줄 뒤에 아직 사지 않은 재료를 합친 "- 재료 양" 줄입니다. 꾸밈 기호 없는 평문입니다.
+ */
+export function shareText(list: ShoppingItem[], date: Date): string {
+  const body = mergedText(list);
+  return ['장보기 목록', localDate(date), ...(body ? ['', body] : [])].join('\n');
 }

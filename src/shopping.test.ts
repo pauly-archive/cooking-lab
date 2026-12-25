@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItems, amountText, groupByRecipe, isShoppingItem, itemsFromRecipe, mergeByName, mergedText, parseAmount, shoppingText, sumAmounts, type ShoppingItem } from './shopping';
+import { addItems, amountText, groupByRecipe, isShoppingItem, itemsFromRecipe, localDate, mergeByName, mergedText, parseAmount, shareText, sumAmounts, type ShoppingItem } from './shopping';
 import { scaleIngredients, type Ingredient } from './recipes';
 
 const ingredients: Ingredient[] = [
@@ -74,8 +74,19 @@ describe('보여 주기와 복사', () => {
     ]);
   });
 
-  it('복사 글에는 아직 사지 않은 항목만 넣습니다', () => {
-    expect(shoppingText(list)).toBe('두부조림\n- 양파 2 개\n\n지운 레시피\n- 달걀\n\n직접 적은 재료\n- 대파 1 대');
+  it('공유 글은 제목과 날짜와 아직 사지 않은 재료를 합친 줄입니다', () => {
+    expect(shareText(list, new Date(2026, 11, 25, 9, 30))).toBe('장보기 목록\n2026-12-25\n\n- 대파 1 대\n- 양파 2 개\n- 달걀');
+    // 같은 이름은 한 줄로 합치고 단위가 같으면 양을 더합니다
+    const twice: ShoppingItem[] = [...list, { id: '5', name: '양파', amount: '1 개', recipeId: 'r2', recipeTitle: '카레', done: false, addedAt: '2026-12-24' }];
+    expect(shareText(twice, new Date(2026, 0, 5)).split('\n')).toEqual(['장보기 목록', '2026-01-05', '', '- 대파 1 대', '- 양파 3 개', '- 달걀']);
+    // 다 샀으면 제목과 날짜만 남습니다
+    expect(shareText(list.map((x) => ({ ...x, done: true })), new Date(2026, 11, 25))).toBe('장보기 목록\n2026-12-25');
+  });
+
+  it('날짜는 이 기기의 지역 시각으로 씁니다', () => {
+    const late = new Date(2026, 11, 31, 23, 59);
+    expect(localDate(late)).toBe('2026-12-31');
+    expect(localDate(new Date(2027, 0, 1, 0, 1))).toBe('2027-01-01');
   });
 
   it('저장 형식을 검사합니다', () => {
