@@ -4,6 +4,7 @@
  * 내 레시피처럼 브라우저에만 있는 자료의 주소는 미리 알 수 없어 지금처럼 404.html 이 받습니다.
  */
 import { PUBLIC_RECIPES } from './publicRecipes';
+import { APP } from './store';
 
 /** App.tsx 의 경로마다 미리 만들 주소입니다. 빈 목록은 브라우저에만 있는 자료라 미리 만들 수 없는 경로입니다 */
 export function routePages(): Record<string, string[]> {
@@ -31,4 +32,14 @@ export function staticPages(): string[] {
   const bad = pages.filter((p) => !SAFE.test(p));
   if (bad.length) throw new Error(`주소로 쓸 수 없는 이름이 있습니다: ${bad.join(', ')}`);
   return pages;
+}
+
+/**
+ * 빌드할 때 dist/routes.json 으로 씁니다. pauly-api 의 주간 링크 점검이 https://pauly-archive.github.io/cooking-lab/routes.json 을 읽어
+ * 사이트 주소 뒤에 경로를 붙여 확인합니다. 실제 서버에서 200 이어야 하는 주소만 넣습니다. 첫 화면은 "" 입니다.
+ * GitHub Pages 는 /cooking-lab/dishes 에 dishes.html 을 200 으로 주지만 /cooking-lab/dishes/ 는 404 라서 끝에 빗금을 붙이지 않습니다.
+ * 생성 시각처럼 빌드마다 바뀌는 값은 넣지 않습니다.
+ */
+export function routesManifest(): { app: string; routes: string[] } {
+  return { app: APP, routes: ['', ...staticPages()] };
 }

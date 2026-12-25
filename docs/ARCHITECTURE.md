@@ -98,6 +98,8 @@ flowchart LR
 - 빌드할 때 `src/staticPages.ts` 가 고른 주소마다 `index.html` 과 같은 내용의 html 도 만듭니다. 화면 주소 아홉 개와 공개 레시피마다 있는 `/r/<ID>` 주소는 바로 들어와도 HTTP 상태가 200 입니다. 예를 들어 `/cooking-lab/dishes` 는 `dishes.html` 이 받습니다
 - 내 레시피와 고치기 화면 주소는 브라우저에만 있는 자료라 미리 만들 수 없어 지금도 404 상태로 열립니다
 - `src/staticPages.test.ts` 가 `App.tsx` 의 경로를 빠짐없이 다루는지 확인합니다
+- 빌드할 때 `dist/routes.json` 도 만듭니다. 모양은 `{ "app": "cooking-lab", "routes": ["", "about", "dishes", ...] }` 이고 실제 서버에서 200 이어야 하는 첫 화면 `""` 과 위의 주소별 html 주소를 모두 담습니다. 생성 시각처럼 빌드마다 바뀌는 값은 넣지 않습니다
+- pauly-api 의 주간 링크 점검이 https://pauly-archive.github.io/cooking-lab/routes.json 을 읽어 씁니다. GitHub Pages 는 `/cooking-lab/dishes` 에는 `dishes.html` 을 200 으로 주지만 `/cooking-lab/dishes/` 는 404 라서(2026-12-25 확인) 경로 끝에 빗금을 붙이지 않습니다
 
 ## 설계 결정
 

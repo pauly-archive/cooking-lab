@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PUBLIC_RECIPES } from './publicRecipes';
-import { routePages, staticPages } from './staticPages';
+import { routePages, routesManifest, staticPages } from './staticPages';
 
 // 라우터 경로는 App.tsx 원문에서 읽습니다
 const appSource = Object.values(import.meta.glob<string>('./App.tsx', { query: '?raw', import: 'default', eager: true }))[0] ?? '';
@@ -17,5 +17,16 @@ describe('미리 만드는 주소', () => {
     expect(pages).toContain('r/wb-pad-thai');
     expect(pages.filter((p) => p.startsWith('r/'))).toHaveLength(PUBLIC_RECIPES.length);
     expect(new Set(pages).size).toBe(pages.length);
+  });
+  it('주간 링크 점검용 경로 목록은 첫 화면과 미리 만드는 주소를 빠짐없이 담고 빌드마다 같습니다', () => {
+    const m = routesManifest();
+    expect(m.app).toBe('cooking-lab');
+    expect(m.routes[0]).toBe('');
+    expect(m.routes.slice(1)).toEqual(staticPages());
+    expect(m.routes).toContain('status');
+    expect(m.routes.every((r) => !r.endsWith('/') && !r.startsWith('/'))).toBe(true);
+    expect(new Set(m.routes).size).toBe(m.routes.length);
+    expect(JSON.stringify(routesManifest())).toBe(JSON.stringify(m));
+    expect(Object.keys(m)).toEqual(['app', 'routes']);
   });
 });

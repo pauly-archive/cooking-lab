@@ -48,6 +48,7 @@ npm run check
 
 - pauly-api 저장소의 Monitor 워크플로가 6시간마다 이 사이트의 첫 HTML 과 화면 스크립트와 요리 사전 자료 파일을 확인합니다
 - 실패하면 pauly-api 저장소에 monitor 라벨 이슈가 열립니다
+- 빌드가 만드는 `routes.json` 에 200 이어야 하는 주소가 모두 있습니다. pauly-api 의 주간 링크 점검이 이 파일을 읽습니다. 경로를 더하면 `src/staticPages.ts` 만 고치면 이 파일에도 들어갑니다
 
 ## 문제가 생겼을 때
 
