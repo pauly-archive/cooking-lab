@@ -585,7 +585,7 @@ function UnitsPage() {
         />
         <p className="faint mt-2 text-xs">
           출처: 미국 FDA 영양표시 규정 21 CFR 101.9(b)(5)(viii).{' '}
-          <TextLink to="https://www.fda.gov/food/guidance-documents-regulatory-information-topic/guidance-industry-guidelines-determining-metric-equivalents-household-measures">FDA 안내 문서</TextLink>
+          <TextLink to="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guidelines-determining-metric-equivalents-household-measures">FDA 안내 문서</TextLink>
         </p>
         <Note tone="warn">컵 크기는 나라와 레시피마다 다를 수 있습니다. 레시피에 컵 기준이 적혀 있으면 그 기준을 따라 주세요. 무게는 재료마다 밀도가 달라 부피로 바로 바꾸지 않습니다.</Note>
       </Section>
