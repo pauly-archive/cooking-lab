@@ -117,7 +117,7 @@ function SyncSection({ now }: { now: number }) {
           ['로그인 남은 시간', loggedIn ? `약 ${left}분` : enabled ? '로그인이 끝났습니다' : '로그인하지 않았습니다'],
         ]}
       />
-      {error ? <p className="mt-2 text-sm text-[var(--bad)]">{error}</p> : null}
+      <div aria-live="polite">{error ? <p className="mt-2 text-sm text-[var(--bad)]">{error}</p> : null}</div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
         {loggedIn ? (
           <button type="button" className="btn btn-sm" disabled={status === 'syncing'} onClick={() => void syncNow()}>

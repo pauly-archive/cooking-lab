@@ -9,6 +9,7 @@ Cooking Lab 의 기능과 구조와 백엔드 연동과 자료 출처와 운영 
 | [BACKEND.md](BACKEND.md) | 공통 백엔드 pauly-api 와 로그인과 동기화 |
 | [DATA.md](DATA.md) | 공개 레시피와 요리 사전 자료의 출처와 이용 조건과 갱신 방법 |
 | [OPERATIONS.md](OPERATIONS.md) | 개발 명령과 검사와 배포와 장애 대응 |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | 접근성 점검 방법과 도구와 결과 |
 
 ## 다른 문서
 

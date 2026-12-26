@@ -17,7 +17,8 @@
   --fg-muted: #52525b;
   --fg-faint: #68686f;
   --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  /* 단추, 칩, 입력 칸의 테두리. 흰 판과 바탕 모두에 3:1 이상입니다(WCAG 1.4.11) */
+  --border-strong: #85858d;
   --accent: #c2410c;
   --accent-fg: #ffffff;
   --accent-soft: #fff7ed;
@@ -63,7 +64,7 @@
   --fg-muted: #a1a1aa;
   --fg-faint: #8b8b94;
   --border: #2c2c31;
-  --border-strong: #3f3f46;
+  --border-strong: #6b6b74;
   --accent: #fb923c;
   --accent-fg: #0b0b0d;
   --accent-soft: #2f1a0e;
@@ -207,6 +208,7 @@ body {
   }
 
   .chip[aria-pressed='true'],
+  .chip[aria-checked='true'],
   .chip[aria-selected='true'] {
     @apply border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)];
   }
@@ -224,8 +226,22 @@ body {
     @apply mb-1 block text-xs font-medium text-[var(--fg-muted)];
   }
 
+  /* 글 속 링크를 색만으로 구별하지 않도록 늘 밑줄을 긋습니다(WCAG 1.4.1) */
   .link {
-    @apply text-[var(--accent)] underline-offset-2 hover:underline;
+    @apply text-[var(--accent)] underline decoration-1 underline-offset-2 hover:decoration-2;
+  }
+
+  /* 줄지어 놓은 링크는 누르기 쉬운 높이 24px 을 지킵니다(WCAG 2.5.8) */
+  .link-row > a {
+    @apply inline-flex min-h-6 items-center;
+  }
+
+  /* 첫 Tab 에 나타나는 본문으로 건너뛰기 링크 */
+  .skip-link {
+    @apply absolute top-2 left-2 z-50 -translate-y-24 rounded-md border border-[var(--accent)] bg-[var(--bg)] px-3 py-2 text-sm font-medium text-[var(--fg)];
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
   }
 
   .table-ml {

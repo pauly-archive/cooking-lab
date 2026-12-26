@@ -1,11 +1,20 @@
-import type { ReactNode } from 'react';
+import { useEffect, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 export function cn(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
 }
 
+/** 브라우저 탭과 화면 읽기 프로그램이 화면을 구별하도록 문서 제목에 화면 제목을 앞세웁니다 */
+export const SITE_TITLE = 'Cooking Lab';
+
 export function PageHeader({ title, desc, actions }: { title: string; desc?: ReactNode; actions?: ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} - ${SITE_TITLE}`;
+    return () => {
+      document.title = SITE_TITLE;
+    };
+  }, [title]);
   return (
     <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
@@ -44,15 +53,31 @@ export function Segmented<T extends string | number>({
   label?: string;
   size?: 'sm' | 'md';
 }) {
+  // 라디오 묶음 방식입니다. Tab 은 고른 버튼 하나에만 멈추고 화살표와 Home, End 로 옮기면서 고릅니다
+  const enabled = options.filter((o) => !o.disabled);
+  const current = enabled.some((o) => o.value === value) ? value : enabled[0]?.value;
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = enabled.findIndex((o) => o.value === current);
+    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    let next = -1;
+    if (e.key in step) next = (i + step[e.key] + enabled.length) % enabled.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = enabled.length - 1;
+    if (next < 0 || !enabled.length) return;
+    e.preventDefault();
+    onChange(enabled[next].value);
+    const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>('button[role="radio"]:not(:disabled)');
+    buttons[next]?.focus();
+  };
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1" onKeyDown={onKeyDown}>
       {options.map((o) => (
         <button
           key={String(o.value)}
           type="button"
           role="radio"
           aria-checked={o.value === value}
-          aria-pressed={o.value === value}
+          tabIndex={o.value === current ? 0 : -1}
           title={o.title}
           disabled={o.disabled}
           className={cn('chip', size === 'sm' && 'min-h-7 px-1.5 text-xs', o.disabled && 'opacity-40')}

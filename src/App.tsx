@@ -103,7 +103,7 @@ export function App() {
         <Route path="/status" element={<StatusPage />} />
         <Route path="/sync" element={<Navigate to="/login" replace />} />
         <Route path="/about" element={<About />} />
-        <Route path="*" element={<p className="muted">없는 화면입니다. <TextLink to="/">레시피로 돌아가기</TextLink></p>} />
+        <Route path="*" element={<NotFound what="화면" />} />
       </Routes>
     </Layout>
   );
@@ -233,11 +233,12 @@ function EditRoute({ recipes, onSave }: { recipes: Recipe[]; onSave: (r: Recipe)
   return <RecipeForm initial={r} onSave={onSave} />;
 }
 
-function NotFound() {
+function NotFound({ what = '레시피' }: { what?: string }) {
   return (
-    <p className="muted">
-      레시피를 찾지 못했습니다. <TextLink to="/">목록으로</TextLink>
-    </p>
+    <>
+      <PageHeader title={`${what}를 찾지 못했습니다`} desc="주소가 바뀌었거나 지운 항목입니다." />
+      <TextLink to="/">레시피 목록으로</TextLink>
+    </>
   );
 }
 
@@ -296,7 +297,7 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
           <textarea className="input min-h-32" value={steps} onChange={(e) => setSteps(e.target.value)} />
         </Field>
         <Field label="요리 종류 (재료 태그 색이 바뀝니다)" group>
-          <Segmented size="sm" value={cuisine} onChange={setCuisine} options={CUISINES.map((c) => ({ value: c, label: c }))} />
+          <Segmented size="sm" label="요리 종류" value={cuisine} onChange={setCuisine} options={CUISINES.map((c) => ({ value: c, label: c }))} />
         </Field>
         <Field label="태그 (쉼표로 구분)">
           <input className="input" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="예: 한식, 국물" />
@@ -304,7 +305,7 @@ function RecipeForm({ initial, onSave }: { initial?: Recipe; onSave: (r: Recipe)
         <Field label="메모">
           <textarea className="input min-h-20" value={memo} onChange={(e) => setMemo(e.target.value)} />
         </Field>
-        {err ? <Note tone="warn">{err}</Note> : null}
+        <div aria-live="polite">{err ? <Note tone="warn">{err}</Note> : null}</div>
         <div className="flex gap-2">
           <button type="button" className="btn btn-primary" onClick={submit}>
             저장
@@ -447,7 +448,9 @@ function RecipeDetailContent({
               장보기에 담기
             </button>
           </div>
-          {shopMessage ? <p className="faint mb-2 text-xs" role="status">{shopMessage} <Link className="link" to="/shopping">장보기 보기</Link></p> : null}
+          <div role="status" aria-live="polite">
+            {shopMessage ? <p className="faint mb-2 text-xs">{shopMessage} <Link className="link" to="/shopping">장보기 보기</Link></p> : null}
+          </div>
           <ul className="space-y-1 text-sm">
             {scaled.map((i, k) => (
               <li key={k} className="border-b border-[var(--border)] py-1">
@@ -568,7 +571,7 @@ function UnitsPage() {
           <input className="input !w-28" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
         <Field label="단위" group>
-          <Segmented value={unit} onChange={setUnit} options={(Object.keys(US_LABEL_ML) as (keyof typeof US_LABEL_ML)[]).map((u) => ({ value: u, label: names[u] }))} />
+          <Segmented label="단위" value={unit} onChange={setUnit} options={(Object.keys(US_LABEL_ML) as (keyof typeof US_LABEL_ML)[]).map((u) => ({ value: u, label: names[u] }))} />
         </Field>
       </div>
       <p className="mt-4 text-lg">{Number.isFinite(n) && n >= 0 ? `${formatAmount(toMl(n, unit))} mL` : '숫자를 적어 주세요.'}</p>

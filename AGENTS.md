@@ -29,6 +29,7 @@
 
 - 활성 계정 ID 는 LocalStorage `cooking-lab:active-owner` 에 둡니다(예전 sessionStorage 값은 자동으로 옮김). 기록은 `cooking-lab:account:<id>:` 아래에 계정별로 두고, 비로그인 기록은 사용자가 가져오기를 눌렀을 때만 계정으로 복사합니다. 로그인은 탭 세션 동안만 이어집니다. 토큰은 sessionStorage 에만 두고, 탭을 닫거나 토큰의 만료 시각(exp)이 지나면 다시 연결 상태가 되어 사용자가 Google 버튼을 눌러야 합니다. Google One Tap 이나 자동 선택(auto_select)으로 저절로 다시 로그인하지 않으며 앱이 만드는 쿠키도 없습니다(2026-12-25 에 `resumeSession` 을 지움).
 - 저장 상태 화면(`/status`, `src/StatusPage.tsx`): 같은 주소의 앱별 저장 공간 사용량(`storageUsage`), 동기화와 로그인 남은 시간(`minutesLeft`), 최근 문제 20개(`createStatusLog('cooking-lab:status-log')`), 기록 파일. `status-log` 는 LOCAL_ONLY 와 예약 키에 넣어 동기화하지 않고 앱 전체에 하나만 둡니다. 다른 앱의 기록은 보여 주기만 하고 지우지 않습니다. 새 오류 처리 자리를 만들면 `statusLog.add` 로 남깁니다.
+- 접근성: 화면마다 `PageHeader` 로 h1 하나를 둡니다. 글 속 링크는 `.link`(늘 밑줄), 선택 버튼 묶음은 `Segmented` 에 `label` 을 줍니다. 알림 글은 처음부터 있는 `aria-live="polite"` 영역 안에서 바꿉니다. 화면을 더하면 docs/ACCESSIBILITY.md 의 방법으로 axe-core 검사를 다시 합니다.
 - 통합 테스트(`src/sync.test.ts`): 계정 전환 격리, 새 탭 재방문, 동시 최초 저장, 동시 수정 충돌, 로그아웃, 토큰 만료, 네트워크와 5xx 장애, 탈퇴를 테스트용 가짜 서버로 검증합니다. 실제 운영 데이터는 쓰지 않습니다.
 
 계획 (아직 없음):

@@ -275,7 +275,7 @@ export function DishesPage({ recipes }: { recipes: Recipe[] }) {
                     ) : null}
                     {d.countries?.length ? <p className="muted mt-1 text-xs">나라: {d.countries.join(', ')}</p> : null}
                     {d.materials.length ? <p className="muted mt-1 text-xs">재료: {d.materials.join(', ')}</p> : null}
-                    <p className="mt-1 flex flex-wrap gap-x-3 text-xs">
+                    <p className="link-row mt-1 flex flex-wrap gap-x-3 text-xs">
                       {n ? <Link className="link" to={`/?q=${encodeURIComponent(d.name)}`}>레시피 {n}개</Link> : null}
                       {direct.map((r) => (
                         <Link key={r.id} className="link" to={`/r/${r.id}`}>
